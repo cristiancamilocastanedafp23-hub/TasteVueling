@@ -71,4 +71,41 @@ class CategoriaDAO {
         // Devolvemos el nombre de la categoria
         return $nombreCategoria->getNombre();
     }
+
+    
+    // Funcion de obtener por el nombre
+    public static function getNombre($nombre)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("SELECT * FROM categorias WHERE nombre = ?");
+
+        // Rellenamos la consulta
+        $statement->bind_param("s",$nombre);
+
+        // Ejecutamos consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $resultado = $statement->get_result();
+
+        // Creamos un array para guardar posteriormente los resultados
+        $categorias = [];
+
+        // Guardamos lo que la consulta obtenga en el array
+        while ($categoria = $resultado->fetch_object("Categoria")) {
+            $categorias[] = $categoria;
+        }
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos el array
+        return $categorias;
+    }
 }

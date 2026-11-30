@@ -28,7 +28,7 @@
     <!-- BOTONES PARA FILTRAR POR CONTINENTE -->
     <div class="row g-2 g-md-3 mt-4 vueling">
         <!-- Bucle que recorre los continentes para mostrar todos los botones -->
-        <?php foreach ($continentes as $continente): ?>
+        <?php foreach ($continenteBotones as $continente): ?>
             <div class="col-12 col-md-auto">
                 <!-- Boton  seleccionado -->
                 <?php if ($continente->getNombre() === $continenteSelect): ?>
@@ -51,7 +51,7 @@
     
     <!-- SECCION DE PLATOS POR CONTINENTES -->
     <div class="margen">
-        <?php foreach ($continentesSelects as $continente): ?>
+        <?php foreach ($continentes as $continente): ?>
 
             <!-- Recorremos para enseñar todas las categorias -->
             <section class="seccion-continente mb-5">
