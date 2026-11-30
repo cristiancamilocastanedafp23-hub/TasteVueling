@@ -57,7 +57,7 @@
                     <p class="fw-bold">Ingredientes base</p>
                 </div>
 
-                <p class="sourceSans textoBase">
+                <p class="sourceSans textoBase ms-3">
                     <?= implode(' · ', array_map('htmlspecialchars', $ingredientesBase)) ?>
                 </p>
 
@@ -69,12 +69,12 @@
                 <!-- Iconos y nombre -->
                 <div class="d-flex gap-2 mt-3 ms-3 sourceSans">
                     <div class="alert-icon" aria-hidden="true"></div>
-                    <p class="fw-bold">Alérgenos que puede contener</p>
+                    <p class="fw-bold ">Alérgenos que puede contener</p>
                 </div>
 
                 <!-- Iconos y su nombre -->
                 <?php if (!empty($alergenos)): ?>
-                    <div class="d-flex gap-3 pb-3 sourceSans textoBase">
+                    <div class="d-flex flex-wrap gap-3 mt-2 ms-3 pb-3 sourceSans textoBase">
                         <?php foreach ($alergenos as $alergeno): ?>
                             <div class="d-flex align-items-center gap-1 ">
                                 <img  src="assets/icons/alergenos/<?= htmlspecialchars($alergeno->getIcono()) ?>"
@@ -85,7 +85,7 @@
                         <?php endforeach; ?>
                     </div>
                 <?php else: ?>
-                    <p class="sourceSans textoBase">Sin alérgenos declarados.</p>
+                    <p class="sourceSans textoBase ms-3">Sin alérgenos declarados.</p>
                 <?php endif; ?>
 
             </div>

@@ -15,31 +15,28 @@ include_once("mvc/models/bebidas/BebidaDAO.php");
 // Creamos la clase controller de carta
 class cartaController
 {
-
+    // Clase que enseña las categorias
     public function index()
     {
-        // Obtenemos las categorias, en mi caso, son los continentes
-        $continentes = CategoriaDAO::getAll();
-
-        // Array vacio para luego colocar el continente seleccionado
-        // o que añada todos los continentes disponibles si no se selecciona
-        // ninguno
-        $continentesSelects = [];
+        // Variable con todos las categorias
+        $continenteBotones = CategoriaDAO::getAll();
 
         // Variable del continente seleccionado
         $continenteSelect = $_GET['continente'] ?? '';
 
-        // Bucle y condicional para añadir el continente seleccionado
-        foreach ($continentes as $continente) {
-            if ($continente->getNombre() === $continenteSelect) {
-                $continentesSelects[] = $continente;
+        // Condicional para las categorias
+        if($continenteSelect == ""){
+            // Obtenemos todas las categorias, en mi caso, son los continentes
+            $continentes = CategoriaDAO::getAll();
+        }else{
+            // Obtenemos la categoria seleccionada por el usuario
+            $continentes = CategoriaDAO::getNombre($continenteSelect);
+
+            if(empty($continentes)) {
+                showError(404, "No existe el continente");
             }
         }
 
-        // Condicional si no selecciona ninguno
-        if(empty($continentesSelects)){
-            $continentesSelects = $continentes;
-        }
 
         // PLATOS - BEBIDAS - POSTRES
 

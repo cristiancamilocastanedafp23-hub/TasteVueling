@@ -37,11 +37,6 @@
    overflow: hidden;
 }
 
-/* Animacion al pasar por encima */
-.tarjetaProductos:hover{
-   transform: translateX(5px);
-}
-
 /* =====================================
    CONTENIDO DE LA TARJETA
    DE LOS PRODUCTOS SELECCIONADOS
