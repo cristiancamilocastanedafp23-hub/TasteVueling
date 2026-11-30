@@ -95,7 +95,13 @@
                 <p class="sourceSans fw-semibold textoJustificado">Regístrate gratis y empieza a disfrutar de ventajas exclusivas en nuestro restaurante. 
                 Acumula puntos con cada visita, desbloquea recompensas y descubre promociones especiales. 
                 ¡Solo por registrarte, ya formas parte de una experiencia llena de sabor!</p>
-                <a href="#" class="botonClub vueling align-self-start"> ÚNETE AL CLUB</a>
+                
+                <?php if (isset($_SESSION['usuario'])): ?>
+                    <a href="<?= url ?>?controller=panelUser&action=index" class="botonClub vueling align-self-start">MIS PUNTOS</a>
+                <?php else: ?>
+                    <a href="#" class="botonClub vueling align-self-start">ÚNETE AL CLUB</a>
+                <?php endif; ?>
+
             </div>
 
             <!--Imagen club -->
