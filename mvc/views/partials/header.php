@@ -77,7 +77,9 @@
             <?php endif; ?>
 
             <!-- Carrito -->
-            <div class="carrito-icon"></div>
+            <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label>
+                <div class="carrito-icon"></div>
+            </a>
         </div>  
 
     </div>
@@ -102,8 +104,9 @@
         </a>
 
         <!-- Carrito -->
-        <div class="carrito-icon" aria-label="Ver carrito"></div>
-
+        <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito">
+            <div class="carrito-icon"></div>
+        </a>
     </div>
 
     <!-- MENU DESPLEGABLE AL DARLE AL BOTÓN HAMBURGUESA -->
