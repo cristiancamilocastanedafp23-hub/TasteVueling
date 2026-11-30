@@ -99,15 +99,71 @@ class productoController
 
         // Botón "Añadir al carrito"
         if (isset($_POST['accion']) && $_POST['accion'] === 'anadir') {
-            $_SESSION['carrito'][] = [
-                'id'           => $producto->getId(),
-                'nombre'       => $producto->getNombre(),
-                'ingredientes' => $marcados,
-                'precio'       => $precioTotal
-            ];
 
-            // De momento volvemos a la carta (cuando exista el carrito, redirigir allí)
-            header("Location: " . url . "?controller=carta");
+            // Listas para enseñar los elementos agregados o quitados
+            // o simplemente el productos normal
+            $normales = [];
+            $extras = [];
+            $quitados = [];
+
+            // Bucle para extraer los ingredientes
+            foreach ($ingredientes as $ingrediente) {
+                $marcado = in_array($ingrediente->getIngredienteId(), $marcados);
+
+                // Ingredientes normales y que esten marcados
+                if ($ingrediente->getTipo() !== 'extra' && $marcado) {
+                $normales[] = $ingrediente->getNombre();
+                }
+                
+                // Extras que el usuario ha marcado
+                if ($ingrediente->getTipo() === 'extra' && $marcado) {
+                    $extras[] = [
+                        'nombre' => $ingrediente->getNombre(),
+                        'precio' => $ingrediente->getPrecioExtra()
+                    ];
+                }
+
+                // Ingredientes incluidos que el usuario haya desmarcado
+                if ($ingrediente->getTipo() === 'incluido' && !$marcado) {
+                    $quitados[] = $ingrediente->getNombre();
+                }
+            }
+
+            // Ordenamos los ingredientes para poder compararlos
+            $ingredientesNuevo = $marcados;
+            sort($ingredientesNuevo);
+
+            // Buscamos si ya existe el mismo producto con los mismos ingredientes
+            $encontrado = false;
+
+            foreach ($_SESSION['carrito'] ?? [] as $posicion => $item) {
+                $ingredientesItem = $item['ingredientes'];
+                sort($ingredientesItem);
+
+                if ($item['id'] == $producto->getId() && ($item['tipo'] ?? null) == $tipo && $ingredientesItem == $ingredientesNuevo) {
+                    $_SESSION['carrito'][$posicion]['cantidad'] = ($item['cantidad'] ?? 1) + 1;
+                    $encontrado = true;
+                }
+            }
+
+            // Si no existe, lo añadimos como línea nueva
+            if (!$encontrado) {
+                $_SESSION['carrito'][] = [
+                    'id'           => $producto->getId(),
+                    'tipo'         => $tipo,
+                    'imagen'       => $producto->getImagen(),
+                    'nombre'       => $producto->getNombre(),
+                    'ingredientes' => $marcados,
+                    'normales'     => $normales,
+                    'extras'       => $extras,
+                    'quitados'     => $quitados,
+                    'precio'       => $precioTotal,
+                    'cantidad'     => 1
+                ];
+            }
+
+            // Redirigimos al carrito
+            header("Location: " . url . "?controller=carrito&action=showProducts");
             exit;
         }
 

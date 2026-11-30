@@ -96,7 +96,10 @@
 
                                                 <?php else: ?>
                                                     <!-- Bebidas -->
-                                                    <button class="botonProducto">AÑADIR</button>
+                                                    <a class="botonProducto"
+                                                        href="<?= url ?>?controller=carrito&action=anadirBebida&id=<?= $producto->getId() ?>&tipo=<?= $producto->getTipoId() ?>">
+                                                        AÑADIR
+                                                    </a>
                                                 <?php endif; ?>
 
                                                 <h5 class="precio vueling mb-0"><?= number_format((float)$producto->getPrecio(), 2, ',', '.') ?> €</h5>

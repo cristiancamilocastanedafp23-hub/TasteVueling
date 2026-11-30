@@ -1,0 +1,164 @@
+<!-- VISTA DEL CARRITO -->
+
+<!-- Contenedor principal del carrito -->
+<div class="contenedor degradado pb-5">
+
+    <!-- Redirección a carta y titulo -->
+    <div class="row">
+
+        <!-- Redirección a la carta -->
+        <div class="col-12">
+            <a href="<?php echo url . "?controller=carta" ?>" class="d-flex gap-2 align-items-center text-decoration-none">
+                <!-- Icono -->
+                <div class="avionVolviendo-icon"></div>
+                <!-- Texto -->
+                <p class="mt-3 text-black sourceSans">Seguir pidiendo</p>
+            </a>   
+        </div>
+            
+        <!-- Titulo tu carrito -->
+        <div class="vueling mt-3">
+            <h1>TU MALETA</h1>
+        </div>
+
+    </div>
+
+    <!-- Lista de productos del carrito -->
+    <div class="mt-4 degradadoProductos">
+
+        <!-- Titulo -->
+        <h4 class="py-4 ms-4 fw-bold sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
+
+        <!-- Si el carrito está vacío -->
+        <?php if (empty($carrito)) { ?>
+
+            <!-- Mensaje de carrito vacío -->
+            <div class="text-center py-5 sourceSans">
+                <h4 class="fw-bold">Tu maleta está vacía</h4>
+                <p>Todavía no has añadido ningún producto.</p>
+                <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none">
+                    Ver la carta
+                </a>
+            </div>
+
+        <?php } else { ?>
+
+            <!-- Bucle que enseña los productos seleccionados por el usuario -->
+            <?php foreach ($carrito as $posicion => $producto) { ?>
+
+                <!-- Tarjetas -->
+                <div class="mx-3 mb-4">
+                    <div class="row g-0 tarjetaProductos">
+
+                        <!-- Columna de la foto -->
+                        <div class="col-12 col-md-3">
+                            <img src="assets/img/platos/<?php echo htmlspecialchars($producto['imagen']); ?>"
+                                alt="<?php echo htmlspecialchars($producto['nombre']); ?>"
+                                class="imagenCarrito">
+                        </div>
+
+                        <!-- Columna del nombre y extras -->
+                        <div class="col-12 col-md-5 p-3 d-flex flex-column gap-2 sourceSans">
+                            
+                            <!-- Nombre del producto --> 
+                            <h4 class="fw-bold"><?php echo htmlspecialchars($producto['nombre']); ?></h4>
+
+                            <!-- Ingredientes si es bebida -->
+                            <?php if (!empty($producto['normales'])) { ?>
+                                <h6 class="vueling">TUS INGREDIENTES:</h6>
+
+                                <p class="m-0 textoBase">
+                                    <?php echo htmlspecialchars(implode(' · ', $producto['normales'])); ?>
+                                </p>
+                            <?php } ?>
+
+                            <!-- Extras -->
+                            <?php foreach ($producto['extras'] ?? [] as $extra) { ?>
+                                <span class="etiqueta etiquetaExtra">
+                                    + <?php echo htmlspecialchars($extra['nombre']); ?>
+                                </span>
+                            <?php } ?>
+
+                            <!-- Ingredientes quitados -->
+                            <?php foreach ($producto['quitados'] ?? [] as $quitado) { ?>
+                                <span class="etiqueta etiquetaQuitado">
+                                    - Sin <?php echo htmlspecialchars($quitado); ?>
+                                </span>
+                            <?php } ?>
+                        </div>
+                        
+                        <!-- Columna del control de cantidad -->
+                        <div class="col-6 col-md-2 p-3 d-flex flex-column justify-content-center align-items-center sourceSans">
+                            <h6 class="vueling">CANTIDAD :</h6>
+                            
+                            <!-- Botones de cantidad -->
+                            <div class="controlCantidad">
+                                <a href="<?= url ?>?controller=carrito&action=restar&posicion=<?= $posicion ?>">−</a>
+                                <span><?= $producto['cantidad'] ?? 1 ?></span>
+                                <a href="<?= url ?>?controller=carrito&action=sumar&posicion=<?= $posicion ?>">+</a>
+                            </div>
+
+                            <!-- Precio por unidad -->
+                            <p class="mt-2">
+                                <?php echo number_format($producto['precio'], 2, ',', '.'); ?> € / ud.
+                            </p>
+
+                        </div>
+
+                        <!-- Columna derecha: eliminar arriba y precio abajo -->
+                        <div class="col-6 col-md-2 p-3 d-flex flex-column justify-content-between align-items-end">
+
+                            <!-- Eliminar -->
+                            <a href="<?= url ?>?controller=carrito&action=eliminar&posicion=<?= $posicion ?>" aria-label="Borrar producto">
+                                <div class="eliminar-producto"></div>
+                            </a>
+
+                            <!-- Precio del producto -->
+                            <h4 class="fw-bold vueling">
+                                <?php echo number_format($producto['precio'] * ($producto['cantidad'] ?? 1), 2, ',', '.'); ?> €
+                            </h4>
+                        </div>
+
+                    </div>
+                </div>
+            <?php } ?>
+
+        <?php } ?>
+        
+        <!-- Resumen del pedido (solo si hay productos) -->
+        <?php if (!empty($carrito)) { ?>
+            <div class="tarjetaResumen mt-4 p-4 sourceSans">
+                <div class="row align-items-center">
+
+                    <!-- Resumen -->
+                    <div class="col-12 col-md-6">
+                        <h4 class="vueling mb-3">RESUMEN</h4>
+
+                        <!-- Subtotal -->
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Subtotal</span>
+                            <strong><?php echo number_format($subtotal, 2, ',', '.'); ?> €</strong>
+                        </div>
+
+                        <!-- IVA -->
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>IVA (10 %)</span>
+                            <strong><?php echo number_format($iva, 2, ',', '.'); ?> €</strong>
+                        </div>
+                    </div>
+
+                    <!-- Total y botón -->
+                    <div class="col-12 col-md-6 d-flex flex-column align-items-md-end mt-4 mt-md-0">
+                        <span>TOTAL</span>
+                        <h1 class="vueling m-0"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
+
+                        <a href="<?php echo url . "?controller=pedido&action=finalizar" ?>" class="botonFinalizar vueling text-decoration-none mt-2">
+                            FINALIZAR COMPRA
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        <?php } ?>
+    </div>
+</div>

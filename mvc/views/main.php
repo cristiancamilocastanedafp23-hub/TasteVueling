@@ -27,10 +27,13 @@
     <link rel="stylesheet" href="assets/css/home.css">
 
     <!-- CSS de la Carta -->
-    <link rel="stylesheet" href="assets/css/carta.css?version=1.0">
+    <link rel="stylesheet" href="assets/css/carta.css">
 
     <!-- CSS de editar -->
     <link rel="stylesheet" href="assets/css/editar.css">
+
+    <!-- CSS del carrito -->
+    <link rel="stylesheet" href="assets/css/carrito.css">
 
     <!-- CSS del Footer -->
     <link rel="stylesheet" href="assets/css/footer.css">

@@ -1,0 +1,142 @@
+/* =====================================
+   FONDO DEGRADADO PRINCIPAL
+===================================== */
+.degradado {
+  background: linear-gradient(to right, #81D9ED, #92C9F5);
+}
+
+/* =====================================
+   ENLACE DE REGRESAR A LA CARTA
+===================================== */
+
+/*Icono del avión hacia la izquierda*/
+.avionVolviendo-icon{
+   background-image: url('/TasteVueling/assets/icons/carrito/avionVolviendo.svg');
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   width: 27px;
+   height: 27px;
+}
+
+/* =====================================
+   FONDO DE LOS PRODUCTOS
+===================================== */
+.degradadoProductos{
+   background: #FFFFFFB3;
+   border-radius: 20px;
+}
+
+/* =====================================
+   TARJETA DE LOS PRODUCTOS
+===================================== */
+.tarjetaProductos{
+   background-color: white;
+   border-radius: 20px;
+   transition: transform 0.2s;
+   overflow: hidden;
+}
+
+/* Animacion al pasar por encima */
+.tarjetaProductos:hover{
+   transform: translateX(5px);
+}
+
+/* =====================================
+   CONTENIDO DE LA TARJETA
+   DE LOS PRODUCTOS SELECCIONADOS
+===================================== */
+.imagenCarrito{
+   width: 250px;
+   height: 100%;
+   object-fit: cover;
+}
+
+/* Etiquetas de ingredientes */
+.etiqueta{
+   border-radius: 20px;
+   padding: 2px 12px;
+   font-size: 14px;
+   border: 1px solid;
+}
+
+/* Etiqueta añadido  */
+.etiquetaExtra{
+   background-color: #E8F6EA;
+   color: #128D1B;
+   border-color: #128D1B;
+}
+
+/* Etiqueta quitado */
+.etiquetaQuitado{
+   background-color: #FDEAEA;
+   color: #FF4A22;
+   border-color: #FF4A22;
+}
+
+/* Icono eliminar productos*/
+.eliminar-producto{
+   background-image: url('/TasteVueling/assets/icons/carrito/eliminar.svg');
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   width: 32px;
+   height: 32px;
+   cursor: pointer;
+}
+
+/* Boton cantidad */
+.controlCantidad{
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   width: 100%;
+   border: 1px solid black;
+   border-radius: 30px;
+   padding: 4px 18px;
+}
+
+/* Mas o menos del boton*/
+.controlCantidad a{
+   text-decoration: none;
+   color: black;
+   font-size: 20px;
+}
+
+/* =====================================
+   RESUMEN DE LA COMPRA
+===================================== */
+/* Tarjeta del resumen */
+.tarjetaResumen{
+   background-color: white;
+   border-radius: 20px;
+}
+
+/* Botón de finalizar compra */
+.botonFinalizar{
+   background-color: #ffffff;
+   color: black;
+   border: 2px solid black;
+   border-radius: 30px;
+   padding: 10px 30px;
+}
+
+/*Hover al pasar por encima del raton*/
+.botonFinalizar:hover{
+   background-color: #DDDDDD;
+   color: black;
+}
+
+/* =====================================
+   RESPONSIVE - MÓVIL
+===================================== */
+@media (max-width: 575.98px) {
+
+   /*IMAGEN DEL CARRITO*/
+   .imagenCarrito{
+      width: 100%;
+      object-fit: cover;
+   }
+
+}
+
