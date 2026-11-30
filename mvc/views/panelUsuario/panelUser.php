@@ -1,0 +1,121 @@
+<!-- VISTA DEL PANEL DE USUARIO -->
+
+<!-- Contenedor principal -->
+<div class="contenedor margen panel-usuario">
+
+    <!-- Título -->
+    <div class="row">
+        <div class="col-12 vueling">
+            <h1>PANEL DE USUARIO</h1>
+        </div>
+    </div>
+
+    <!-- Mensajes de éxito o error -->
+    <div class="row">
+        <div class="col-12">
+
+            <!-- Mensaje de éxito -->
+            <?php if (isset($_SESSION['panel_ok'])): ?>
+                <div class="alert alert-success sourceSans" role="alert">
+                    <?= htmlspecialchars($_SESSION['panel_ok']) ?>
+                </div>
+                <?php unset($_SESSION['panel_ok']); ?>
+            <?php endif; ?>
+
+            <!-- Mensaje de error -->
+            <?php if (isset($_SESSION['panel_error'])): ?>
+                <div class="alert alert-danger sourceSans" role="alert">
+                    <?= htmlspecialchars($_SESSION['panel_error']) ?>
+                </div>
+                <?php unset($_SESSION['panel_error']); ?>
+            <?php endif; ?>
+
+        </div>
+    </div>
+
+    <!-- Datos personales -->
+    <div class="row mt-3">
+        <div class="col-12">
+
+            <!-- Titulo de mis datos -->
+            <div class="d-flex gap-2 mb-2">
+                <div class="personalInfo-icon"></div>
+                <h4 class="vueling">MIS DATOS</h4>
+            </div>
+
+            <!-- Formulario -->
+            <form action="<?= url ?>?controller=panelUser&action=actualizar" method="POST">
+
+                <!-- Nombre y fecha de nacimiento -->
+                <div class="row">
+
+                    <!-- Nombre -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="nombre" class="form-label sourceSans">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" class="form-control"
+                            minlength="2" maxlength="50"
+                            value="<?= htmlspecialchars($usuario->getNombre()) ?>" required>
+                    </div>
+
+                    <!-- Fecha -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="fecha-nacimiento" class="form-label sourceSans">Fecha de nacimiento</label>
+                        <input type="date" id="fecha-nacimiento" name="fecha-nacimiento" class="form-control"
+                            min="1910-01-01" max="<?= date('2008-12-31') ?>"
+                            value="<?= htmlspecialchars($usuario->getFechaNacimiento() ?? '') ?>" required>
+                    </div>
+                </div>
+
+                <!-- Email y teléfono -->
+                <div class="row">
+
+                    <!-- Email -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="email" class="form-label sourceSans">Email</label>
+                        <input type="email" id="email" name="email" class="form-control"
+                            maxlength="100"
+                            value="<?= htmlspecialchars($usuario->getEmail()) ?>" required>
+                    </div>
+
+                    <!-- Telefono -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="telefono" class="form-label sourceSans">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" class="form-control"
+                            pattern="[0-9]{9}" maxlength="9" inputmode="numeric"
+                            title="El teléfono debe tener 9 números"
+                            value="<?= htmlspecialchars($usuario->getTelefono() ?? '') ?>">
+                    </div>
+                </div>
+
+                <!-- Direccion -->
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="direccion" class="form-label sourceSans">Dirección</label>
+                        <input type="text" id="direccion" name="direccion" class="form-control"
+                            maxlength="150"
+                            value="<?= htmlspecialchars($usuario->getDireccion() ?? '') ?>">
+                    </div>
+                </div>
+
+                <!-- Contraseña nueva y boton de guardar -->
+                <div class="row align-items-end">
+
+                    <!-- Nueva contraseña -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="password" class="form-label sourceSans">Nueva contraseña</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                            minlength="6" maxlength="50"
+                            placeholder="Déjala vacía para no cambiarla" autocomplete="new-password">
+                    </div>
+
+                    <!-- Botón guardar -->
+                    <div class="col-12 col-md-6 mb-3 text-md-end">
+                        <button type="submit" class="botonRL vueling">GUARDAR</button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
