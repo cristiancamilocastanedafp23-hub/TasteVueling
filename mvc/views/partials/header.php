@@ -61,7 +61,7 @@
 
                         <!-- Panel de administración -->
                         <li>
-                            <a class="dropdown-item sourceSansPro" href="<?= url ?>?controller=usuario&action=panel">Mi panel</a>
+                            <a class="dropdown-item sourceSansPro" href="<?= url ?>?controller=panelUser&action=index">Mi panel</a>
                         </li>
                         <!-- Cerrar sesión -->
                         <li>
@@ -77,7 +77,7 @@
             <?php endif; ?>
 
             <!-- Carrito -->
-            <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label>
+            <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito">
                 <div class="carrito-icon"></div>
             </a>
         </div>  
@@ -120,7 +120,7 @@
 
                 <!-- Panel de usuario -->
                 <li class="nav-item">
-                    <a href="<?= url ?>?controller=usuario&action=panel" class="nav-link text-dark">MI PANEL</a>                    
+                    <a href="<?= url ?>?controller=panelUser&action=index" class="nav-link text-dark">MI PANEL</a>                    
                 </li>
 
                 <!-- Cerrar sesión -->

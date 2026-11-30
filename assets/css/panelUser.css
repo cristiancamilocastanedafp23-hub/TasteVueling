@@ -1,0 +1,25 @@
+/* =====================================
+   FORMULARIO DATOS PERSONALES
+===================================== */
+/*Icono chef*/
+.personalInfo-icon{
+    background-image: url('/TasteVueling/assets/icons/panelUser/user.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
+
+/*Inputs del panel de usuario: borde negro*/
+.panel-usuario .form-control {
+    border-color: #000000;
+    height: 48px;
+}
+
+/*Al clicar*/
+.panel-usuario .form-control:focus {
+    border-color: #000000;
+    border-width: 2px;
+    box-shadow: none;
+}

@@ -36,7 +36,6 @@ class UsuarioDAO {
         return $correcto;
     }
 
-
     // Buscar usuario por Email 
     public static function getEmail($email)
     {
@@ -65,5 +64,58 @@ class UsuarioDAO {
 
         // Devolvemos el objeto o null
         return $usuario ?: null;
+    }
+
+    // Actualizar los datos del usuario
+    public static function updateUser($id, $nombre, $fechaNacimiento, $email, $telefono, $direccion)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare(
+            "UPDATE usuarios SET nombre = ?, fecha_nacimiento = ?, email = ?, telefono = ?, direccion = ?
+            WHERE id = ?"
+        );
+
+        // Preparamos la consulta
+        $statement->bind_param("sssssi", $nombre, $fechaNacimiento, $email, $telefono, $direccion, $id);
+
+        // Ejecutamos la consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Actualizar la contraseña del usuario
+    public static function updatePassword($id, $password)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("UPDATE usuarios SET password = ? WHERE id = ?");
+
+        // Preparamos la consulta (1 string y 1 entero: si)
+        $statement->bind_param("si", $password, $id);
+
+        // Ejecutamos la consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
     }
 }
