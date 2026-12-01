@@ -96,7 +96,7 @@
         <div class="col-12 col-lg-6">
             
             <!-- Titulo y puntos -->
-            <div class="d-flex gap-1">
+            <div class="d-flex flex-column flex-md-row gap-1">
                 <!-- Personaliza -->
                 <h2 class="vueling">
                     PERSONALIZA TU VIAJE POR <?= htmlspecialchars($nombreCategoria) ?>

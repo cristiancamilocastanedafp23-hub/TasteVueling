@@ -42,7 +42,7 @@
    DE LOS PRODUCTOS SELECCIONADOS
 ===================================== */
 .imagenCarrito{
-   width: 250px;
+   width: 100%;
    height: 100%;
    object-fit: cover;
 }
@@ -122,16 +122,8 @@
    color: black;
 }
 
-/* =====================================
-   RESPONSIVE - MÓVIL
-===================================== */
-@media (max-width: 575.98px) {
-
-   /*IMAGEN DEL CARRITO*/
-   .imagenCarrito{
-      width: 100%;
-      object-fit: cover;
-   }
-
+/*Puntitos del subtoyal y el total*/
+.lineaPuntos {
+   flex: 1;
+   border-bottom: 2px dotted black;
 }
-
