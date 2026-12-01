@@ -51,17 +51,26 @@
                     <div class="row g-0 tarjetaProductos">
 
                         <!-- Columna de la foto -->
-                        <div class="col-12 col-md-3">
+                        <div class="col-lg-3 d-none d-lg-block">
                             <img src="assets/img/platos/<?php echo htmlspecialchars($producto['imagen']); ?>"
                                 alt="<?php echo htmlspecialchars($producto['nombre']); ?>"
                                 class="imagenCarrito">
                         </div>
 
                         <!-- Columna del nombre y extras -->
-                        <div class="col-12 col-md-5 p-3 d-flex flex-column gap-2 sourceSans">
-                            
-                            <!-- Nombre del producto --> 
-                            <h4 class="fw-bold"><?php echo htmlspecialchars($producto['nombre']); ?></h4>
+                        <div class="col-12 col-lg-5 p-3 d-flex flex-column gap-2 sourceSans">
+
+                            <!-- Nombre del producto y X en responsive -->
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <h4 class="fw-bold"><?php echo htmlspecialchars($producto['nombre']); ?></h4>
+
+                                <!-- Eliminar (responsive) -->
+                                <a href="<?= url ?>?controller=carrito&action=eliminar&posicion=<?= $posicion ?>" 
+                                    class="d-lg-none flex-shrink-0" 
+                                    aria-label="Borrar producto">
+                                    <div class="eliminar-producto"></div>
+                                </a>
+                            </div>
 
                             <!-- Ingredientes si es bebida -->
                             <?php if (!empty($producto['normales'])) { ?>
@@ -88,7 +97,7 @@
                         </div>
                         
                         <!-- Columna del control de cantidad -->
-                        <div class="col-6 col-md-2 p-3 d-flex flex-column justify-content-center align-items-center sourceSans">
+                        <div class="col-6 col-lg-2 p-3 d-flex flex-column justify-content-center align-items-center sourceSans">
                             <h6 class="vueling">CANTIDAD :</h6>
                             
                             <!-- Botones de cantidad -->
@@ -106,12 +115,14 @@
                         </div>
 
                         <!-- Columna derecha: eliminar arriba y precio abajo -->
-                        <div class="col-6 col-md-2 p-3 d-flex flex-column justify-content-between align-items-end">
+                        <div class="col-6 col-lg-2 p-3 d-flex flex-column justify-content-center justify-content-lg-between align-items-end">
 
-                            <!-- Eliminar -->
-                            <a href="<?= url ?>?controller=carrito&action=eliminar&posicion=<?= $posicion ?>" aria-label="Borrar producto">
-                                <div class="eliminar-producto"></div>
-                            </a>
+                            <!-- Eliminar (solo escritorio) -->
+                                <a href="<?= url ?>?controller=carrito&action=eliminar&posicion=<?= $posicion ?>" 
+                                    class="d-none d-lg-block" 
+                                    aria-label="Borrar producto">
+                                    <div class="eliminar-producto"></div>
+                                </a>
 
                             <!-- Precio del producto -->
                             <h4 class="fw-bold vueling">
@@ -135,27 +146,29 @@
                         <h4 class="vueling mb-3">RESUMEN</h4>
 
                         <!-- Subtotal -->
-                        <div class="d-flex justify-content-between mb-2">
+                        <div class="d-flex align-items-baseline mb-2">
                             <span>Subtotal</span>
+                            <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($subtotal, 2, ',', '.'); ?> €</strong>
                         </div>
 
                         <!-- IVA -->
-                        <div class="d-flex justify-content-between mb-2">
+                        <div class="d-flex align-items-baseline mb-2">
                             <span>IVA (10 %)</span>
+                            <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($iva, 2, ',', '.'); ?> €</strong>
                         </div>
                     </div>
 
                     <!-- Total y botón -->
-                    <div class="col-12 col-md-6 d-flex flex-column align-items-md-end mt-4 mt-md-0">
-                        <span>TOTAL</span>
+                    <div class="col-12 col-md-6 d-flex flex-column align-items-end mt-4 mt-md-0">
+                        <span>TOTAL:</span>
                         <h1 class="vueling m-0"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
 
                         <!-- Condicional para finalizar la compra -->
                         <?php if (isset($_SESSION['usuario'])): ?>
                             <!-- Sesion iniciada -->
-                            <a href="<?php echo url . "?controller=pedido&action=checkout" ?>" class="botonFinalizar vueling text-decoration-none mt-2">
+                            <a href="<?php echo url . "?controller=pedido&action=checkout" ?>" class="botonFinalizar vueling text-decoration-none text-center mt-2">
                                 FINALIZAR COMPRA
                             </a>   
                         <?php else: ?>
