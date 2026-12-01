@@ -35,11 +35,12 @@
             <div class="row g-0 tarjetaProductos">
                 
                 <div class="col-12 col-md-7 p-4">
+                    <h4 class="vueling mt-3">TUS DATOS DE CONTACTO</h4>
                     <!-- Texto informativo -->
-                    <h6 class="sourceSans textoForm">Completa tus datos para que podamos preparar tu viaje</h6>
+                    <h6 class="sourceSans textoForm">Comprueba que tus datos sean correctos para que podamos preparar tu viaje</h6>
                     <!-- Formulario -->
                     <form id="form-checkout" action="<?= url ?>?controller=pedido&action=finalizar" method="POST">
-                        <h4 class="vueling mt-3">TUS DATOS DE CONTACTO</h4>
+
                         <!-- Nombre y teléfono -->
                         <div class="row">
                             <div class="col-12 col-md-6 mb-3">
@@ -60,15 +61,32 @@
                             </div>
 
                             <!-- Correo -->
-                            <div class="col-12 mb-3">
+                            <div class="col-12 col-md-6 mb-3">
                                 <label for="email" class="form-label sourceSans">Correo electrónico</label>
                                 <input type="email" id="email" name="email" class="form-control"
                                     maxlength="100" placeholder="Tu correo electrónico"
                                     value="<?= htmlspecialchars($usuario->getEmail()) ?>" required>
                             </div>
+                            
+                            <!-- Ciudad -->
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="ciudad" class="form-label sourceSans">Ciudad</label>
+                                <input type="text" id="ciudad" name="ciudad" class="form-control"
+                                    maxlength="60" placeholder="Tu ciudad"
+                                    value="<?= htmlspecialchars($usuario->getCiudad() ?? '') ?>" required>
+                            </div>
 
+                            <!-- Dirección -->
+                            <div class="col-12 mb-3">
+                                <label for="direccion" class="form-label sourceSans">Dirección</label>
+                                <input type="text" id="direccion" name="direccion" class="form-control"
+                                    maxlength="150" placeholder="Tu dirección"
+                                    value="<?= htmlspecialchars($usuario->getDireccion() ?? '') ?>" required>
+                            </div>
+                            
                         </div>
-                                                <!-- Método de pago -->
+                        
+                        <!-- Método de pago -->
                         <h4 class="vueling mt-4">MÉTODO DE PAGO</h4>
 
                         <div class="row">
