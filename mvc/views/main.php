@@ -35,6 +35,9 @@
     <!-- CSS del carrito -->
     <link rel="stylesheet" href="assets/css/carrito.css">
 
+    <!-- CSS del checkout -->
+    <link rel="stylesheet" href="assets/css/checkout.css">
+
     <!-- CSS del panel de usuario -->
     <link rel="stylesheet" href="assets/css/panelUser.css">
 

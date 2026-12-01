@@ -152,9 +152,23 @@
                         <span>TOTAL</span>
                         <h1 class="vueling m-0"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
 
-                        <a href="<?php echo url . "?controller=pedido&action=finalizar" ?>" class="botonFinalizar vueling text-decoration-none mt-2">
-                            FINALIZAR COMPRA
-                        </a>
+                        <!-- Condicional para finalizar la compra -->
+                        <?php if (isset($_SESSION['usuario'])): ?>
+                            <!-- Sesion iniciada -->
+                            <a href="<?php echo url . "?controller=pedido&action=checkout" ?>" class="botonFinalizar vueling text-decoration-none mt-2">
+                                FINALIZAR COMPRA
+                            </a>   
+                        <?php else: ?>
+                            <!-- Sin sesión iniciada -->
+                            <a href="#"
+                                class="botonFinalizar vueling text-decoration-none mt-2"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#loginPanel"
+                                aria-controls="loginPanel">
+                                FINALIZAR COMPRA
+                            </a>
+                        <?php endif; ?>
+                        
                     </div>
 
                 </div>
