@@ -87,13 +87,23 @@
                     </div>
                 </div>
 
-                <!-- Direccion -->
+                <!-- Direccion y ciudad -->
                 <div class="row">
-                    <div class="col-12 mb-3">
+                    
+                    <!-- Direccion -->
+                    <div class="col-12 col-md-6 mb-3">
                         <label for="direccion" class="form-label sourceSans">Dirección</label>
                         <input type="text" id="direccion" name="direccion" class="form-control"
                             maxlength="150"
                             value="<?= htmlspecialchars($usuario->getDireccion() ?? '') ?>">
+                    </div>
+
+                    <!-- Ciudad -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="ciudad" class="form-label sourceSans">Ciudad</label>
+                        <input type="text" id="ciudad" name="ciudad" class="form-control"
+                            maxlength="100"
+                            value="<?= htmlspecialchars($usuario->getCiudad() ?? '') ?>">
                     </div>
                 </div>
 
@@ -101,7 +111,7 @@
                 <div class="row align-items-end">
 
                     <!-- Nueva contraseña -->
-                    <div class="col-12 col-md-6 mb-3">
+                    <div class="col-12 col-md-9 mb-3">
                         <label for="password" class="form-label sourceSans">Nueva contraseña</label>
                         <input type="password" id="password" name="password" class="form-control"
                             minlength="6" maxlength="50"
@@ -109,7 +119,7 @@
                     </div>
 
                     <!-- Botón guardar -->
-                    <div class="col-12 col-md-6 mb-3 text-md-end">
+                    <div class="col-12 col-md-3 mb-3 text-md-end">
                         <button type="submit" class="botonRL vueling">GUARDAR</button>
                     </div>
                 </div>
