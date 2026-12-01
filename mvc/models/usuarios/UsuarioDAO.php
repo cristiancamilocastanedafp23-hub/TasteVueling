@@ -67,19 +67,19 @@ class UsuarioDAO {
     }
 
     // Actualizar los datos del usuario
-    public static function updateUser($id, $nombre, $fechaNacimiento, $email, $telefono, $direccion)
+    public static function updateUser($id, $nombre, $fechaNacimiento, $email, $telefono, $direccion, $ciudad)
     {
         // Abrimos conexión
         $conexion = DataBase::connect();
 
         // Definimos consulta
         $statement = $conexion->prepare(
-            "UPDATE usuarios SET nombre = ?, fecha_nacimiento = ?, email = ?, telefono = ?, direccion = ?
+            "UPDATE usuarios SET nombre = ?, fecha_nacimiento = ?, email = ?, telefono = ?, direccion = ?, ciudad = ?
             WHERE id = ?"
         );
 
         // Preparamos la consulta
-        $statement->bind_param("sssssi", $nombre, $fechaNacimiento, $email, $telefono, $direccion, $id);
+        $statement->bind_param("ssssssi", $nombre, $fechaNacimiento, $email, $telefono, $direccion, $ciudad, $id);
 
         // Ejecutamos la consulta
         $correcto = $statement->execute();

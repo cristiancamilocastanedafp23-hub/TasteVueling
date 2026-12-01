@@ -10,6 +10,7 @@ class Usuario
     protected $password;
     protected $telefono;
     protected $direccion;
+    protected $ciudad;
     protected $fecha_nacimiento;
     protected $rol = "Cliente";
     protected $fecha_registro;
@@ -21,7 +22,7 @@ class Usuario
 
     /* Constructor */
     public function __construct($id = null, $nombre = null, $email = null, $password = null, $telefono = null,
-        $direccion = null, $fecha_nacimiento = null, $rol = null,$fecha_registro = null) 
+        $direccion = null, $ciudad = null, $fecha_nacimiento = null, $rol = null,$fecha_registro = null) 
     {
         if ($id !== null) {
             $this->id = $id;
@@ -40,6 +41,9 @@ class Usuario
         }
         if ($direccion !== null) {
             $this->direccion = $direccion;
+        }
+        if ($ciudad !== null) {
+            $this->ciudad = $ciudad;
         }
         if ($fecha_nacimiento !== null) {
             $this->fecha_nacimiento = $fecha_nacimiento;
@@ -123,6 +127,18 @@ class Usuario
     public function setDireccion($direccion)
     {
         $this->direccion = $direccion;
+        return $this;
+    }
+
+    // Ciudad
+    public function getCiudad()
+    {
+        return $this->ciudad;
+    }
+
+    public function setCiudad($ciudad)
+    {
+        $this->ciudad = $ciudad;
         return $this;
     }
 

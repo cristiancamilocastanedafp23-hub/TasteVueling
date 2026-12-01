@@ -43,6 +43,7 @@ class panelUserController
             $email           = trim($_POST["email"] ?? '');
             $telefono        = trim($_POST["telefono"] ?? '');
             $direccion       = trim($_POST["direccion"] ?? '');
+            $ciudad          = trim($_POST["ciudad"] ?? '');
             $password        = trim($_POST["password"] ?? '');
 
             // Comprobamos los campos obligatorios
@@ -69,6 +70,10 @@ class panelUserController
             elseif (strlen($direccion) > 150) {
                 $_SESSION['panel_error'] = "La dirección no puede superar los 150 caracteres.";
             }
+            // Ciudad: máximo 100 caracteres 
+            elseif (strlen($ciudad) > 100) { 
+                $_SESSION['panel_error'] = "La ciudad no puede superar los 100 caracteres.";
+            }
             // Contraseña: mínimo 6 caracteres (solo si ha escrito una)
             elseif ($password !== '' && strlen($password) < 6) {
                 $_SESSION['panel_error'] = "La contraseña debe tener al menos 6 caracteres.";
@@ -81,7 +86,7 @@ class panelUserController
                     $_SESSION['panel_error'] = "Ese correo ya está en uso.";
                 } else {
                     // Guardamos los datos
-                    UsuarioDAO::updateUser($_SESSION['usuario']['id'], $nombre, $fechaNacimiento, $email, $telefono, $direccion);
+                    UsuarioDAO::updateUser($_SESSION['usuario']['id'], $nombre, $fechaNacimiento, $email, $telefono, $direccion, $ciudad);
 
                     // Solo cambiamos la contraseña si ha escrito una nueva
                     if ($password !== '') {
