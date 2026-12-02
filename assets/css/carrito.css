@@ -25,6 +25,8 @@
 .degradadoProductos{
    background: #FFFFFFB3;
    border-radius: 20px;
+   padding-bottom: 20px;
+   padding-top: 20px;
 }
 
 /* =====================================
@@ -126,4 +128,29 @@
 .lineaPuntos {
    flex: 1;
    border-bottom: 2px dotted black;
+}
+
+/* =====================================
+   EN CASO DE QUE NO HAYA PRODUCTOS
+===================================== */
+.maleta-triste{
+   background-image: url('/TasteVueling/assets/icons/carrito/maletaTriste.svg');
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   width: 100px;
+   height: 100px;
+   cursor: pointer;
+   align-items: center;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+@media (max-width: 767px) {
+   /*Margenes en la version movil*/
+   .degradadoProductos {
+      margin-top: 40px;
+      margin-bottom: 40px;
+   }
 }

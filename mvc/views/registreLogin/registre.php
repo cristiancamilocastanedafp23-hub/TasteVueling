@@ -25,7 +25,10 @@
 
             <!-- Fecha de nacimiento --> 
             <div class="mb-3">
-                <input type="date" name="fecha-nacimiento" class="form-control labelInput" required>
+                <input type="date" name="fecha-nacimiento" class="form-control labelInput"
+                    min="1910-01-01"
+                    max="2008-12-31"
+                required>
             </div>
 
             <!-- Correo -->

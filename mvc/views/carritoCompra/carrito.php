@@ -27,15 +27,16 @@
     <div class="mt-4 degradadoProductos">
 
         <!-- Titulo -->
-        <h4 class="py-4 ms-4 fw-bold sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
+        <h4 class="ms-4 fw-bold text-center sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
 
         <!-- Si el carrito está vacío -->
         <?php if (empty($carrito)) { ?>
 
             <!-- Mensaje de carrito vacío -->
-            <div class="text-center py-5 sourceSans">
+            <div class="sourceSans d-flex flex-column align-items-center">
+                <div class="maleta-triste"></div>
                 <h4 class="fw-bold">Tu maleta está vacía</h4>
-                <p>Todavía no has añadido ningún producto.</p>
+                <p>Todavía no has añadido nada para viajar.</p>
                 <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none">
                     Ver la carta
                 </a>

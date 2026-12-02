@@ -23,10 +23,15 @@ class usuarioController
             if ($nombre === '' || $email === '' || $fechaNacimiento === '' || $password === '') {
                 $_SESSION['error_registro'] = "Rellena todos los campos.";
             }
+            // Comprobamos que la fecha de nacimiento sea válida
+            elseif ($fechaNacimiento > '2008-12-31' || $fechaNacimiento < '1910-01-01') {
+                $_SESSION['error_registro'] = "La fecha de nacimiento no es válida.";
+            }
             // Comprobamos que el email no exista ya
             elseif (UsuarioDAO::getEmail($email) !== null) {
                 $_SESSION['error_registro'] = "Ya existe una cuenta con ese correo.";
-            } // Si todo es válido, creamos el usuario
+            }
+            // Si todo es válido, creamos el usuario
             else {
                 UsuarioDAO::createUser($nombre, $email, $fechaNacimiento, $password);
                 $_SESSION['registro_valido'] = "Cuenta creada. Ya puedes acceder.";
