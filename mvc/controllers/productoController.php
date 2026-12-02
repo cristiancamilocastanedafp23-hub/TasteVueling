@@ -1,4 +1,6 @@
 <?php
+// Incluimos el archivo DAO de los puntos 
+include_once("mvc/models/usuarios/UsuarioDAO.php");
 
 // Incluimos el archivo DAO de las categorias
 include_once("mvc/models/categorias/CategoriaDAO.php");
@@ -14,9 +16,6 @@ include_once("mvc/models/ingredientes/Ingrediente_ProductoDAO.php");
 
 // Incluimos el archivo DAO de los ingredientes de los productos
 include_once("mvc/models/ingredientes/AlergenoDAO.php");
-
-// Incluimos el archivo DAO de los puntos 
-include_once("mvc/models/ofertas/puntos/Puntos.php");
 
 // Creamos la clase controller de producto
 class productoController
@@ -95,8 +94,8 @@ class productoController
         }
 
         // Obtenemos los puntos que gana el usuario
-        $puntosObtenidos = Puntos::puntosObtener($precioTotal);
-
+        $puntos = Usuario::calcularPuntosObtenidos($precioTotal);
+        
         // Botón "Añadir al carrito"
         if (isset($_POST['accion']) && $_POST['accion'] === 'anadir') {
 

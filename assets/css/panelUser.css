@@ -1,3 +1,9 @@
+/*Linea negra que sale debajo de los titulos*/
+.lineaNegra{
+    padding-bottom: 15px;
+    border-bottom: 2px solid #000;
+}
+
 /* =====================================
    FORMULARIO DATOS PERSONALES
 ===================================== */
@@ -22,4 +28,28 @@
     border-color: #000000;
     border-width: 2px;
     box-shadow: none;
+}
+
+/* =====================================
+   PUNTOS Y OFERTAS
+===================================== */
+
+/*Icono de la oferta*/
+.offer-icon{
+    background-image: url('/TasteVueling/assets/icons/panelUser/offer.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
+
+/*Icono de los puntos*/
+.monedas-icon{
+    background-image: url('/TasteVueling/assets/icons/panelUser/monedas.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 30px;
+    height: 30px;
 }

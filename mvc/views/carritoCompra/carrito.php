@@ -133,6 +133,36 @@
                     </div>
                 </div>
             <?php } ?>
+            
+            <!-- Tarjeta de descuentos (solo si hay sesión iniciada) -->
+            <?php if (isset($_SESSION['usuario'])) { ?>
+                <div class="mx-3 mb-4">
+                    <div class="tarjetaProductos p-3 sourceSans">
+
+                        <form action="<?= url ?>?controller=carrito&action=aplicarOferta" method="POST">
+                            <label for="oferta_id" class="fw-bold mb-2">Selecciona si tienes descuentos disponibles:</label>
+
+                            <!-- Al cambiar el desplegable se envía solo -->
+                            <select name="oferta_id" id="oferta_id" class="form-select" onchange="this.form.submit()">
+                                <option value="0">Sin descuento</option>
+
+                                <?php foreach ($ofertasDisponibles as $oferta) { ?>
+                                    <option value="<?= $oferta->getId() ?>"
+                                        <?= (isset($_SESSION['oferta_id']) && $_SESSION['oferta_id'] == $oferta->getId()) ? 'selected' : '' ?>>
+                                        <?= htmlspecialchars($oferta->getNombre()) ?> (-<?= $oferta->getValor() ?>%)
+                                    </option>
+                                <?php } ?>
+                            </select>
+                        </form>
+
+                        <!-- Si no tiene ninguna disponible -->
+                        <?php if (empty($ofertasDisponibles)) { ?>
+                            <p class="mt-2 mb-0 textoBase">Ahora mismo no tienes descuentos disponibles.</p>
+                        <?php } ?>
+
+                    </div>
+                </div>
+            <?php } ?>
 
         <?php } ?>
         
@@ -151,6 +181,15 @@
                             <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($subtotal, 2, ',', '.'); ?> €</strong>
                         </div>
+
+                        <!-- Descuento (solo si hay uno aplicado) -->
+                        <?php if ($descuento > 0) { ?>
+                            <div class="d-flex align-items-baseline mb-2">
+                                <span>Descuento</span>
+                                <span class="lineaPuntos mx-2"></span>
+                                <strong>-<?php echo number_format($descuento, 2, ',', '.'); ?> €</strong>
+                            </div>
+                        <?php } ?>
 
                         <!-- IVA -->
                         <div class="d-flex align-items-baseline mb-2">

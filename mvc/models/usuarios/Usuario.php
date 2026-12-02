@@ -14,6 +14,7 @@ class Usuario
     protected $fecha_nacimiento;
     protected $rol = "Cliente";
     protected $fecha_registro;
+    protected $puntos = 0;
 
     /*
     - fetch_object() rellena las propiedades ANTES de llamar al constructor.
@@ -22,7 +23,7 @@ class Usuario
 
     /* Constructor */
     public function __construct($id = null, $nombre = null, $email = null, $password = null, $telefono = null,
-        $direccion = null, $ciudad = null, $fecha_nacimiento = null, $rol = null,$fecha_registro = null) 
+        $direccion = null, $ciudad = null, $fecha_nacimiento = null, $rol = null,$fecha_registro = null, $puntos = null) 
     {
         if ($id !== null) {
             $this->id = $id;
@@ -53,6 +54,9 @@ class Usuario
         }
         if ($fecha_registro !== null) {
             $this->fecha_registro = $fecha_registro;
+        }
+        if ($puntos !== null) {
+            $this->puntos = $puntos;
         }
     }
 
@@ -176,5 +180,23 @@ class Usuario
     {
         $this->fecha_registro = $fecha_registro;
         return $this;
+    }
+    
+    // Puntos
+    public function getPuntos()
+    {
+        return $this->puntos;
+    }
+
+    public function setPuntos($puntos)
+    {
+        $this->puntos = $puntos;
+        return $this;
+    }
+
+    // Calcula cuántos puntos gana el usuario por un importe
+    public static function calcularPuntosObtenidos($importe)
+    {
+        return (int) floor($importe * 10);
     }
 }

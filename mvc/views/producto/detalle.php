@@ -108,7 +108,7 @@
                     <!-- Icono y cantidad de puntos ganados -->
                     <div class="d-flex gap-2 mb-2">
                         <div class="moneda-icon"></div>
-                        <span id="puntosObtenidos" class="textoAmarillo fw-bold"> + <?= htmlspecialchars($puntosObtenidos) ?> PUNTOS OBTENIDOS </span>
+                        <span id="puntosObtenidos" class="textoAmarillo fw-bold"> + <?= htmlspecialchars($puntos) ?> PUNTOS OBTENIDOS </span>
                     </div>
                     
                     <!-- Texto -->
