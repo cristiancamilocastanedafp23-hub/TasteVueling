@@ -1,7 +1,10 @@
 <?php
 
-// Incluimos los DAO que necesita el panel
+// Incluimos el archivo DAO que necesita el panel
 include_once("mvc/models/usuarios/UsuarioDAO.php");
+
+// Incluimos el DAO de ofertas
+include_once('mvc/models/ofertas/OfertaDAO.php');
 
 // Creamos la clase controller del panel de usuario
 class panelUserController
@@ -17,6 +20,9 @@ class panelUserController
 
         // Datos actualizados del usuario
         $usuario = UsuarioDAO::getEmail($_SESSION['usuario']['email']);
+
+        // Recuperamos las ofertas activas para enseñarlas en el panel
+        $ofertas = OfertaDAO::getActivas();
 
         // Definimos la variable con la ruta
         $view = "mvc/views/panelUsuario/panelUser.php";

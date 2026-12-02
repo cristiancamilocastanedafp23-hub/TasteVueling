@@ -1,6 +1,12 @@
 <?php 
+// Incluimos el archivo DAO de los usuarios
+include_once("mvc/models/usuarios/UsuarioDAO.php");
+
 // Incluimos el archivo DAO de las bebidas
 include_once("mvc/models/bebidas/BebidaDAO.php");
+
+// Incluimos el archivo DAO de las ofertas
+include_once("mvc/models/ofertas/OfertaDAO.php");
 
 // Creamos la clase controller del carrito
 class carritoController
@@ -17,15 +23,69 @@ class carritoController
             $subtotal += $producto['precio'] * ($producto['cantidad'] ?? 1);
         }
 
-        // IVA (10%) y total
-        $iva = $subtotal * 0.10;
-        $total = $subtotal + $iva;
+        // Ofertas que el usuario puede usar
+        $ofertasDisponibles = [];
+
+        if (isset($_SESSION['usuario'])) {
+            $usuario = UsuarioDAO::getEmail($_SESSION['usuario']['email']);
+
+            $primeraCompra = true;
+
+            foreach (OfertaDAO::getActivas() as $oferta) {
+                // Ofertas que cuestan puntos: solo si le llegan
+                if ($oferta->getPuntosNecesarios() > 0) {
+                    if ($usuario->getPuntos() >= $oferta->getPuntosNecesarios()) {
+                        $ofertasDisponibles[] = $oferta;
+                    }
+                }
+                // Ofertas sin puntos (primera compra): solo si es su primer pedido
+                elseif ($primeraCompra) {
+                    $ofertasDisponibles[] = $oferta;
+                }
+            }
+        }
+
+        // Calculamos el descuento de la oferta elegida
+        $descuento = 0;
+
+        if (isset($_SESSION['oferta_id'])) {
+            foreach ($ofertasDisponibles as $oferta) {
+                if ($oferta->getId() == $_SESSION['oferta_id']) {
+                    $descuento = $oferta->calcularDescuento($carrito, $subtotal);
+                }
+            }
+        }
+
+        // IVA (10%) sobre el subtotal ya con el descuento, y total
+        $base = $subtotal - $descuento;
+        $iva = $base * 0.10;
+        $total = $base + $iva;
 
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/carrito.php";
         
         // La incluimos en el main.php
         include_once 'mvc/views/main.php';
+    }
+
+    // Funcion que guarda la oferta elegida en la sesion
+    public function aplicarOferta()
+    {
+        if ($_SERVER['REQUEST_METHOD'] == "POST") {
+            $id = (int) ($_POST['oferta_id'] ?? 0);
+
+            if ($id > 0) {
+                // Guardamos la oferta elegida
+                $_SESSION['oferta_id'] = $id;
+            } else {
+                // "Sin descuento"
+                unset($_SESSION['oferta_id']);
+            }
+        }
+
+        // Volvemos al carrito
+        header("Location: " . url . "?controller=carrito&action=showProducts");
+        exit;
     }
 
     // Funcion que elimina los productos

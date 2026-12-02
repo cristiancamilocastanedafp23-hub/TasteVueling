@@ -185,4 +185,9 @@ abstract class Oferta
         $this->puntos_necesarios = $puntos_necesarios;
         return $this;
     }
+
+    // Obligamos a que todas las hijas de esta clase
+    // tengan su forma de calcular el descuento
+    // y luego en el carrito solo llamar esta linea
+    abstract public function calcularDescuento(array $carrito, float $subtotal): float;
 }

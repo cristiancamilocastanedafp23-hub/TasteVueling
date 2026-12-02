@@ -38,7 +38,7 @@
         <div class="col-12">
 
             <!-- Titulo de mis datos -->
-            <div class="d-flex gap-2 mb-2">
+            <div class="d-flex gap-2 mb-3 lineaNegra">
                 <div class="personalInfo-icon"></div>
                 <h4 class="vueling">MIS DATOS</h4>
             </div>
@@ -126,6 +126,70 @@
 
             </form>
         </div>
+    </div>
+
+    <!-- PUNTOS Y OFERTAS -->
+    <div class="row">
+        <div class="col-12 vueling mt-3 lineaNegra d-flex justify-content-between align-items-center">
+
+            <!-- Icono de ofertas y título -->
+            <div class="d-flex align-items-center gap-2">
+                <!-- Icono -->
+                <div class="offer-icon"></div>
+                <!-- Titulo -->
+                <h4 class="mb-0">TUS PUNTOS Y OFERTAS</h4>
+            </div>
+
+            <!-- Puntos y icono de la moneda -->
+            <div class="d-flex align-items-center gap-2">
+                <!-- Cantidad de puntos -->
+                <p class="mb-0"><?= $usuario->getPuntos() ?> <span class="sourceSans fw-bold">pts</span></p>
+                <!-- Icono de las monedas -->
+                <div class="monedas-icon"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Listado de ofertas -->
+    <div class="row mt-3">
+
+        <?php foreach ($ofertas as $oferta): ?>
+            <div class="col-12 col-md-6 mb-3">
+                <div class="oferta p-3 border">
+
+                    <!-- Nombre y descripcion -->
+                    <h5 class="vueling"><?= htmlspecialchars($oferta->getNombre()) ?></h5>
+                    <p class="sourceSans"><?= htmlspecialchars($oferta->getDescripcion()) ?></p>
+
+                    <!-- Puntos necesarios (solo si la oferta los pide) -->
+                    <?php if ($oferta->getPuntosNecesarios() > 0): ?>
+                        <p class="sourceSans fw-bold">
+                            <?= $oferta->getPuntosNecesarios() ?> pts
+                        </p>
+
+                        <!-- Mensaje segun si le llegan los puntos o no -->
+                        <?php if ($usuario->getPuntos() >= $oferta->getPuntosNecesarios()): ?>
+                            <span class="text-success sourceSans">¡La puedes canjear!</span>
+                        <?php else: ?>
+                            <span class="text-muted sourceSans">Te faltan puntos</span>
+                        <?php endif; ?>
+
+                    <?php else: ?>
+                        <span class="sourceSans">Se aplica automáticamente</span>
+                    <?php endif; ?>
+
+                </div>
+            </div>
+        <?php endforeach; ?>
+
+        <!-- Si no hay ofertas activas -->
+        <?php if (empty($ofertas)): ?>
+            <div class="col-12">
+                <p class="sourceSans">Ahora mismo no hay ofertas disponibles.</p>
+            </div>
+        <?php endif; ?>
+
     </div>
 
 </div>
