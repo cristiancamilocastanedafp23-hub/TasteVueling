@@ -58,5 +58,10 @@ if (!is_callable([$controller, $action])) {
     showError(404, "No existe la action \"" . $action . "\" en " . $nombre_controller);
 }
 
+// Anunciamos el json antes de llamar al controlador
+if($action === "api"){
+    header("Content-Type: application/json; charset=utf-8");
+}
+
 // Ejecuta
 $controller->$action();

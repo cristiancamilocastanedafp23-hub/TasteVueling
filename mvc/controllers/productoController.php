@@ -5,6 +5,9 @@ include_once("mvc/models/usuarios/UsuarioDAO.php");
 // Incluimos el archivo DAO de las categorias
 include_once("mvc/models/categorias/CategoriaDAO.php");
 
+// Incluimos el archivo DAO general de productos
+include_once("mvc/models/ProductoDAO.php");
+
 // Incluimos el archivo DAO de los platos de la carta
 include_once("mvc/models/platos/PlatoDAO.php");
 
@@ -169,5 +172,64 @@ class productoController
         // Cargamos la vista dentro del main.php
         $view = "mvc/views/producto/detalle.php";
         include_once 'mvc/views/main.php';
+    }
+
+    // Endpoint API para devolver o recibir productos en JSON
+    public function api()
+    {
+        $metodo = $_SERVER['REQUEST_METHOD'];
+
+        switch ($metodo) {
+            case 'GET':
+                http_response_code(200);
+                echo ProductoDAO::getAllJson();
+                break;
+
+            case 'POST':
+                $this->recibirPost();
+                break;
+
+            default:
+                header('Allow: GET, POST');
+                $this->json(405, ['error' => 'Método no permitido']);
+        }
+    }
+    // Recibir y validar los datos JSON enviados por POST
+    private function recibirPost(): void
+    {
+        // Leemos el cuerpo crudo de la petición (el JSON enviado por fetch)
+        $datos = json_decode(file_get_contents('php://input'), true);
+
+        // Comprobamos que realmente llegó un JSON válido
+        if (!is_array($datos)) {
+            $this->json(400, ['error' => 'JSON inválido']);
+            return;
+        }
+
+        // Extraemos y limpiamos los campos adaptados a tu tabla 'productos'
+        $nombre = trim($datos['nombre'] ?? '');
+        $tipo   = trim($datos['tipo'] ?? '');
+        $precio = $datos['precio'] ?? null;
+
+        // Validamos que los campos obligatorios vengan correctos
+        if ($nombre === '' || $tipo === '' || !is_numeric($precio)) {
+            $this->json(422, ['error' => 'Campos inválidos']);
+            return;
+        }
+
+        // Respondemos 200 confirmando la recepción (en esta práctica aún no se guarda en BBDD)
+        $this->json(200, [
+            'mensaje' => 'Datos recibidos',
+            'datos'   => $datos
+        ]);
+    }
+    
+
+    // Función reutilizable para responder con código HTTP y JSON
+    private function json(int $codigo, array $datos): void
+    {
+        http_response_code($codigo);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode($datos, JSON_UNESCAPED_UNICODE);
     }
 }
