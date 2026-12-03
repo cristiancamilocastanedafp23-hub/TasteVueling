@@ -39,7 +39,7 @@
                     <!-- Texto informativo -->
                     <h6 class="sourceSans textoForm">Comprueba que tus datos sean correctos para que podamos preparar tu viaje</h6>
                     <!-- Formulario -->
-                    <form id="form-checkout" action="<?= url ?>?controller=pedido&action=finalizar" method="POST">
+                    <form id="form-checkout" action="<?= url ?>?controller=pedido&action=confirmar" method="POST">
 
                         <!-- Nombre y teléfono -->
                         <div class="row">
@@ -109,9 +109,64 @@
                     </form>
                 </div>
 
-                <!-- 5 columnas: tiquet (lo hacemos después) -->
-                <div class="col-12 col-md-5 p-3">
+
+                <!-- 5 columnas: tiquet resumen del pedido -->
+                <div class="col-12 col-md-5 p-4 border-start-md d-flex flex-column justify-content-between">
+                    <div>
+                        <h4 class="vueling mt-3">RESUMEN DEL BILLETE</h4>
+
+                        <div class="sourceSans mt-3">
+                            <!-- Listado de productos del carrito -->
+                            <?php foreach ($carrito as $producto): ?>
+                                <?php $cantidad = $producto['cantidad'] ?? 1; ?>
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span>
+                                        <?= $cantidad ?>x <?= htmlspecialchars($producto['nombre']) ?>
+                                    </span>
+                                    <span>
+                                        <?= number_format((float)$producto['precio'] * $cantidad, 2, ',', '.') ?> €
+                                    </span>
+                                </div>
+                            <?php endforeach; ?>
+
+                            <hr>
+
+                            <!-- Subtotal -->
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span><?= number_format((float)$subtotal, 2, ',', '.') ?> €</span>
+                            </div>
+
+                            <!-- Descuento (solo si hay oferta aplicada) -->
+                            <?php if ((float)$descuento > 0): ?>
+                                <div class="d-flex justify-content-between mb-2 text-success">
+                                    <span>Descuento aplicado:</span>
+                                    <span>-<?= number_format((float)$descuento, 2, ',', '.') ?> €</span>
+                                </div>
+                            <?php endif; ?>
+
+                            <!-- IVA -->
+                            <div class="d-flex justify-content-between mb-3">
+                                <span>IVA (10%):</span>
+                                <span><?= number_format((float)$iva, 2, ',', '.') ?> €</span>
+                            </div>
+
+                            <hr>
+
+                            <!-- Total -->
+                            <div class="d-flex justify-content-between fs-5 fw-bold">
+                                <span>TOTAL A PAGAR:</span>
+                                <span><?= number_format((float)$total, 2, ',', '.') ?> €</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de pagar -->
+                    <div class="text-end mt-4">
+                        <button type="submit" form="form-checkout" class="botonFinalizar vueling">PAGAR</button>
+                    </div>
                 </div>
+                
             </div>
         </div>
 

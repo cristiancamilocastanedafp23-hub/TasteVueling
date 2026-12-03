@@ -12,7 +12,7 @@ class OfertaDescuento extends Oferta
         return parent::__construct($id,$nombre,$descripcion,$tipo,$valor,$codigo,$fecha_inicio,$fecha_fin,$activa,$puntos_necesarios);
     }
 
-    // Funcion que calcular el descuento, la que hemos definido en la clase padre
+    // Funcion que calcula el descuento para su tipo, la que hemos definido en la clase padre
     public function calcularDescuento(array $carrito, float $subtotal): float
     {
         // Calculamos el 20%
