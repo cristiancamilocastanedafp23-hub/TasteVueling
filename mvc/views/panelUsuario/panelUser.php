@@ -129,7 +129,7 @@
     </div>
 
     <!-- PUNTOS Y OFERTAS -->
-    <div class="row">
+    <div class="row" id="puntosOfertas">
         <div class="col-12 vueling mt-3 lineaNegra d-flex justify-content-between align-items-center">
 
             <!-- Icono de ofertas y título -->
