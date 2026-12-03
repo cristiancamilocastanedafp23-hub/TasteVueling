@@ -97,9 +97,9 @@
                 ¡Solo por registrarte, ya formas parte de una experiencia llena de sabor!</p>
                 
                 <?php if (isset($_SESSION['usuario'])): ?>
-                    <a href="<?= url ?>?controller=panelUser&action=index" class="botonClub vueling align-self-start">MIS PUNTOS</a>
+                    <a href="<?= url ?>?controller=panelUser&action=index#puntosOfertas" class="botonClub vueling align-self-start">MIS PUNTOS</a>
                 <?php else: ?>
-                    <a href="#" class="botonClub vueling align-self-start">ÚNETE AL CLUB</a>
+                    <a href="#" class="botonClub vueling align-self-start" data-bs-toggle="offcanvas" data-bs-target="#registrePanel" aria-controls="registrePanel">ÚNETE AL CLUB</a>
                 <?php endif; ?>
 
             </div>

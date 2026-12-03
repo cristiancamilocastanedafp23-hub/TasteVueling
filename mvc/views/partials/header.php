@@ -10,10 +10,10 @@
 
         <!-- 3 columnas vacias y 6 columnas: Inicio y carta, logo y Club y Alérgenos -->
         <div class="col-md-6 offset-md-3">
-            <div class="d-flex justify-content-between align-items-center gap-4">
+            <div class="d-flex justify-content-between align-items-center gap-2">
 
                 <!-- Inicio y Carta -->
-                <ul class="navbar-nav d-flex gap-5 align-items-center vueling">
+                <ul class="navbar-nav d-flex gap-3 gap-xl-5 align-items-center vueling">
                     <li class="nav-item">
                         <a href="<?php echo url . "?controller=home" ?>" class="nav-link text-dark"> INICIO </a>
                     </li>
@@ -30,7 +30,7 @@
                 </a>
 
                 <!-- Club y Alérgenos -->
-                <ul class="navbar-nav d-flex gap-5 align-items-center vueling">
+                <ul class="navbar-nav d-flex gap-3 gap-xl-5 align-items-center vueling">
                     <li class="nav-item">
                         <a href="<?php echo url . "?controller=home#club"?>" class="nav-link text-dark"> CLUB </a>
                     </li>
@@ -44,8 +44,8 @@
             
         </div>
 
-        <!-- 1 columnas vacia y 2 columnas: Usuario y Carrito -->
-        <div class="col-md-2 offset-md-1 d-flex gap-3">
+        <!-- 3 columnas: Usuario y Carrito -->
+        <div class="col-md-3 d-flex align-items-center justify-content-end gap-3 flex-nowrap">
             <!-- Condicional para detectar que hay sesión -->
             <?php if (isset($_SESSION['usuario'])): ?>
 
@@ -53,7 +53,7 @@
                 <div class="dropdown">
                     <!-- Nombre del usuario que tenga sesión iniciada -->
                     <a href="#" class="dropdown-toggle usuario-nombre text-decoration-none text-nowrap vueling" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?= htmlspecialchars($_SESSION['usuario']['nombre']) ?>
+                        <span class="usuario-nombre-texto"><?= htmlspecialchars($_SESSION['usuario']['nombre']) ?></span>
                     </a>
 
                     <!-- Menú desplegable -->
