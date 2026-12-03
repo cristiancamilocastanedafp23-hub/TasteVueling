@@ -20,18 +20,8 @@ abstract class Oferta
     */
 
     /* Constructor */
-    public function __construct(
-        $id = null,
-        $nombre = null,
-        $descripcion = null,
-        $tipo = null,
-        $valor = null,
-        $codigo = null,
-        $fecha_inicio = null,
-        $fecha_fin = null,
-        $activa = null,
-        $puntos_necesarios = null
-    ) {
+    public function __construct($id = null, $nombre = null, $descripcion = null, $tipo = null, $valor = null,$codigo = null, $fecha_inicio = null, $fecha_fin = null, $activa = null,$puntos_necesarios = null) 
+    {
         if ($id !== null) {
             $this->id = $id;
         }

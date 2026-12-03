@@ -34,14 +34,19 @@
 
             <!-- Mensaje de carrito vacío -->
             <div class="sourceSans d-flex flex-column align-items-center">
+                <!-- Icono -->
                 <div class="maleta-triste"></div>
+                <!-- Titulo -->
                 <h4 class="fw-bold">Tu maleta está vacía</h4>
+                <!-- Texto -->
                 <p>Todavía no has añadido nada para viajar.</p>
+                <!-- Boton a la carta -->
                 <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none">
                     Ver la carta
                 </a>
             </div>
 
+        <!-- Si el carrito no está vacio -->
         <?php } else { ?>
 
             <!-- Bucle que enseña los productos seleccionados por el usuario -->
@@ -138,16 +143,22 @@
             <!-- Tarjeta de descuentos (solo si hay sesión iniciada) -->
             <?php if (isset($_SESSION['usuario'])) { ?>
                 <div class="mx-3 mb-4">
+                    <!-- Tarjeta -->
                     <div class="tarjetaProductos p-3 sourceSans">
-
+                        <!-- Formulario -->
                         <form action="<?= url ?>?controller=carrito&action=aplicarOferta" method="POST">
+                            <!-- Vinculamos el label con el desplegable -->
                             <label for="oferta_id" class="fw-bold mb-2">Selecciona si tienes descuentos disponibles:</label>
 
                             <!-- Al cambiar el desplegable se envía solo -->
                             <select name="oferta_id" id="oferta_id" class="form-select" onchange="this.form.submit()">
+                                <!-- En caso que no quiera usar descuento -->
                                 <option value="0">Sin descuento</option>
 
+                                <!-- Recorre las ofertas disponibles -->
                                 <?php foreach ($ofertasDisponibles as $oferta) { ?>
+                                    <!-- Comprueba el id de la oferta, como está seleccionado
+                                    lo enseña ya que sino al recargar jamás lo enseñaria -->
                                     <option value="<?= $oferta->getId() ?>"
                                         <?= (isset($_SESSION['oferta_id']) && $_SESSION['oferta_id'] == $oferta->getId()) ? 'selected' : '' ?>>
                                         <?= htmlspecialchars($oferta->getNombre()) ?> (-<?= $oferta->getValor() ?>%)
@@ -169,6 +180,7 @@
         
         <!-- Resumen del pedido (solo si hay productos) -->
         <?php if (!empty($carrito)) { ?>
+            <!-- Tarjeta -->
             <div class="tarjetaResumen mt-4 p-4 sourceSans">
                 <div class="row align-items-center">
 
@@ -202,6 +214,8 @@
 
                     <!-- Total y botón -->
                     <div class="col-12 col-md-6 d-flex flex-column align-items-end mt-4 mt-md-0">
+
+                        <!-- Precio total -->
                         <span>TOTAL:</span>
                         <h1 class="vueling m-0"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
 

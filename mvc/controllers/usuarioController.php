@@ -6,7 +6,6 @@ include_once("mvc/models/usuarios/UsuarioDAO.php");
 // Creamos la clase controller del home
 class usuarioController
 {
-
     // Registro del usuario
     public function register()
     {
@@ -89,4 +88,87 @@ class usuarioController
         exit;
     }
     
+    // Buscar usuario por ID
+    public static function getById($id)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("SELECT * FROM usuarios WHERE id = ?");
+
+        // Preparamos la consulta
+        $statement->bind_param("i", $id);
+
+        // Ejecutamos la consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $resultado = $statement->get_result();
+
+        $usuario = $resultado->fetch_object("Usuario");
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos el objeto o null
+        return $usuario ?: null;
+    }
+
+    // Sumar puntos al usuario tras completar un pedido
+    public static function sumarPuntos($id, $puntos)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("UPDATE usuarios SET puntos = puntos + ? WHERE id = ?");
+
+        // Preparamos la consulta (2 enteros: ii)
+        $statement->bind_param("ii", $puntos, $id);
+
+        // Ejecutamos la consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Restar puntos al usuario al canjear una oferta (valida saldo suficiente en SQL)
+    public static function restarPuntos($id, $puntos)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta asegurando que tenga saldo suficiente
+        $statement = $conexion->prepare("UPDATE usuarios SET puntos = puntos - ? WHERE id = ? AND puntos >= ?");
+
+        // Preparamos la consulta (3 enteros: iii)
+        $statement->bind_param("iii", $puntos, $id, $puntos);
+
+        // Ejecutamos la consulta
+        $statement->execute();
+
+        // Comprobamos que realmente se haya actualizado una fila, es decir,
+        // que habia puntos suficientes, para evitar negativos
+        $correcto = $statement->affected_rows > 0;
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
 }

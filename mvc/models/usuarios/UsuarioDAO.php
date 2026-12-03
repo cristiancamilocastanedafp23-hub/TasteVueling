@@ -66,6 +66,36 @@ class UsuarioDAO {
         return $usuario ?: null;
     }
 
+    // Buscar usuario por ID
+    public static function getById($id)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("SELECT * FROM usuarios WHERE id = ?");
+
+        // Preparamos la consulta
+        $statement->bind_param("i", $id);
+
+        // Ejecutamos la consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $resultado = $statement->get_result();
+
+        $usuario = $resultado->fetch_object("Usuario");
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos el objeto o null
+        return $usuario ?: null;
+    }
+
     // Actualizar los datos del usuario
     public static function updateUser($id, $nombre, $fechaNacimiento, $email, $telefono, $direccion, $ciudad)
     {
@@ -108,6 +138,59 @@ class UsuarioDAO {
 
         // Ejecutamos la consulta
         $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Sumar puntos al usuario tras hacer un pedido
+    public static function sumarPuntos($id, $puntos)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $statement = $conexion->prepare("UPDATE usuarios SET puntos = puntos + ? WHERE id = ?");
+
+        // Preparamos la consulta (2 enteros: ii)
+        $statement->bind_param("ii", $puntos, $id);
+
+        // Ejecutamos la consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Restar puntos al usuario al canjear una oferta 
+    public static function restarPuntos($id, $puntos)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta asegurando que tenga saldo suficiente
+        $statement = $conexion->prepare("UPDATE usuarios SET puntos = puntos - ? WHERE id = ? AND puntos >= ?");
+
+        // Preparamos la consulta (3 enteros: iii)
+        $statement->bind_param("iii", $puntos, $id, $puntos);
+
+        // Ejecutamos la consulta
+        $statement->execute();
+
+        // Comprobamos que realmente se haya actualizado una fila (tenía puntos suficientes)
+        $correcto = $statement->affected_rows > 0;
 
         // Cerramos la consulta
         $statement->close();
