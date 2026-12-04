@@ -1,0 +1,281 @@
+
+/* =========================================
+   MIGAS DE PAN - PROCESO DE COMPRA
+========================================= */
+
+.migas-pan {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto 45px;
+    padding: 0 20px;
+}
+
+.migas-pan__linea {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+/* Línea de fondo */
+
+.migas-pan__linea::before {
+    content: "";
+    position: absolute;
+    top: 19px;
+    left: 16.666%;
+    right: 16.666%;
+    height: 3px;
+    background-color: #d9d9d9;
+    border-radius: 5px;
+}
+
+/* Línea de progreso */
+
+.migas-pan__progreso {
+    position: absolute;
+    top: 19px;
+    left: 16.666%;
+    height: 3px;
+    width: 0;
+    background-color: #f5df00;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+.migas-pan__progreso--paso-1 {
+    width: 0;
+}
+
+.migas-pan__progreso--paso-2 {
+    width: 33.333%;
+    animation: progresoPaso2 1.2s ease forwards;
+}
+
+.migas-pan__progreso--paso-3 {
+    width: 66.666%;
+    animation: progresoPaso3 1.2s ease forwards;
+}
+
+@keyframes progresoPaso2 {
+    from {
+        width: 0;
+    }
+
+    to {
+        width: 33.333%;
+    }
+}
+
+@keyframes progresoPaso3 {
+    from {
+        width: 33.333%;
+    }
+
+    to {
+        width: 66.666%;
+    }
+}
+
+/* Avión */
+
+.migas-pan__avion {
+    position: absolute;
+    top: 5px;
+    width: 30px;
+    height: 30px;
+    z-index: 3;
+    color: #222;
+}
+
+.migas-pan__avion--paso-1 {
+    left: calc(16.666% - 15px);
+}
+
+.migas-pan__avion--paso-2 {
+    left: calc(50% - 15px);
+    animation: avionPaso2 1.2s ease forwards;
+}
+
+.migas-pan__avion--paso-3 {
+    left: calc(83.333% - 15px);
+    animation: avionPaso3 1.2s ease forwards;
+}
+
+@keyframes avionPaso2 {
+    from {
+        left: calc(16.666% - 15px);
+    }
+
+    to {
+        left: calc(50% - 15px);
+    }
+}
+
+@keyframes avionPaso3 {
+    from {
+        left: calc(50% - 15px);
+    }
+
+    to {
+        left: calc(83.333% - 15px);
+    }
+}
+
+/* Etapas */
+
+.migas-pan__etapa {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.migas-pan__etapa a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Número de cada etapa */
+
+.migas-pan__numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 3px solid #d9d9d9;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #777;
+    font-weight: 700;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Etapa activa */
+
+.migas-pan__etapa.activa .migas-pan__numero {
+    border-color: #f5df00;
+    background-color: #f5df00;
+    color: #222;
+}
+
+/* Etapas completadas */
+
+.migas-pan__etapa.completada .migas-pan__numero {
+    border-color: #f5df00;
+    background-color: #f5df00;
+    color: #222;
+}
+
+/* Nombre de cada etapa */
+
+.migas-pan__nombre {
+    margin-top: 10px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.migas-pan__etapa.activa .migas-pan__nombre {
+    color: #222;
+    font-weight: 700;
+}
+
+.migas-pan__etapa.completada .migas-pan__nombre {
+    color: #444;
+}
+
+/* Enlace de navegación */
+
+.migas-pan__etapa a:hover .migas-pan__numero {
+    transform: scale(1.08);
+}
+
+.migas-pan__etapa a:hover .migas-pan__nombre {
+    color: #222;
+}
+
+/* Accesibilidad: reducir movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    .migas-pan__progreso,
+    .migas-pan__avion {
+        animation: none;
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .migas-pan {
+        margin: 25px auto 35px;
+        padding: 0 10px;
+    }
+
+    .migas-pan__linea::before,
+    .migas-pan__progreso {
+        top: 16px;
+    }
+
+    .migas-pan__numero {
+        width: 34px;
+        height: 34px;
+        font-size: 13px;
+        border-width: 2px;
+    }
+
+    .migas-pan__avion {
+        top: 5px;
+        width: 25px;
+        height: 25px;
+    }
+
+    .migas-pan__avion--paso-1 {
+        left: calc(16.666% - 12.5px);
+    }
+
+    .migas-pan__avion--paso-2 {
+        left: calc(50% - 12.5px);
+    }
+
+    .migas-pan__avion--paso-3 {
+        left: calc(83.333% - 12.5px);
+    }
+
+    @keyframes avionPaso2 {
+        from {
+            left: calc(16.666% - 12.5px);
+        }
+
+        to {
+            left: calc(50% - 12.5px);
+        }
+    }
+
+    @keyframes avionPaso3 {
+        from {
+            left: calc(50% - 12.5px);
+        }
+
+        to {
+            left: calc(83.333% - 12.5px);
+        }
+    }
+
+    .migas-pan__nombre {
+        font-size: 11px;
+        margin-top: 8px;
+    }
+}

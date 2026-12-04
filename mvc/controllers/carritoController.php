@@ -84,6 +84,9 @@ class carritoController
         $iva = $base * 0.10;
         $total = $base + $iva;
 
+        // Indicamos que es el primer paso de la compra
+        $pasoCompra = 1;
+
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/carrito.php";
         
