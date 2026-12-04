@@ -33,14 +33,14 @@
                 <!-- Boton  seleccionado -->
                 <?php if ($continente->getNombre() === $continenteSelect): ?>
 
-                    <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>" class="boton-continente activo">
+                    <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>#platos" class="boton-continente activo">
                         <?= htmlspecialchars($continente->getNombre()) ?>
                     </a>
 
                 <?php else: ?>
 
                     <!-- Botones sin seleccionar -->
-                    <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>" class="boton-continente">
+                    <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>#platos" class="boton-continente">
                         <?= htmlspecialchars($continente->getNombre()) ?>
                     </a>
                 <?php endif; ?>
@@ -50,7 +50,7 @@
     </div> 
     
     <!-- SECCION DE PLATOS POR CONTINENTES -->
-    <div class="margen">
+    <div class="margen" id="platos">
         <?php foreach ($continentes as $continente): ?>
 
             <!-- Recorremos para enseñar todas las categorias -->
