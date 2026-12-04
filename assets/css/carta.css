@@ -29,6 +29,11 @@
     color: #000000;
 }
 
+/*Para que al seleccionar el continente con el boton no tapemos el titulo*/
+#platos {
+    scroll-margin-top: 120px; 
+}
+
 /* =====================================
    TARJETAS DE LOS PRODUCTOS DE LA
    CARTA
@@ -38,7 +43,6 @@
 .tarjetas {
     width: 100%;
     height: 100%;
-    flex-direction: column;
     border: 1px solid #DDDDDD;
     border-radius: 12px;
     overflow: hidden;

@@ -66,8 +66,8 @@
                             <!-- Precio -->
                             <h5 class="precio vueling"> Desde  <?= htmlspecialchars($continente->getPrecio()) ?> €</h5>
 
-                            <!-- Boton de añadir a la carta -->
-                            <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>"
+                            <!-- Boton de ir a la carta, a la sección del continente -->
+                            <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>#platos"
                                 class="botonContinente">
                                     IR A <?=  htmlspecialchars($continente->getNombre()) ?>
                             </a>

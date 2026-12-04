@@ -14,7 +14,7 @@
 
             <!-- Continente -->
             <li class="breadcrumb-item">
-                <a href="<?= url ?>?controller=carta&continente=<?= $nombreCategoria ?>">
+                <a href="<?= url ?>?controller=carta&continente=<?= $nombreCategoria ?>#platos">
                     <?= htmlspecialchars(mb_convert_case($nombreCategoria, MB_CASE_TITLE, "UTF-8"), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>                
                 </a>
             </li>
