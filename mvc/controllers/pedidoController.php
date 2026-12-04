@@ -36,6 +36,9 @@ class pedidoController
         $iva       = $importes['iva'];
         $total     = $importes['total'];
 
+        // Indicamos que es el segundo paso de la compra
+        $pasoCompra = 2;
+
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/checkout.php";
 
@@ -135,6 +138,9 @@ class pedidoController
             header("Location: " . url);
             exit;
         }
+
+        // Indicamos que es el tercer paso
+        $pasoCompra = 3;
 
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/pedidoConfirmado.php";
