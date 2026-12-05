@@ -45,21 +45,22 @@ class carritoController
             if ($usuario) {
                 $puntosUsuario = (int) $usuario->getPuntos();
 
-                // Ofertas normales (sin puntos)
-                foreach (OfertaDAO::getActivas() as $oferta) {
+                // Ofertas de tipo DESCUENTO 
+                foreach (OfertaDAO::getOfertasDescuento() as $oferta) {
                     // La oferta 1 es exclusiva para la primera compra
                     if ($oferta->getId() == 1 && !PedidoDAO::primeraCompra($usuario->getId())) {
                         continue;
                     }
-                    $ofertasDisponibles[] = $oferta;
+                    if ($puntosUsuario >= $oferta->getPuntosNecesarios()) {
+                        $ofertasDisponibles[] = $oferta;
+                    }
                 }
-
-                // Ofertas de puntos: solo si tiene saldo suficiente
-                //foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
-                //    if ($puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
-                //        $ofertasDisponibles[] = $ofertaPuntos;
-                //    }
-                //}
+                // Ofertas de tipo puntos (€ fijos): solo si tiene saldo suficiente
+                foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
+                    if ($puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
+                        $ofertasDisponibles[] = $ofertaPuntos;
+                    }
+                }
             } else {
                 // Limpiamos la sesión
                 unset($_SESSION['usuario']);

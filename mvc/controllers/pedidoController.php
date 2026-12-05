@@ -162,20 +162,26 @@ class pedidoController
         $puntosUsados = 0;
 
         if (isset($_SESSION['oferta_id'])) {
-            // 1. Comprobamos si es una oferta normal (sin puntos, solo primera compra)
-            if (PedidoDAO::primeraCompra($usuario->getId())) {
-                foreach (OfertaDAO::getActivas() as $oferta) {
-                    if ($oferta->getId() == $_SESSION['oferta_id']) {
-                        $descuento = $oferta->calcularDescuento($carrito, $subtotal);
-                    }
+            $puntosUsuario = (int) $usuario->getPuntos();
+
+            // 1. Comprobamos si es una oferta de descuento (%)
+            foreach (OfertaDAO::getOfertasDescuento() as $oferta) {
+                if ($oferta->getId() == 1 && !PedidoDAO::primeraCompra($usuario->getId())) {
+                    continue;
+                }
+
+                if ($oferta->getId() == $_SESSION['oferta_id'] &&
+                    $puntosUsuario >= $oferta->getPuntosNecesarios()) {
+                    $descuento    = $oferta->calcularDescuento($carrito, $subtotal);
+                    $puntosUsados = (int) $oferta->getPuntosNecesarios();
                 }
             }
 
-            // 2. Si no aplicó oferta normal, comprobamos si es una oferta de puntos
-            if ($descuento == 0) {
+            // 2. Si no aplicó oferta de descuento, comprobamos si es una oferta de puntos (€ fijos)
+            if ($puntosUsados == 0 && $descuento == 0) {
                 foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
                     if ($ofertaPuntos->getId() == $_SESSION['oferta_id'] &&
-                        $usuario->getPuntos() >= $ofertaPuntos->getPuntosNecesarios()) {
+                        $puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
                         $descuento    = $ofertaPuntos->calcularDescuento($carrito, $subtotal);
                         $puntosUsados = (int) $ofertaPuntos->getPuntosNecesarios();
                     }

@@ -157,11 +157,14 @@
 
                                 <!-- Recorre las ofertas disponibles -->
                                 <?php foreach ($ofertasDisponibles as $oferta) { ?>
-                                    <!-- Comprueba el id de la oferta, como está seleccionado
-                                    lo enseña ya que sino al recargar jamás lo enseñaria -->
                                     <option value="<?= $oferta->getId() ?>"
                                         <?= (isset($_SESSION['oferta_id']) && $_SESSION['oferta_id'] == $oferta->getId()) ? 'selected' : '' ?>>
-                                        <?= htmlspecialchars($oferta->getNombre()) ?> (-<?= $oferta->getValor() ?>%)
+                                        <?= htmlspecialchars($oferta->getNombre()) ?>
+                                        <?php if ($oferta instanceof OfertaDescuento) { ?>
+                                            (-<?= $oferta->getValor() ?>%)
+                                        <?php } else { ?>
+                                            (-<?= (int) $oferta->getPuntosNecesarios() ?> pts)
+                                        <?php } ?>
                                     </option>
                                 <?php } ?>
                             </select>
