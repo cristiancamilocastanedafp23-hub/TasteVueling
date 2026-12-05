@@ -22,8 +22,10 @@ class panelUserController
         $usuario = UsuarioDAO::getEmail($_SESSION['usuario']['email']);
 
         // Recuperamos las ofertas activas para enseñarlas en el panel
-        $ofertas = OfertaDAO::getActivas();
-
+$ofertas = array_merge(
+    OfertaDAO::getOfertasDescuento(),
+    OfertaDAO::getOfertasPuntos()
+);
         // Definimos la variable con la ruta
         $view = "mvc/views/panelUsuario/panelUser.php";
         
