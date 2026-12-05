@@ -55,10 +55,10 @@ class pedidoController
             exit;
         }
 
-        // Metodo de pago elegido (solo aceptamos los 3 que ofrecemos)
+        // Metodo de pago elegido (solo los 3 que tenemos, sino vacio y que llegue null)
         $metodoPago = $_POST['metodo_pago'] ?? '';
 
-        // 
+        // Si no esta, mandamos al checkout
         if (!in_array($metodoPago, ['tarjeta', 'bizum', 'efectivo'])) {
             header("Location: " . url . "?controller=pedido&action=checkout");
             exit;
@@ -99,7 +99,7 @@ class pedidoController
             $carrito
         );
 
-        // Calculamos y sumamos los puntos ganados por la compra (ej. 10 puntos por € pagado)
+        // Calculamos y sumamos los puntos ganados por la compra
         $puntosGanados = (int) floor($importes['total'] * 10);
         if ($puntosGanados > 0) {
             UsuarioDAO::sumarPuntos($usuario->getId(), $puntosGanados);

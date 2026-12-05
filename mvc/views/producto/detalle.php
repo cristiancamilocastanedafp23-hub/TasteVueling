@@ -32,7 +32,7 @@
         <div class="col-12 col-lg-6">
 
             <!-- Titulo del plato-->
-            <h2 class="vueling">
+            <h2 class="vueling text-black">
                 <?= htmlspecialchars($producto->getNombre()) ?>
             </h2>
         
@@ -54,7 +54,7 @@
                 <!-- Base -->
                 <div class="d-flex gap-2 mt-3 ms-3 sourceSans">
                     <div class="info-icon" aria-hidden="true"></div>
-                    <p class="fw-bold">Ingredientes base</p>
+                    <p class="fw-bold text-black">Ingredientes base</p>
                 </div>
 
                 <p class="sourceSans textoBase ms-3">
@@ -69,7 +69,7 @@
                 <!-- Iconos y nombre -->
                 <div class="d-flex gap-2 mt-3 ms-3 sourceSans">
                     <div class="alert-icon" aria-hidden="true"></div>
-                    <p class="fw-bold ">Alérgenos que puede contener</p>
+                    <p class="fw-bold text-black">Alérgenos que puede contener</p>
                 </div>
 
                 <!-- Iconos y su nombre -->
@@ -98,7 +98,7 @@
             <!-- Titulo y puntos -->
             <div class="d-flex flex-column flex-md-row gap-1">
                 <!-- Personaliza -->
-                <h2 class="vueling">
+                <h2 class="vueling text-black">
                     PERSONALIZA TU VIAJE POR <?= htmlspecialchars($nombreCategoria) ?>
                 </h2>
                 
@@ -137,7 +137,7 @@
                                 >
 
                                 <!-- Nombre ingredientes -->
-                                <span class="sourceSans fw-bold">
+                                <span class="sourceSans fw-bold text-black">
                                     <?= htmlspecialchars($ingrediente->getNombre()) ?>
                                 </span>
                             </span>
@@ -145,7 +145,7 @@
                             <!-- Precio de los ingredientes extra -->
                             <?php if ($ingrediente->getTipo() === 'extra'): ?>
 
-                                <span class="precioExtra"> 
+                                <span class="precioExtra text-black"> 
                                     <span class="masRosa" aria-hidden="true">+</span>
                                     <?= number_format((float)$ingrediente->getPrecioExtra(), 2, ',', '.') ?> €
                                 </span>

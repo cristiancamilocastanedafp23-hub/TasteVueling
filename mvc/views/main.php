@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="assets/css/editar.css">
 
     <!-- CSS del carrito -->
-    <link rel="stylesheet" href="assets/css/carrito.css?version=1.4">
+    <link rel="stylesheet" href="assets/css/carrito.css?version=1.9">
 
     <!-- CSS del checkout -->
     <link rel="stylesheet" href="assets/css/checkout.css">

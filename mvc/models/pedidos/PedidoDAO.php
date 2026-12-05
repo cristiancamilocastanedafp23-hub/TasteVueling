@@ -96,7 +96,7 @@ class PedidoDAO {
             // Guardamos los normales de esa línea
             foreach ($producto['normales'] ?? [] as $normal) {
                 $accion = "normal";
-                $statementIngrediente->bind_param("iisds", $detalleId,  $normal['id'], $normal['nombre'], $normal['precio'], $accion);
+                $statementIngrediente->bind_param("iisds", $detalleId, $normal['id'], $normal['nombre'], $normal['precio'], $accion);
                 $statementIngrediente->execute();
             }
 
@@ -110,9 +110,7 @@ class PedidoDAO {
             // Guardamos los ingredientes quitados de esa línea
             foreach ($producto['quitados'] ?? [] as $quitado) {
                 $accion = "quitado";
-                $ingredienteId = null;
-                $precioExtra = 0;
-                $statementIngrediente->bind_param("iisds", $detalleId, $ingredienteId, $quitado, $precioExtra, $accion);
+                $statementIngrediente->bind_param("iisds", $detalleId, $quitado['id'], $quitado['nombre'], $quitado['precio'], $accion);
                 $statementIngrediente->execute();
             }
         }
