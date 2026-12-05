@@ -201,3 +201,24 @@ Como es solo para una animacion que no afecta al proyecto en magnitud la he usad
 .menu-home.scrolled .nav-link.active {
     border-bottom-color: #000000;
 }
+
+.carrito-enlace {
+    position: relative;
+    display: inline-block;
+}
+
+.carrito-contador {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background-color: black; 
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 20px;
+    text-align: center;
+}
