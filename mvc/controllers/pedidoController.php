@@ -129,16 +129,6 @@ class pedidoController
         // Quitamos el aviso para que al recargar no se vuelva a enseñar
         unset($_SESSION['pedido_confirmado']);
 
-        // Recuperamos el pedido recién creado y los datos del usuario (con puntos actualizados)
-        $pedido  = PedidoDAO::getUltimo($_SESSION['usuario']['id']);
-        $usuario = UsuarioDAO::getById($_SESSION['usuario']['id']);
-
-        // Si por algún motivo no existe el pedido en BBDD, volvemos al inicio
-        if (!$pedido) {
-            header("Location: " . url);
-            exit;
-        }
-
         // Indicamos que es el tercer paso
         $pasoCompra = 3;
 

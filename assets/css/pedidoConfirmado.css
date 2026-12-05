@@ -1,0 +1,9 @@
+/*Icono chef*/
+.pedidoConfirmado-icon{
+    background-image: url('/TasteVueling/assets/icons/pedidoConfirmado/pedidoConfirmado.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
