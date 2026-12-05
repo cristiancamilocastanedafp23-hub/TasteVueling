@@ -7,15 +7,15 @@
         <!-- Titulo principal -->
         <div class="row">
             <div class="offset-md-7 col-md-5 vueling">
-                <h1>SABORES</h1>
-                <h1>QUE TE HARÁN</h1>
-                <h1>VIAJAR</h1>
+                <h1 class="text-black">SABORES</h1>
+                <h1 class="text-black">QUE TE HARÁN</h1>
+                <h1 class="text-black">VIAJAR</h1>
             </div>
         </div>
 
         <!-- Subtitulo -->
         <div class="row">
-            <div class="offset-md-7 col-md-5 vueling">
+            <div class="offset-md-7 col-md-5 vueling text-black">
                 <h4>¿LISTO PARA UNA NUEVA AVENTURA?</h4>
             </div>
         </div>
@@ -38,7 +38,7 @@
 
         <!-- Titulo de los continentes-->
         <div class="row vueling">
-            <h1>SABOREA A TRAVÉS DEL MUNDO</h1>
+            <h1 class="text-black">SABOREA A TRAVÉS DEL MUNDO</h1>
         </div>    
 
         <!-- Tarjetas de las categorias -->
@@ -58,7 +58,7 @@
                         <div class="cuerpo-tarjeta d-flex flex-column flex-grow-1">
 
                             <!-- Nombre del continente -->
-                            <h4 class="vueling"> <?= htmlspecialchars($continente->getNombre()) ?></h4>
+                            <h4 class="vueling text-black"> <?= htmlspecialchars($continente->getNombre()) ?></h4>
 
                             <!-- Descricion -->
                             <p class="descripcion sourceSans textoJustificado"><?= htmlspecialchars($continente->getDescripcion()) ?></p>
@@ -91,8 +91,8 @@
 
             <!-- Texto izquierdo -->
             <div class="col-md-6 d-flex flex-column gap-5 justify-content-center">
-                <h1 class="tituloClub vueling">YA ESTÁ AQUÍ EL NUEVO TASTEVUELING CLUB</h1>
-                <p class="sourceSans fw-semibold textoJustificado">Regístrate gratis y empieza a disfrutar de ventajas exclusivas en nuestro restaurante. 
+                <h1 class="tituloClub vueling text-black">YA ESTÁ AQUÍ EL NUEVO TASTEVUELING CLUB</h1>
+                <p class="sourceSans fw-semibold textoJustificado text-black">Regístrate gratis y empieza a disfrutar de ventajas exclusivas en nuestro restaurante. 
                 Acumula puntos con cada visita, desbloquea recompensas y descubre promociones especiales. 
                 ¡Solo por registrarte, ya formas parte de una experiencia llena de sabor!</p>
                 
@@ -113,7 +113,7 @@
                     
                     <!-- Estamos de estreno -->
                     <div class="estreno sourceSans">
-                        <h4 class="fw-bold">¡ESTAMOS DE ESTRENO!</h4>
+                        <h4 class="fw-bold text-black">¡ESTAMOS DE ESTRENO!</h4>
                     </div>
 
                 </div>
@@ -131,7 +131,7 @@
 
         <!-- TÍTULO ALÉRGENOS -->
         <div class="row">
-            <div class="col-md-12 vueling text-center">
+            <div class="col-md-12 vueling text-center text-black">
                 <h1>¿TIENES ALGÚN TIPO DE ALÉRGENO A LA COMIDA?</h1>
             </div>
         </div>
@@ -142,21 +142,21 @@
             <!-- CHEFS -->
             <div class="col-md-4 d-flex flex-column align-items-center text-center vueling">
                 <div class="chef-icon" aria-hidden="true"></div>
-                <h5>CHEFS ESPECIALIZADOS</h5>
+                <h5 class="text-black">CHEFS ESPECIALIZADOS</h5>
                 <p class="sourceSans textoAlergenos">Contamos con especialistas en todo tipo de alérgenos</p>
             </div>
 
             <!-- DUDAS -->
             <div class="col-md-4 d-flex flex-column align-items-center text-center vueling">
                 <div class="phone-icon" aria-hidden="true"></div>
-                <h5>¿DUDAS O INQUIETUDES?</h5>
+                <h5 class="text-black">¿DUDAS O INQUIETUDES?</h5>
                 <p class="sourceSans textoAlergenos">Puedes contactar con nosotros para cualquier duda</p>
             </div>
 
             <!-- ALÉRGENOS -->
             <div class="col-md-4 d-flex flex-column align-items-center text-center vueling">
                 <div class="certificado-icon" aria-hidden="true"></div>
-                <h5>CERTIFICADOS DE ALÉRGENOS</h5>
+                <h5 class="text-black">CERTIFICADOS DE ALÉRGENOS</h5>
                 <p class="sourceSans textoAlergenos">Estamos certificados para poder tratar todo tipo de alérgenos</p>
             </div>
 

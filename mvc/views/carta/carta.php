@@ -5,7 +5,7 @@
 
     <!-- TITULO CARTA-->
     <div class="row">
-        <div class="col-md-12 mt-5 vueling">
+        <div class="col-md-12 mt-5 vueling text-black">
             <!-- Titulo carta-->
             <h1>NUESTRA CARTA</h1>
         </div>
@@ -14,7 +14,7 @@
     <!-- INTRODUCCIÓN CARTA -->
     <div class="row">
         <div class="col-md-12">
-            <p class="fs-6 textoJustificado vueling">
+            <p class="fs-6 textoJustificado vueling text-black">
                 Bienvenido a una experiencia sin fronteras. Te invitamos a recorrer 
                 los cinco continentes a través de sus sabores más icónicos. 
                 En cada destino encontrarás una cuidada selección de cuatro especialidades saladas, 
@@ -57,7 +57,7 @@
             <section class="seccion-continente mb-5">
                 <!-- Titulo continente -->
                 <div class="row mb-3">
-                    <div class="col-12 vueling">
+                    <div class="col-12 vueling text-black">
                         <h2><?= htmlspecialchars($continente->getNombre()) ?></h2>
                     </div>
                 </div>
@@ -77,7 +77,7 @@
                                             alt="<?= htmlspecialchars($producto->getNombre()) ?>">
                                         <!-- Nombre del plato -->
                                         <div class="cuerpo-tarjeta d-flex flex-column flex-grow-1 p-3">
-                                            <h4 class="titulo-plato vueling">
+                                            <h4 class="titulo-plato vueling text-black">
                                                 <?= htmlspecialchars($producto->getNombre()) ?>
                                             </h4>
                                         <!-- Descripcion -->

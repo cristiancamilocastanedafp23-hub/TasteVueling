@@ -3,3 +3,36 @@
     color: #666666;
     font-weight: bold;
 }
+
+/* =====================================
+   ICONOS MÉTODOS PAGO
+===================================== */
+
+/* Metodo-> Tarjeta*/
+.tarjeta-icon{
+   background-image: url('/TasteVueling/assets/icons/checkout/tarjetaCredito.svg');
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   width: 32px;
+   height: 32px;
+   cursor: pointer;
+}
+
+/*Metodo -> efectivo*/
+.efectivo-icon{
+   background-image: url('/TasteVueling/assets/icons/checkout/coins.svg');
+   background-repeat: no-repeat;
+   background-size: contain;
+   background-position: center;
+   width: 32px;
+   height: 32px;
+   cursor: pointer;
+}
+
+/* Al seleccionar, el botón se vuelve negro: icono a blanco */
+.btn-check:checked + label .tarjeta-icon,
+.btn-check:checked + label .bizum-icon,
+.btn-check:checked + label .efectivo-icon {
+    filter: brightness(0) invert(1);
+}

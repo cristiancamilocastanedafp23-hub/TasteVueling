@@ -17,7 +17,7 @@
         </div>
             
         <!-- Titulo tu carrito -->
-        <div class="vueling mt-3">
+        <div class="vueling mt-3 text-black">
             <h1>TU MALETA</h1>
         </div>
 
@@ -32,11 +32,11 @@
             <!-- Mensaje de carrito vacío -->
             <div class="sourceSans d-flex flex-column align-items-center">
                 <!-- Titulo -->
-                <h4 class="fw-bold mt-4">Tu maleta está vacía</h4>
+                <h4 class="fw-bold mt-4 text-black">Tu maleta está vacía</h4>
                 <!-- Icono -->
                 <div class="maleta-triste"></div>
                 <!-- Texto -->
-                <p>Todavía no has añadido nada para viajar.</p>
+                <p class="text-black">Todavía no has añadido nada para viajar.</p>
                 <!-- Boton a la carta -->
                 <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none mb-4">
                     Ver la carta
@@ -47,7 +47,7 @@
         <?php } else { ?>
 
             <!-- Titulo -->
-            <h4 class="ms-3 pt-4 fw-bold sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
+            <h4 class="ms-3 pt-4 fw-bold text-black sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
 
             <!-- Bucle que enseña los productos seleccionados por el usuario -->
             <?php foreach ($carrito as $posicion => $producto) { ?>
@@ -68,7 +68,7 @@
 
                             <!-- Nombre del producto y X en responsive -->
                             <div class="d-flex justify-content-between align-items-start gap-2">
-                                <h4 class="fw-bold"><?php echo htmlspecialchars($producto['nombre']); ?></h4>
+                                <h4 class="fw-bold text-black"><?php echo htmlspecialchars($producto['nombre']); ?></h4>
 
                                 <!-- Eliminar (responsive) -->
                                 <a href="<?= url ?>?controller=carrito&action=eliminar&posicion=<?= $posicion ?>" 
@@ -80,7 +80,7 @@
 
                             <!-- Ingredientes si es bebida -->
                             <?php if (!empty($producto['normales'])) { ?>
-                                <h6 class="vueling">TUS INGREDIENTES:</h6>
+                                <h6 class="vueling text-black">TUS INGREDIENTES:</h6>
 
                                 <p class="m-0 textoBase">
                                     <?php echo htmlspecialchars(implode(' · ', array_column($producto['normales'], 'nombre'))); ?>
@@ -97,24 +97,24 @@
                             <!-- Ingredientes quitados -->
                             <?php foreach ($producto['quitados'] ?? [] as $quitado) { ?>
                                 <span class="etiqueta etiquetaQuitado">
-                                    - Sin <?php echo htmlspecialchars($quitado); ?>
+                                    - Sin <?php echo htmlspecialchars($quitado['nombre']); ?>
                                 </span>
                             <?php } ?>
                         </div>
                         
                         <!-- Columna del control de cantidad -->
                         <div class="col-6 col-lg-2 p-3 d-flex flex-column justify-content-center align-items-center sourceSans">
-                            <h6 class="vueling">CANTIDAD :</h6>
+                            <h6 class="vueling text-black">CANTIDAD :</h6>
                             
                             <!-- Botones de cantidad -->
-                            <div class="controlCantidad">
+                            <div class="controlCantidad text-black">
                                 <a href="<?= url ?>?controller=carrito&action=restar&posicion=<?= $posicion ?>">−</a>
                                 <span><?= $producto['cantidad'] ?? 1 ?></span>
                                 <a href="<?= url ?>?controller=carrito&action=sumar&posicion=<?= $posicion ?>">+</a>
                             </div>
 
                             <!-- Precio por unidad -->
-                            <p class="mt-2">
+                            <p class="mt-2 text-black">
                                 <?php echo number_format($producto['precio'], 2, ',', '.'); ?> € / ud.
                             </p>
 
@@ -148,7 +148,7 @@
                         <!-- Formulario -->
                         <form action="<?= url ?>?controller=carrito&action=aplicarOferta" method="POST">
                             <!-- Vinculamos el label con el desplegable -->
-                            <label for="oferta_id" class="fw-bold mb-2">Selecciona si tienes descuentos disponibles:</label>
+                            <label for="oferta_id" class="fw-bold mb-2 text-black">Selecciona si tienes descuentos disponibles:</label>
 
                             <!-- Al cambiar el desplegable se envía solo -->
                             <select name="oferta_id" id="oferta_id" class="form-select" onchange="this.form.submit()">
@@ -189,10 +189,10 @@
 
                     <!-- Resumen -->
                     <div class="col-12 col-md-6">
-                        <h4 class="vueling mb-3">RESUMEN</h4>
+                        <h4 class="vueling mb-3 text-black">RESUMEN</h4>
 
                         <!-- Subtotal -->
-                        <div class="d-flex align-items-baseline mb-2">
+                        <div class="d-flex align-items-baseline mb-2 text-black">
                             <span>Subtotal</span>
                             <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($subtotal, 2, ',', '.'); ?> €</strong>
@@ -208,14 +208,14 @@
                         <?php } ?>
 
                         <!-- IVA -->
-                        <div class="d-flex align-items-baseline mb-2">
+                        <div class="d-flex align-items-baseline text-black mb-2">
                             <span>IVA (10 %)</span>
                             <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($iva, 2, ',', '.'); ?> €</strong>
                         </div>
                         
                         <!-- Puntos que gana el ususario -->
-                        <div class="d-flex align-items-center gap-2 mt-3">
+                        <div class="d-flex align-items-center text-black gap-2 mt-3">
                             <div class="monedas-icon"></div>
                             <span class="vueling">Con este pedido ganarás <strong><?= $puntosGanados ?> pts</strong></span>
                         
@@ -226,8 +226,8 @@
                     <div class="col-12 col-md-6 d-flex flex-column align-items-end mt-4 mt-md-0">
 
                         <!-- Precio total -->
-                        <span>TOTAL:</span>
-                        <h1 class="vueling m-0"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
+                        <span class="text-black">TOTAL:</span>
+                        <h1 class="vueling m-0 text-black"><?php echo number_format($total, 2, ',', '.'); ?> €</h1>
 
                         <!-- Condicional para finalizar la compra -->
                         <?php if (isset($_SESSION['usuario'])): ?>

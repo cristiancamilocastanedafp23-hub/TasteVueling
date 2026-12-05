@@ -132,7 +132,11 @@ class productoController
 
                 // Ingredientes incluidos que el usuario haya desmarcado
                 if ($ingrediente->getTipo() === 'incluido' && !$marcado) {
-                    $quitados[] = $ingrediente->getNombre();
+                    $quitados[] = [
+                        'nombre' => $ingrediente->getNombre(),
+                        'id' => $ingrediente->getIngredienteId(),
+                        'precio' => 0
+                    ];                
                 }
             }
 
