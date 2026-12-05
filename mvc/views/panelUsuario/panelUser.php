@@ -57,6 +57,26 @@
                             value="<?= htmlspecialchars($usuario->getNombre()) ?>" required>
                     </div>
 
+                    <!-- Primer apellido -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="apellido1" class="form-label sourceSans">Primer apellido</label>
+                        <input type="text" id="apellido1" name="apellido1" class="form-control"
+                            maxlength="50"
+                            value="<?= htmlspecialchars($usuario->getApellido1() ?? '') ?>">
+                    </div>
+                </div>
+                
+                <!-- Segundo apellido y fecha de nacimiento -->
+                <div class="row">
+
+                    <!-- Segundo apellido -->
+                    <div class="col-12 col-md-6 mb-3">
+                        <label for="apellido2" class="form-label sourceSans">Segundo apellido</label>
+                        <input type="text" id="apellido2" name="apellido2" class="form-control"
+                            maxlength="50"
+                            value="<?= htmlspecialchars($usuario->getApellido2() ?? '') ?>">
+                    </div>
+
                     <!-- Fecha -->
                     <div class="col-12 col-md-6 mb-3">
                         <label for="fecha-nacimiento" class="form-label sourceSans">Fecha de nacimiento</label>
@@ -130,7 +150,7 @@
 
     <!-- PUNTOS Y OFERTAS -->
     <div class="row" id="puntosOfertas">
-        <div class="col-12 vueling mt-3 lineaNegra d-flex justify-content-between align-items-center">
+        <div class="col-12 vueling mt-5 lineaNegra d-flex justify-content-between align-items-center">
 
             <!-- Icono de ofertas y título -->
             <div class="d-flex align-items-center gap-2">
@@ -147,15 +167,12 @@
                 <!-- Icono de las monedas -->
                 <div class="monedas-icon"></div>
             </div>
-
         </div>
-    </div>
 
-    <!-- Listado de ofertas -->
-    <div class="row mt-3">
-
+        <!-- Bucle que recorre las ofertas disponibles -->
         <?php foreach ($ofertas as $oferta): ?>
-            <div class="col-12 col-md-6 mb-3">
+            <div class="col-12 col-md-6 mt-4">
+                <!-- Tarjeta de la oferta -->
                 <div class="oferta p-3 border">
 
                     <!-- Nombre y descripcion -->
@@ -183,13 +200,84 @@
             </div>
         <?php endforeach; ?>
 
-        <!-- Si no hay ofertas activas -->
-        <?php if (empty($ofertas)): ?>
-            <div class="col-12">
-                <p class="sourceSans">Ahora mismo no hay ofertas disponibles.</p>
+    </div>
+
+    <!-- Pedidos del usuario -->
+    <div class="row" id="pedidos">
+
+        <!-- Titulo -->
+        <div class="col-12 vueling mt-5 lineaNegra">
+            <div class="pedido-icon"></div>
+            <h4>MIS PEDIDOS</h4>
+        </div>
+
+        <!-- Bucle que recorre todos los pedidos -->
+        <?php foreach ($pedidos as $pedido): ?>
+            <div class="col-12 col-md-6 mt-4">
+                <div class="p-3 mt-4 h-100 border d-flex flex-column">
+
+                    <!-- Cabecera del pedido -->
+                    <div class="d-flex justify-content-between flex-wrap">
+                        <!-- Pedido más el numero -->
+                        <h5 class="vueling">PEDIDO #<?= $pedido->getId() ?></h5>
+                        <!-- Hora del pedido -->
+                        <span class="sourceSans"><?= date('d/m/Y H:i', strtotime($pedido->getFechaPedido())) ?></span>
+                    </div>
+
+                    <!-- Pago del pedido -->
+                    <p class="sourceSans mb-2 d-flex fw-bold">
+                        · Pago: <?= htmlspecialchars($pedido->getMetodoPago()) ?>
+                    </p>
+
+                    <!-- Productos del pedido -->
+                    <ul class="sourceSans">
+                        <!-- Bucle para recorrer los detalles -->
+                        <?php foreach ($detallesPedidos[$pedido->getId()] as $detalle): ?>
+                            <!-- Lista del pedido -->
+                            <li>
+                                <!-- Cantidad-->
+                                <?= (int) $detalle->cantidad ?> x <?= htmlspecialchars($detalle->nombre_producto) ?>
+                                - <?= number_format($detalle->subtotal, 2, ',', '.') ?> €
+
+                                <!-- Detalle de los ingredientes -->
+                                <?php foreach ($detalle->ingredientes as $ingrediente): ?>
+                                    
+                                    <?php if ($ingrediente->accion == 'extra'): ?>
+                                        <small class="d-block text-success">
+                                            + <?= htmlspecialchars($ingrediente->nombre_ingrediente) ?>
+                                            (<?= number_format($ingrediente->precio_extra, 2, ',', '.') ?> €)
+                                        </small>
+                                    <?php else: ?>
+                                        <small class="d-block text-danger">
+                                            - Sin <?= htmlspecialchars($ingrediente->nombre_ingrediente) ?>
+                                        </small>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </li>
+
+                        <?php endforeach; ?>
+                    </ul>
+
+                    <!-- Totales -->
+                    <div class="sourceSans text-end mt-auto">
+                        <div>Subtotal: <?= number_format($pedido->getSubtotal(), 2, ',', '.') ?> €</div>
+                        <?php if ($pedido->getDescuento() > 0): ?>
+                            <div>Descuento: -<?= number_format($pedido->getDescuento(), 2, ',', '.') ?> €</div>
+                        <?php endif; ?>
+                        <div class="fw-bold">Total: <?= number_format($pedido->getTotal(), 2, ',', '.') ?> €</div>
+                    </div>
+
+                </div>
+            </div>
+        <?php endforeach; ?>
+
+        <!-- Si no tiene pedidos -->
+        <?php if (empty($pedidos)): ?>
+            <div class="col-12 text-center">
+                <p class="sourceSans mt-5 fw-bold text-dark">Todavía no has hecho ningún pedido.</p>
             </div>
         <?php endif; ?>
 
-    </div>
+    </div>    
 
 </div>

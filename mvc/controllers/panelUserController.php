@@ -1,10 +1,13 @@
 <?php
 
-// Incluimos el archivo DAO que necesita el panel
+// Incluimos el archivo DAO de los usuarios
 include_once("mvc/models/usuarios/UsuarioDAO.php");
 
 // Incluimos el DAO de ofertas
 include_once('mvc/models/ofertas/OfertaDAO.php');
+
+// Incluimos el DAO de pedidos
+include_once('mvc/models/pedidos/PedidoDAO.php');
 
 // Creamos la clase controller del panel de usuario
 class panelUserController
@@ -22,10 +25,22 @@ class panelUserController
         $usuario = UsuarioDAO::getEmail($_SESSION['usuario']['email']);
 
         // Recuperamos las ofertas activas para enseñarlas en el panel
-$ofertas = array_merge(
-    OfertaDAO::getOfertasDescuento(),
-    OfertaDAO::getOfertasPuntos()
-);
+        $ofertas = array_merge(
+            OfertaDAO::getOfertasDescuento(),
+            OfertaDAO::getOfertasPuntos()
+        );
+
+        // Recuperamos los pedidos del usuario 
+        $pedidos = PedidoDAO::getPorUsuario($usuario->getId());
+
+        // Y creamos un array para guardar los detalles
+        $detallesPedidos = [];
+
+        // Bucle para guardar los detalles
+        foreach ($pedidos as $pedido) {
+            $detallesPedidos[$pedido->getId()] = PedidoDAO::getDetalles($pedido->getId());
+        }
+
         // Definimos la variable con la ruta
         $view = "mvc/views/panelUsuario/panelUser.php";
         
@@ -47,6 +62,8 @@ $ofertas = array_merge(
 
             // Obtenemos los datos y los limpiamos
             $nombre          = trim($_POST["nombre"] ?? '');
+            $apellido1       = trim($_POST["apellido1"] ?? '');
+            $apellido2       = trim($_POST["apellido2"] ?? '');
             $fechaNacimiento = trim($_POST["fecha-nacimiento"] ?? '');
             $email           = trim($_POST["email"] ?? '');
             $telefono        = trim($_POST["telefono"] ?? '');
@@ -61,6 +78,10 @@ $ofertas = array_merge(
             // Longitud del nombre
             elseif (strlen($nombre) < 2 || strlen($nombre) > 50) {
                 $_SESSION['panel_error'] = "El nombre debe tener entre 2 y 50 caracteres.";
+            }
+            // Longitud de los apellidos
+            elseif (strlen($apellido1) > 50 || strlen($apellido2) > 50) {
+                $_SESSION['panel_error'] = "Cada apellido puede tener como máximo 50 caracteres.";
             }
             // Formato del email
             elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -94,7 +115,7 @@ $ofertas = array_merge(
                     $_SESSION['panel_error'] = "Ese correo ya está en uso.";
                 } else {
                     // Guardamos los datos
-                    UsuarioDAO::updateUser($_SESSION['usuario']['id'], $nombre, $fechaNacimiento, $email, $telefono, $direccion, $ciudad);
+                    UsuarioDAO::updateUser($_SESSION['usuario']['id'], $nombre, $apellido1, $apellido2, $fechaNacimiento, $email, $telefono, $direccion, $ciudad);
 
                     // Solo cambiamos la contraseña si ha escrito una nueva
                     if ($password !== '') {
