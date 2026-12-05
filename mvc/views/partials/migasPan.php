@@ -1,59 +1,47 @@
-
 <?php
 $pasoCompra = $pasoCompra ?? 1;
 
+// Pasos de la compra
 $etapas = [
-    1 => [
-        'nombre' => 'Comida',
-        'url' => '?controller=carrito&action=showProducts'
-    ],
-    2 => [
-        'nombre' => 'Datos y pago',
-        'url' => '?controller=pedido&action=checkout'
-    ],
-    3 => [
-        'nombre' => 'Confirmación',
-        'url' => null
-    ]
+    1 => ['nombre' => 'Comida',       'icono' => 'assets/icons/migas/comida.svg',       'url' => '?controller=carrito&action=showProducts'],
+    2 => ['nombre' => 'Datos y pago', 'icono' => 'assets/icons/migas/datos.svg',        'url' => '?controller=pedido&action=checkout'],
+    3 => ['nombre' => 'Confirmación', 'icono' => 'assets/icons/migas/confirmacion.svg', 'url' => null]
 ];
+
+// Porcentaje de línea recorrida según el paso
+$progreso = [1 => 33, 2 => 66, 3 => 100];
 ?>
 
-<nav class="migas-pan" aria-label="Progreso de compra">
-    <div class="migas-pan__linea">
-        <div class="migas-pan__progreso migas-pan__progreso--paso-<?= $pasoCompra ?>"></div>
-
-        <img
-            src="assets/icons/migasAvion/migasAvion.svg"
-            alt=""
-            class="migas-pan__avion migas-pan__avion--paso-<?= $pasoCompra ?>"
-        >
+<!-- MIGAS DE PAN DE LA COMPRA -->
+<nav aria-label="breadcrumb" class="migas-compra mt-5">
+    <ol class="breadcrumb vueling justify-content-between mb-2">
 
         <?php foreach ($etapas as $numero => $etapa): ?>
-            <?php
-                $activa = $numero === $pasoCompra;
-                $completada = $numero < $pasoCompra;
-                $clases = [];
+            <li class="breadcrumb-item <?= $numero > $pasoCompra ? 'migas-inactiva' : '' ?> <?= $numero === $pasoCompra ? 'active' : '' ?>"
+                <?= $numero === $pasoCompra ? 'aria-current="step"' : '' ?>>
 
-                if ($activa) {
-                    $clases[] = 'activa';
-                }
-
-                if ($completada) {
-                    $clases[] = 'completada';
-                }
-            ?>
-
-            <div class="migas-pan__etapa <?= implode(' ', $clases) ?>">
                 <?php if ($numero === 1 && $pasoCompra === 2): ?>
-                    <a href="<?= $etapa['url'] ?>">
-                        <span class="migas-pan__numero"><?= $numero ?></span>
-                        <span class="migas-pan__nombre"><?= $etapa['nombre'] ?></span>
+                    <!-- Desde el checkout se puede volver a la comida -->
+                    <a href="<?= $etapa['url'] ?>" class="migas-paso">
+                        <img src="<?= $etapa['icono'] ?>" alt="">
+                        <span><?= $etapa['nombre'] ?></span>
                     </a>
                 <?php else: ?>
-                    <span class="migas-pan__numero"><?= $numero ?></span>
-                    <span class="migas-pan__nombre"><?= $etapa['nombre'] ?></span>
+                    <span class="migas-paso">
+                        <img src="<?= $etapa['icono'] ?>" alt="">
+                        <span><?= $etapa['nombre'] ?></span>
+                    </span>
                 <?php endif; ?>
-            </div>
+
+            </li>
         <?php endforeach; ?>
+
+    </ol>
+
+    <!-- Línea con el avión al final -->
+    <div class="migas-linea">
+        <div class="migas-progreso" style="width: <?= $progreso[$pasoCompra] ?>%;">
+            <img src="assets/icons/migasAvion/migasAvion.svg" alt="" class="migas-avion">
+        </div>
     </div>
 </nav>

@@ -1,6 +1,12 @@
+<!-- Incluimos la clase del carrito -->
+<?php include_once 'mvc/models/carrito/Carrito.php'; ?>
+
 <!-- Incluimos los archivos del login y el registro -->
 <?php include_once 'mvc/views/registreLogin/login.php'; ?>
 <?php include_once 'mvc/views/registreLogin/registre.php'; ?>
+
+<!-- Calculamos los productos del carrito una sola vez -->
+<?php $totalCarrito = Carrito::contarProductos(); ?>
 
 <!-- -- Contenedor principal del header -- -->
 <nav class="navbar navbar-expand-lg contenedor menu-<?= $_GET['controller'] ?>"> 
@@ -77,8 +83,11 @@
             <?php endif; ?>
 
             <!-- Carrito -->
-            <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito">
+            <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito" class="carrito-enlace">
                 <div class="carrito-icon"></div>
+                <?php if ($totalCarrito > 0): ?>
+                    <span class="carrito-contador"><?= $totalCarrito ?></span>
+                <?php endif; ?>
             </a>
         </div>  
 
@@ -104,8 +113,11 @@
         </a>
 
         <!-- Carrito -->
-        <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito">
+        <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito" class="carrito-enlace">
             <div class="carrito-icon"></div>
+            <?php if ($totalCarrito > 0): ?>
+                <span class="carrito-contador"><?= $totalCarrito ?></span>
+            <?php endif; ?>
         </a>
     </div>
 

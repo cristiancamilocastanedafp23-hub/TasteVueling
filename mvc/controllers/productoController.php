@@ -174,7 +174,7 @@ class productoController
             }
 
             // Redirigimos al carrito
-            header("Location: " . url . "?controller=carrito&action=showProducts");
+            header("Location: " . url . "?controller=carta");
             exit;
         }
 

@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="assets/css/migasPan.css">
 
     <!-- CSS del panel de usuario -->
-    <link rel="stylesheet" href="assets/css/panelUser.css?version=1.0">
+    <link rel="stylesheet" href="assets/css/panelUser.css?version=1.2">
 
     <!-- CSS del Footer -->
     <link rel="stylesheet" href="assets/css/footer.css">
@@ -69,11 +69,6 @@
 
     <!-- Cargamos el Header -->
     <?php include_once __DIR__ . '/partials/header.php';?>
-
-    <!-- Mostramos las migas de pan durante el proceso de compra -->
-    <?php if (isset($pasoCompra)): ?>
-        <?php include __DIR__ . '/partials/migasPan.php'; ?>
-    <?php endif; ?>
 
     <!-- Cargamos la variable view --> 
     <?php include_once $view?>
