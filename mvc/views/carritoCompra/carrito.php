@@ -8,7 +8,7 @@
 
         <!-- Redirección a la carta -->
         <div class="col-12">
-            <a href="<?php echo url . "?controller=carta" ?>" class="d-flex gap-2 align-items-center text-decoration-none">
+            <a href="<?php echo url . "?controller=carta" ?>" class="enlace d-flex gap-2 align-items-center text-decoration-none">
                 <!-- Icono -->
                 <div class="avionVolviendo-icon"></div>
                 <!-- Texto -->
@@ -26,28 +26,28 @@
     <!-- Lista de productos del carrito -->
     <div class="mt-4 degradadoProductos">
 
-        <!-- Titulo -->
-        <h4 class="ms-4 fw-bold text-center sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
-
         <!-- Si el carrito está vacío -->
         <?php if (empty($carrito)) { ?>
 
             <!-- Mensaje de carrito vacío -->
             <div class="sourceSans d-flex flex-column align-items-center">
+                <!-- Titulo -->
+                <h4 class="fw-bold mt-4">Tu maleta está vacía</h4>
                 <!-- Icono -->
                 <div class="maleta-triste"></div>
-                <!-- Titulo -->
-                <h4 class="fw-bold">Tu maleta está vacía</h4>
                 <!-- Texto -->
                 <p>Todavía no has añadido nada para viajar.</p>
                 <!-- Boton a la carta -->
-                <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none">
+                <a href="<?php echo url . "?controller=carta" ?>" class="botonVolver vueling text-decoration-none mb-4">
                     Ver la carta
                 </a>
             </div>
 
         <!-- Si el carrito no está vacio -->
         <?php } else { ?>
+
+            <!-- Titulo -->
+            <h4 class="ms-3 pt-4 fw-bold sourceSans">¡Revisa tu equipaje antes de despegar!</h4>
 
             <!-- Bucle que enseña los productos seleccionados por el usuario -->
             <?php foreach ($carrito as $posicion => $producto) { ?>
@@ -83,7 +83,7 @@
                                 <h6 class="vueling">TUS INGREDIENTES:</h6>
 
                                 <p class="m-0 textoBase">
-                                    <?php echo htmlspecialchars(implode(' · ', $producto['normales'])); ?>
+                                    <?php echo htmlspecialchars(implode(' · ', array_column($producto['normales'], 'nombre'))); ?>
                                 </p>
                             <?php } ?>
 
@@ -209,6 +209,13 @@
                             <span>IVA (10 %)</span>
                             <span class="lineaPuntos mx-2"></span>
                             <strong><?php echo number_format($iva, 2, ',', '.'); ?> €</strong>
+                        </div>
+                        
+                        <!-- Puntos que gana el ususario -->
+                        <div class="d-flex align-items-center gap-2 mt-3">
+                            <div class="monedas-icon"></div>
+                            <span class="vueling">Con este pedido ganarás <strong><?= $puntosGanados ?> pts</strong></span>
+                        
                         </div>
                     </div>
 

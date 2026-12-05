@@ -114,13 +114,18 @@ class productoController
 
                 // Ingredientes normales y que esten marcados
                 if ($ingrediente->getTipo() !== 'extra' && $marcado) {
-                $normales[] = $ingrediente->getNombre();
+                $normales[] = [
+                        'nombre' => $ingrediente->getNombre(),
+                        'id' => $ingrediente->getIngredienteId(),
+                        'precio' => 0
+                    ];
                 }
                 
                 // Extras que el usuario ha marcado
                 if ($ingrediente->getTipo() === 'extra' && $marcado) {
                     $extras[] = [
                         'nombre' => $ingrediente->getNombre(),
+                        'id' => $ingrediente->getIngredienteId(),
                         'precio' => $ingrediente->getPrecioExtra()
                     ];
                 }
