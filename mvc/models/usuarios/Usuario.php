@@ -6,6 +6,8 @@ class Usuario
     //  Los nombres deben coincidir con las columnas de la tabla (usuarios)
     protected $id;
     protected $nombre;
+    protected $apellido1;
+    protected $apellido2;
     protected $email;
     protected $password;
     protected $telefono;
@@ -22,7 +24,7 @@ class Usuario
     */
 
     /* Constructor */
-    public function __construct($id = null, $nombre = null, $email = null, $password = null, $telefono = null,
+    public function __construct($id = null, $nombre = null, $apellido1 = null, $apellido2 = null, $email = null, $password = null, $telefono = null,
         $direccion = null, $ciudad = null, $fecha_nacimiento = null, $rol = null,$fecha_registro = null, $puntos = null) 
     {
         if ($id !== null) {
@@ -30,6 +32,12 @@ class Usuario
         }
         if ($nombre !== null) {
             $this->nombre = $nombre;
+        }
+        if ($apellido1 !== null) {
+            $this->apellido1 = $apellido1;
+        }
+        if ($apellido2 !== null) {
+            $this->apellido2 = $apellido2;
         }
         if ($email !== null) {
             $this->email = $email;
@@ -86,6 +94,30 @@ class Usuario
         return $this;
     }
 
+    // Apellido1
+    public function getApellido1()
+    {
+        return $this->apellido1;
+    }
+
+    public function setApellido1($apellido1)
+    {
+        $this->apellido1 = $apellido1;
+        return $this;
+    }
+
+    // Apellido2
+    public function getApellido2()
+    {
+        return $this->apellido2;
+    }
+
+    public function setApellido2($apellido2)
+    {
+        $this->apellido2 = $apellido2;
+        return $this;
+    }
+    
     // Email
     public function getEmail()
     {

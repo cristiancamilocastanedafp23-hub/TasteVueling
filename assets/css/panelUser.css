@@ -4,6 +4,11 @@
     border-bottom: 2px solid #000;
 }
 
+/*Para que al seleccionar el continente con el boton no tapemos el titulo*/
+#puntosOfertas {
+    scroll-margin-top: 100px; 
+}
+
 /* =====================================
    FORMULARIO DATOS PERSONALES
 ===================================== */

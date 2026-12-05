@@ -155,4 +155,106 @@ class PedidoDAO {
         // Devolvemos el pedido 
         return $pedido;
     }
+
+    // Funcion para obtener todos los pedidos del usuario (el más reciente primero)
+    public static function getPorUsuario($usuarioId)
+    {
+        //Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta y prepramos consulta
+        $statement = $conexion->prepare("SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha_pedido DESC, id DESC");
+        $statement->bind_param("i", $usuarioId);
+
+        // Ejecutamos consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $resultado = $statement->get_result();
+
+        // Array para guardar los pedidos
+        $pedidos = [];
+
+        // Bucle para añadir los pedidos
+        while ($pedido = $resultado->fetch_object("Pedido")) {
+            $pedidos[] = $pedido;
+        }
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos la conexión
+        $conexion->close();
+
+        // Devolvemos los pedidos
+        return $pedidos;
+    }
+
+    // Funcion para obtener los productos de un pedido (cada uno con sus ingredientes)
+    public static function getDetalles($pedidoId)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta y prepramos consulta
+        $statement = $conexion->prepare("SELECT * FROM pedido_detalle WHERE pedido_id = ?");
+        $statement->bind_param("i", $pedidoId);
+
+        // Ejecutamos consulta
+        $statement->execute();
+
+        // Guardamos los resultados
+        $resultado = $statement->get_result();
+
+        // Array para guardar los detalles
+        $detalles = [];
+
+        // Bucle para ir añadiendo los detalles
+        while ($detalle = $resultado->fetch_object()) {
+            // Añadimos a cada línea sus extras y quitados
+            $detalle->ingredientes = self::getIngredientesDetalle($conexion, $detalle->id);
+            $detalles[] = $detalle;
+        }
+
+        // Cerramos consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        //Devolvemos los detalles
+        return $detalles;
+    }
+
+    // Funcion para obtener los extras y quitados de una línea del pedido
+    private static function getIngredientesDetalle($conexion, $detalleId)
+    {
+        // Definimos consulta y prepramos consulta
+        $statement = $conexion->prepare(
+            "SELECT nombre_ingrediente, precio_extra, accion FROM pedido_detalle_ingrediente
+            WHERE pedido_detalle_id = ? AND accion != 'normal'"
+        );
+
+        // Definimos consulta y prepramos consulta
+        $statement->bind_param("i", $detalleId);
+        $statement->execute();
+
+        // Ejecutamos consulta
+        $resultado = $statement->get_result();
+
+        // Array para guardar los ingredientes extras o quitados
+        $ingredientes = [];
+
+        // Bucle para ir añadiendo
+        while ($ingrediente = $resultado->fetch_object()) {
+            $ingredientes[] = $ingrediente;
+        }
+
+        // Cerramos consulta
+        $statement->close();
+
+        // Devolvemos
+        return $ingredientes;
+    }
+
 }

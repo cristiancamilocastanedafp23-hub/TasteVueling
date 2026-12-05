@@ -33,7 +33,7 @@
     <link rel="stylesheet" href="assets/css/editar.css">
 
     <!-- CSS del carrito -->
-    <link rel="stylesheet" href="assets/css/carrito.css?version=1.9">
+    <link rel="stylesheet" href="assets/css/carrito.css">
 
     <!-- CSS del checkout -->
     <link rel="stylesheet" href="assets/css/checkout.css">
@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/migasPan.css">
 
     <!-- CSS del panel de usuario -->
-    <link rel="stylesheet" href="assets/css/panelUser.css">
+    <link rel="stylesheet" href="assets/css/panelUser.css?version=1.0">
 
     <!-- CSS del Footer -->
     <link rel="stylesheet" href="assets/css/footer.css">
