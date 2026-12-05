@@ -19,14 +19,19 @@
    height: 27px;
 }
 
+/*Enlace para volver a la carta*/
+.enlace p {
+   text-decoration: underline;
+   text-decoration-color: #000000;
+   text-underline-offset: 3px;
+}
+
 /* =====================================
    FONDO DE LOS PRODUCTOS
 ===================================== */
 .degradadoProductos{
    background: #FFFFFFB3;
    border-radius: 20px;
-   padding-bottom: 20px;
-   padding-top: 20px;
 }
 
 /* =====================================
@@ -37,6 +42,7 @@
    border-radius: 20px;
    transition: transform 0.2s;
    overflow: hidden;
+   margin-top: 24px;
 }
 
 /* =====================================

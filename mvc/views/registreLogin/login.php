@@ -13,7 +13,7 @@
     <div class="offcanvas-body sourceSans">
         <!-- Texto introductorio-->
         <p class="sourceSans fw-bold">
-            Identifícate para disfrutar de todas las ventajas de ser TasteVueling club.
+            Identifícate para completar tu compra y disfruta de todas las ventajas exclusivas de formar parte de TasteVueling Club. 
         </p>
 
         <!-- Formulario -->

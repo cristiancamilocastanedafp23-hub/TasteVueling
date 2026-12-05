@@ -1,5 +1,8 @@
 <?php 
 // Incluimos el archivo DAO de los usuarios
+include_once("mvc/models/usuarios/Usuario.php");
+
+// Incluimos el archivo DAO de los usuarios
 include_once("mvc/models/usuarios/UsuarioDAO.php");
 
 // Incluimos el archivo DAO de las bebidas
@@ -31,29 +34,32 @@ class carritoController
 
         // Variable para saber cuantos puntos tiene el usuario
         // la iniciamos en 0
-        $puntosUsario = 0;
+        $puntosUsuario = 0;
 
         // Condicional para que recuperar la sesión del usuario
         if (isset($_SESSION['usuario'])) {
             // Recuperamos la sesión del usuario
             $usuario = UsuarioDAO::getById($_SESSION['usuario']['id']);
 
+            // Recuperamos los puntos del usuario
             if ($usuario) {
                 $puntosUsuario = (int) $usuario->getPuntos();
 
-                // Ofertas normales (sin puntos) y solo si es su primera compra
-                if (PedidoDAO::primeraCompra($usuario->getId())) {
-                    foreach (OfertaDAO::getActivas() as $oferta) {
-                        $ofertasDisponibles[] = $oferta;
+                // Ofertas normales (sin puntos)
+                foreach (OfertaDAO::getActivas() as $oferta) {
+                    // La oferta 1 es exclusiva para la primera compra
+                    if ($oferta->getId() == 1 && !PedidoDAO::primeraCompra($usuario->getId())) {
+                        continue;
                     }
+                    $ofertasDisponibles[] = $oferta;
                 }
 
                 // Ofertas de puntos: solo si tiene saldo suficiente
-                foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
-                    if ($puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
-                        $ofertasDisponibles[] = $ofertaPuntos;
-                    }
-                }
+                //foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
+                //    if ($puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
+                //        $ofertasDisponibles[] = $ofertaPuntos;
+                //    }
+                //}
             } else {
                 // Limpiamos la sesión
                 unset($_SESSION['usuario']);
@@ -66,9 +72,9 @@ class carritoController
 
         // Comprobamos la oferta y aplicamos el descuento
         if (isset($_SESSION['oferta_id'])) {
-            foreach ($ofertasDisponibles as $oferta) {
+        foreach ($ofertasDisponibles as $oferta) {
                 if ($oferta->getId() == $_SESSION['oferta_id']) {
-                    $descuento = $oferta->calcularDescuento($carrito, $subtotal);
+                    $descuento =  $oferta->calcularDescuento($carrito, $subtotal);
                     $ofertaValida = true;
                 }
             }
@@ -84,7 +90,10 @@ class carritoController
         $iva = $base * 0.10;
         $total = $base + $iva;
 
-        // Indicamos que es el primer paso de la compra
+        // Los puntos que gana el usuario con la compra
+        $puntosGanados = Usuario::calcularPuntosObtenidos($total);
+
+        // Indicamos que es el primer paso de la compra para las mgas de pan
         $pasoCompra = 1;
 
         // Definimos la variable con la ruta

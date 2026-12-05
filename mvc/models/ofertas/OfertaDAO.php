@@ -10,7 +10,7 @@ include_once __DIR__ . '/OfertaPuntos.php';
 // Creamos el DAO de las ofertas
 class OfertaDAO {
 
-    // Funcion de obtener las ofertas activas (sin puntos)
+// Funcion de obtener las ofertas activas (sin puntos)
     public static function getActivas()
     {
         // Abrimos conexión
@@ -19,7 +19,7 @@ class OfertaDAO {
         // Definimos consulta
         $statement = $conexion->prepare(
             "SELECT * FROM ofertas
-            WHERE activa = 1 AND puntos_necesarios = 0
+            WHERE activa = 1
             AND CURDATE() BETWEEN fecha_inicio AND fecha_fin"
         );
 
@@ -29,15 +29,39 @@ class OfertaDAO {
         // Obtenemos resultado
         $resultado = $statement->get_result();
 
+        // Definimos consulta para buscar los productos a la oferta
+        $statementProductos = $conexion->prepare(
+            "SELECT producto_id FROM oferta_producto WHERE oferta_id = ?"
+        );
+
         // Creamos un array para guardar posteriormente los resultados
         $ofertas = [];
 
         // Guardamos lo que la consulta obtenga en el array
         while ($oferta = $resultado->fetch_object("OfertaDescuento")) {
+            // Obtenemos el id de la oferta actual
+            $ofertaId = (int) $oferta->getId();
+
+            // Rellenamos y ejecutamos la consulta de productos
+            $statementProductos->bind_param("i", $ofertaId);
+            $statementProductos->execute();
+
+            // Obtenemos resultado de los productos
+            $resultadoProductos = $statementProductos->get_result();
+
+            // Guardamos los IDs de los productos en un array
+            $idsProductos = [];
+            while ($fila = $resultadoProductos->fetch_assoc()) {
+                $idsProductos[] = (int) $fila['producto_id'];
+            }
+
+            // Asignamos los productos a la oferta y la añadimos al array
+            $oferta->setProductos($idsProductos);
             $ofertas[] = $oferta;
         }
 
-        // Cerramos la consulta
+        // Cerramos las consultas
+        $statementProductos->close();
         $statement->close();
 
         // Cerramos conexión

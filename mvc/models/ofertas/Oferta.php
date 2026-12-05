@@ -14,6 +14,9 @@ abstract class Oferta
     protected $activa;
     protected $puntos_necesarios;
 
+    // Propiedad para recoger los productos que entren en el descuento
+    protected $productos = [];
+
     /*
     - fetch_object() rellena las propiedades ANTES de llamar al constructor.
     - Por eso no hay que pisarlas con valores vacíos cuando se instancia sin argumentos.
@@ -176,6 +179,18 @@ abstract class Oferta
         return $this;
     }
 
+    // Productos
+    public function getProductos(): array
+    {
+        return $this->productos;
+    }
+
+    public function setProductos(array $productos)
+    {
+        $this->productos = $productos;
+        return $this;
+    }
+    
     // Obligamos a que todas las hijas de esta clase
     // tengan su forma de calcular el descuento
     // y luego en el carrito solo llamar esta linea

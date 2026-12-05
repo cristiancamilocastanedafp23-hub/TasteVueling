@@ -93,6 +93,13 @@ class PedidoDAO {
             // Obtenemos el ID de la línea recién creada
             $detalleId = $conexion->insert_id;
 
+            // Guardamos los normales de esa línea
+            foreach ($producto['normales'] ?? [] as $normal) {
+                $accion = "normal";
+                $statementIngrediente->bind_param("iisds", $detalleId,  $normal['id'], $normal['nombre'], $normal['precio'], $accion);
+                $statementIngrediente->execute();
+            }
+
             // Guardamos los extras de esa línea
             foreach ($producto['extras'] ?? [] as $extra) {
                 $accion = "extra";
