@@ -34,9 +34,11 @@
 
     <!-- CSS del carrito -->
     <link rel="stylesheet" href="assets/css/carrito.css">
-
     <!-- CSS del checkout -->
     <link rel="stylesheet" href="assets/css/checkout.css">
+
+    <!-- CSS del carrito -->
+    <link rel="stylesheet" href="assets\css\pedidoConfirmado.css">
 
     <!-- CSS de las migas de pan -->
     <link rel="stylesheet" href="assets/css/migasPan.css">
