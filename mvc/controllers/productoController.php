@@ -27,9 +27,9 @@ class productoController
     public function detalle()
     {
         // Convertimos el id y el tipo en enteros
-        $id = (int) $_GET['id'];
-        $tipo = (int) $_GET['tipo'];
-
+        $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+        $tipo = isset($_GET['tipo']) && $_GET['tipo'] !== '' ? (int) $_GET['tipo'] : null;
+        
         // Elegimos el DAO según el tipo (1 = plato, 2 = postre)
         if ($tipo === 1) {
             $producto = PlatoDAO::getId($id);
