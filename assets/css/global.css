@@ -1,4 +1,6 @@
-/*-- IMORTACIÓN DE LAS TIPOGRAFIAS --*/
+/* =====================================
+   IMPORTACIÓN DE LAS TIPOGRAFIAS
+===================================== */
 
 @font-face {
     font-family: 'VuelingPilcrow';
@@ -24,14 +26,7 @@
     font-display: swap;
 }
 
-/*CONTAINER-PRINCIPAL*/
-.contenedor {
-    width: 100%;    
-    padding: 0 90px;
-    box-sizing: border-box;
-}
-
-/*CLASES PARA LAS TIPOGRAFÍAS*/
+/*Clases para poder aplicar las tipografias*/
 
 /*Tipografia vueling*/
 .vueling{
@@ -43,9 +38,20 @@
     font-family: 'SourceSansPro', Arial, sans-serif;
 }
 
-/*TEXTO JUSTIFICADO*/
+/*Clase para justificar los textos de la web*/
 .textoJustificado {
     text-align: justify;
+}
+
+/* =====================================
+   CONTENEDOR Y MARGEN
+===================================== */
+
+/*Container principal de las vistas*/
+.contenedor {
+    width: 100%;    
+    padding: 0 90px;
+    box-sizing: border-box;
 }
 
 /*MARGEN 72PX ARRIBA Y ABAJO*/

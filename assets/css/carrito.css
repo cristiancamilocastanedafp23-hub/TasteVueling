@@ -139,6 +139,7 @@
 /* =====================================
    EN CASO DE QUE NO HAYA PRODUCTOS
 ===================================== */
+
 .maleta-triste{
    background-image: url('/TasteVueling/assets/icons/carrito/maletaTriste.svg');
    background-repeat: no-repeat;

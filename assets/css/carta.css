@@ -29,7 +29,7 @@
     color: #000000;
 }
 
-/*Para que al seleccionar el continente con el boton no tapemos el titulo*/
+/*Ancla para que al seleccionar un continente, nos enseñe la seccion directamente*/
 #platos {
     scroll-margin-top: 120px; 
 }

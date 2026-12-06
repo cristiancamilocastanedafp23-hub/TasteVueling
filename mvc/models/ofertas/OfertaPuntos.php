@@ -11,7 +11,7 @@ class OfertaPuntos extends Oferta
         parent::__construct($id, $nombre, $descripcion, $tipo, $valor, $codigo, $fecha_inicio, $fecha_fin, $activa, $puntos_necesarios);
     }
 
-    // Calcula el descuento en euros
+    // Calcula el importe a restar del precio
     public function calcularDescuento(array $carrito, float $subtotal): float
     {
         // Pasamos a decimal y nos quedamos con el valor minimo entre

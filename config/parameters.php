@@ -1,5 +1,5 @@
 <?php
-// url 
+// Url de la web (por defecto)
 define("url", "http://localhost/TasteVueling/");
 
 // Aqui definimos que nuestro controlador por defecto sea home.php

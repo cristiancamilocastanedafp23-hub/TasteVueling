@@ -43,7 +43,7 @@
         <?php endif; ?>
 
 
-        <!-- Enlace al registro-->
+        <!-- Enlace al registro -->
         <div class="text-center mb-1 sourceSans">
             <p>¿Aún no eres TasteVueling Club?</p>
             <a href="#" class="link" data-bs-toggle="offcanvas" data-bs-target="#registrePanel" aria-controls="registrePanel">

@@ -8,9 +8,6 @@
     <!-- Favicon --> 
     <link rel="icon" href="assets/icons/favicon/plane.svg" type="image/svg+xml">
 
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
     <!-- Bootrstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -23,37 +20,38 @@
     <!-- CSS del Registro y el Login -->
     <link rel="stylesheet" href="assets/css/registreLogin.css">
 
+    <!-- CSS de Panel de Administracion -->
+    <link rel="stylesheet" href="assets/css/admin.css">
+
+    <!-- CSS del Panel de Usuario -->
+    <link rel="stylesheet" href="assets/css/panelUser.css">
+
     <!-- CSS de la Home -->
     <link rel="stylesheet" href="assets/css/home.css">
 
     <!-- CSS de la Carta -->
     <link rel="stylesheet" href="assets/css/carta.css">
 
-    <!-- CSS de editar -->
+    <!-- CSS de Editar -->
     <link rel="stylesheet" href="assets/css/editar.css">
 
-    <!-- CSS del carrito -->
+    <!-- CSS del Carrito -->
     <link rel="stylesheet" href="assets/css/carrito.css">
-    <!-- CSS del checkout -->
+
+    <!-- CSS del Checkout -->
     <link rel="stylesheet" href="assets/css/checkout.css">
 
-    <!-- CSS del carrito -->
+    <!-- CSS del Pedido Confirmado -->
     <link rel="stylesheet" href="assets\css\pedidoConfirmado.css">
-
-    <!-- CSS de las migas de pan -->
-    <link rel="stylesheet" href="assets/css/migasPan.css">
-
-    <!-- CSS del panel de usuario -->
-    <link rel="stylesheet" href="assets/css/panelUser.css?version=1.2">
 
     <!-- CSS del Footer -->
     <link rel="stylesheet" href="assets/css/footer.css">
 
-    <!-- CSS del error -->
+    <!-- CSS de la página de error  -->
     <link rel="stylesheet" href="assets/css/error.css">
 
-    <!-- CSS del error -->
-    <link rel="stylesheet" href="assets/css/admin.css">
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- JavaScript del scroll del header -->
     <script src="assets/js/header.js"></script>

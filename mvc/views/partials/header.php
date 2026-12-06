@@ -1,4 +1,4 @@
-<!-- Incluimos la clase del carrito -->
+<!-- Incluimos el archivo que calcula la cantidad del carrito -->
 <?php include_once 'mvc/models/carrito/Carrito.php'; ?>
 
 <!-- Incluimos los archivos del login y el registro -->
@@ -9,9 +9,9 @@
 <?php $totalCarrito = Carrito::contarProductos(); ?>
 
 <!-- -- Contenedor principal del header -- -->
-<nav class="navbar navbar-expand-lg contenedor menu-<?= $_GET['controller'] ?>"> 
+<nav class="navbar navbar-expand-lg contenedor menu-<?= $_GET['controller'] ?>"> <!-- Aqui obtenemos la página en la que estamos para poder colocar la linea negra abajo -->
     
-    <!-- Menu escritorio -->
+    <!-- MENU ESCRITORIO -->
     <div class="row menu-container align-items-center d-none d-lg-flex">
 
         <!-- 3 columnas vacias y 6 columnas: Inicio y carta, logo y Club y Alérgenos -->
@@ -31,8 +31,8 @@
 
                 <!-- Logo -->
                 <a class="navbar-brand" href="<?php echo url . "?controller=home"?>">
-                    <img src="assets/img/header/logoNegro.webp" class="img-logo logo-negro" alt="Logo del restaurante con letras negras">
-                    <img src="assets/img/header/logoBlanco.webp" class="img-logo logo-blanco" alt="Logo del restaurante colocado con letras blancas">
+                    <img src="assets/img/header/logoNegro.svg" class="img-logo logo-negro" alt="Logo del restaurante con letras negras">
+                    <img src="assets/img/header/logoBlanco.svg" class="img-logo logo-blanco" alt="Logo del restaurante colocado con letras blancas">
                 </a>
 
                 <!-- Club y Alérgenos -->
@@ -93,6 +93,7 @@
             <!-- Carrito -->
             <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito" class="carrito-enlace">
                 <div class="carrito-icon"></div>
+                <!-- Si hay productos en el carrito enseña la cantidad -->
                 <?php if ($totalCarrito > 0): ?>
                     <span class="carrito-contador"><?= $totalCarrito ?></span>
                 <?php endif; ?>
@@ -116,13 +117,14 @@
 
         <!-- Logo -->
         <a class="navbar-brand logo" href="<?php echo url . "?controller=home" ?>">
-            <img src="assets/img/header/logoNegro.webp" class="img-logo logo-negro" alt="Logo del restaurante con letras negras">
-            <img src="assets/img/header/logoBlanco.webp" class="img-logo logo-blanco" alt="Logo del restaurante con letras blancas">
+            <img src="assets/img/header/logoNegro.svg" class="img-logo logo-negro" alt="Logo del restaurante con letras negras">
+            <img src="assets/img/header/logoBlanco.svg" class="img-logo logo-blanco" alt="Logo del restaurante con letras blancas">
         </a>
 
         <!-- Carrito -->
         <a href="<?= url ?>?controller=carrito&action=showProducts" aria-label="Ver carrito" class="carrito-enlace">
             <div class="carrito-icon"></div>
+            <!-- Si hay productos en el carrito enseña la cantidad -->
             <?php if ($totalCarrito > 0): ?>
                 <span class="carrito-contador"><?= $totalCarrito ?></span>
             <?php endif; ?>

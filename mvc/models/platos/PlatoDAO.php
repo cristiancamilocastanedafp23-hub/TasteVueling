@@ -2,7 +2,7 @@
 // Incluimos el archivo de configuracion de la BBDD
 include_once("config/dataBase.php");
 
-// Incluimos la clase Plato
+// Incluimos la clase padre Plato
 include_once __DIR__ . '/Plato.php';
 
 // Creamos el DAO de plato

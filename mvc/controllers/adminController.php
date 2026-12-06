@@ -1,55 +1,70 @@
 <?php
+// Incluimos el archivo DAO del Administrador
 include_once("mvc/models/admin/adminDAO.php");
 
+// Creamos el controller de Admin
 class adminController
 {
+    // Funcion que carga la vista admin
     public function index()
     {
         $view = 'mvc/views/admin/admin.php';
         include_once 'mvc/views/main.php';
     }
 
-    // Aquí llegan todas las llamadas fetch del JS
+    // Única funcion donde llegaran todas las llamdas
     public function api()
     {
-        header('Content-Type: application/json; charset=utf-8');
-
+        // Metodo
         $metodo = $_SERVER['REQUEST_METHOD'];
-        $recurso = $_GET['recurso'] ?? "";
-        $datos = json_decode(file_get_contents('php://input'), true) ?? [];
 
-        // ================= LOGIN DEL PANEL =================
+        // Recurso y sino llega, vacio y da error
+        $recurso = $_GET['recurso'] ?? "";
+
+        // Leemos el cuerpo de la petición
+        $cuerpo = file_get_contents('php://input');
+
+        // Lo convertimos en un array 
+        $datos = json_decode($cuerpo, true) ?? [];
+
+        // Login del panel mediante un endpoint de la api
         if ($recurso == 'login') {
+
+            // Limpiamos los datos
             $email = trim($datos['email'] ?? '');
             $password = $datos['password'] ?? '';
             $admin = adminDAO::getEmail($email);
 
-            if ($admin && password_verify($password, $admin['password'])) {
+            // Si coincide la contraseña guardamos los datos
+            if ($admin && $password === $admin['password']) {
                 $_SESSION['usuario_id'] = $admin['id'];
                 $_SESSION['usuario_nombre'] = $admin['nombre'];
                 $_SESSION['usuario_email'] = $admin['email'];
                 $_SESSION['usuario_rol'] = $admin['rol'];
 
+                // Limpiamos la contraseña
                 unset($admin['password']);
                 echo json_encode(['admin' => $admin]);
             } else {
+                // Si no ha iniciado bien sesión, mostramos un mensaje
                 http_response_code(401);
                 echo json_encode(['error' => 'Correo o contraseña incorrectos']);
             }
             exit();
         }
 
-        // ================= VERIFICACIÓN DE ADMIN =================
+        // Verificamos que tenga rol de admin
         $rolHeader = $_SERVER['HTTP_ROL'] ?? "";
         $rolSesion = $_SESSION['usuario']['rol'] ?? $_SESSION['usuario_rol'] ?? "";
 
+        // Si no tiene permisos, se lo indicamos
         if ($rolHeader != 'admin' && $rolSesion != 'admin') {
             http_response_code(403);
             echo json_encode(['error' => 'No tienes permisos de administrador']);
             exit();
         }
 
-        // ================= PRODUCTOS =================
+        // Productos
         if ($recurso == 'productos') {
             if ($metodo == 'GET') {
                 $orden = $_GET['orden'] ?? 'id_asc';
@@ -86,7 +101,7 @@ class adminController
             exit();
         }
 
-        // ================= CATEGORÍAS =================
+        //  Categorias
         if ($recurso == 'categorias') {
             if ($metodo == 'GET') {
                 $categorias = adminDAO::getCategorias();
@@ -114,115 +129,7 @@ class adminController
             exit();
         }
 
-        // ================= INGREDIENTES =================
-        if ($recurso == 'ingredientes') {
-            if ($metodo == 'GET') {
-                $ingredientes = adminDAO::getIngredientes();
-                echo json_encode(['ingredientes' => $ingredientes]);
-            } elseif ($metodo == 'POST') {
-                $ok = adminDAO::crearIngrediente(
-                    $datos['nombre'],
-                    $datos['precio_extra'] ?? 0,
-                    $datos['activo'] ?? 1
-                );
-                echo json_encode(['ok' => $ok]);
-            } elseif ($metodo == 'PUT') {
-                $ok = adminDAO::editarIngrediente(
-                    $datos['id'],
-                    $datos['nombre'],
-                    $datos['precio_extra'] ?? 0,
-                    $datos['activo'] ?? 1
-                );
-                echo json_encode(['ok' => $ok]);
-            }
-            exit();
-        }
-
-        // ================= INGREDIENTES DE UN PRODUCTO =================
-        if ($recurso == 'producto_ingredientes') {
-            if ($metodo == 'GET') {
-                $asignados = adminDAO::getProdIngredientes($_GET['producto_id']);
-                echo json_encode(['asignados' => $asignados]);
-            } elseif ($metodo == 'POST') {
-                $ok = adminDAO::guardarProdIngrediente(
-                    $datos['producto_id'],
-                    $datos['ingrediente_id'],
-                    $datos['tipo'] ?? 'incluido',
-                    $datos['cantidad'] ?? 1
-                );
-                echo json_encode(['ok' => $ok]);
-            } elseif ($metodo == 'DELETE') {
-                $ok = adminDAO::quitarProdIngrediente(
-                    $datos['producto_id'],
-                    $datos['ingrediente_id'],
-                    $datos['tipo'] ?? 'incluido'
-                );
-                echo json_encode(['ok' => $ok]);
-            }
-            exit();
-        }
-
-        // ================= OFERTAS =================
-        if ($recurso == 'ofertas') {
-            if ($metodo == 'GET') {
-                if (isset($_GET['oferta_id'])) {
-                    $productos = adminDAO::getProductosDeOferta($_GET['oferta_id']);
-                    echo json_encode(['productos' => $productos]);
-                } else {
-                    $ofertas = adminDAO::getOfertas();
-                    echo json_encode(['ofertas' => $ofertas]);
-                }
-            } elseif ($metodo == 'POST') {
-                $ok = adminDAO::crearOferta(
-                    $datos['nombre'],
-                    $datos['descripcion'] ?? '',
-                    $datos['tipo'],
-                    $datos['valor'] ?? null,
-                    $datos['codigo'] ?? null,
-                    $datos['fecha_fin'] ?? null,
-                    $datos['activa'] ?? 1,
-                    $datos['puntos_necesarios'] ?? 0
-                );
-                echo json_encode(['ok' => $ok]);
-            } elseif ($metodo == 'PUT') {
-                $ok = adminDAO::editarOferta(
-                    $datos['id'],
-                    $datos['nombre'],
-                    $datos['descripcion'] ?? '',
-                    $datos['tipo'],
-                    $datos['valor'] ?? null,
-                    $datos['codigo'] ?? null,
-                    $datos['fecha_fin'] ?? null,
-                    $datos['activa'] ?? 1,
-                    $datos['puntos_necesarios'] ?? 0
-                );
-                echo json_encode(['ok' => $ok]);
-            }
-            exit();
-        }
-
-        // ================= PRODUCTOS DE UNA OFERTA =================
-        if ($recurso == 'oferta_productos') {
-            if ($metodo == 'GET') {
-                $productos = adminDAO::getProductosDeOferta($_GET['oferta_id']);
-                echo json_encode(['productos' => $productos]);
-            } elseif ($metodo == 'POST') {
-                $ok = adminDAO::guardarOfertaProducto(
-                    $datos['oferta_id'],
-                    $datos['producto_id']
-                );
-                echo json_encode(['ok' => $ok]);
-            } elseif ($metodo == 'DELETE') {
-                $ok = adminDAO::quitarOfertaProducto(
-                    $datos['oferta_id'],
-                    $datos['producto_id']
-                );
-                echo json_encode(['ok' => $ok]);
-            }
-            exit();
-        }
-
-        // ================= PEDIDOS =================
+        // Pedidos
         if ($recurso == 'pedidos') {
             if ($metodo == 'GET') {
                 if (isset($_GET['pedido_id'])) {
@@ -258,7 +165,7 @@ class adminController
             exit();
         }
 
-        // ================= USUARIOS =================
+        // Usuarios
         if ($recurso == 'usuarios') {
             if ($metodo == 'GET') {
                 if (isset($_GET['usuario_id'])) {
@@ -282,6 +189,102 @@ class adminController
                     $datos['fecha_nacimiento'] ?? null,
                     $datos['rol'],
                     $datos['puntos'] ?? 0
+                );
+                echo json_encode(['ok' => $ok]);
+            }
+            exit();
+        }
+
+        // Ingredientes
+        if ($recurso == 'ingredientes') {
+            if ($metodo == 'GET') {
+                $ingredientes = adminDAO::getIngredientes();
+                echo json_encode(['ingredientes' => $ingredientes]);
+            } elseif ($metodo == 'POST') {
+                $ok = adminDAO::crearIngrediente(
+                    $datos['nombre'],
+                    $datos['precio_extra'] ?? 0,
+                    $datos['activo'] ?? 1
+                );
+                echo json_encode(['ok' => $ok]);
+            } elseif ($metodo == 'PUT') {
+                $ok = adminDAO::editarIngrediente(
+                    $datos['id'],
+                    $datos['nombre'],
+                    $datos['precio_extra'] ?? 0,
+                    $datos['activo'] ?? 1
+                );
+                echo json_encode(['ok' => $ok]);
+            }
+            exit();
+        }
+
+        // Ingredientes_Producto
+        if ($recurso == 'producto_ingredientes') {
+            if ($metodo == 'GET') {
+                $asignados = adminDAO::getProdIngredientes($_GET['producto_id']);
+                echo json_encode(['asignados' => $asignados]);
+            } elseif ($metodo == 'POST') {
+                $ok = adminDAO::guardarProdIngrediente(
+                    $datos['producto_id'],
+                    $datos['ingrediente_id'],
+                    $datos['tipo'] ?? 'incluido',
+                    $datos['cantidad'] ?? 1
+                );
+                echo json_encode(['ok' => $ok]);
+            } elseif ($metodo == 'DELETE') {
+                $ok = adminDAO::quitarProdIngrediente(
+                    $datos['producto_id'],
+                    $datos['ingrediente_id'],
+                    $datos['tipo'] ?? 'incluido'
+                );
+                echo json_encode(['ok' => $ok]);
+            }
+            exit();
+        }
+
+        // Ofertas
+        if ($recurso == 'ofertas') {
+            if ($metodo == 'GET') {
+                if (isset($_GET['oferta_id'])) {
+                    $productos = adminDAO::getProductosDeOferta($_GET['oferta_id']);
+                    echo json_encode(['productos' => $productos]);
+                } else {
+                    $ofertas = adminDAO::getOfertas();
+                    echo json_encode(['ofertas' => $ofertas]);
+                }
+            } elseif ($metodo == 'PUT') {
+                $ok = adminDAO::editarOferta(
+                    $datos['id'],
+                    $datos['nombre'],
+                    $datos['descripcion'] ?? '',
+                    $datos['tipo'],
+                    $datos['valor'] ?? null,
+                    $datos['codigo'] ?? null,
+                    $datos['fecha_fin'] ?? null,
+                    $datos['activa'] ?? 1,
+                    $datos['puntos_necesarios'] ?? 0
+                );
+                echo json_encode(['ok' => $ok]);
+            }
+            exit();
+        }
+
+        // Productos_Oferta
+        if ($recurso == 'oferta_productos') {
+            if ($metodo == 'GET') {
+                $productos = adminDAO::getProductosDeOferta($_GET['oferta_id']);
+                echo json_encode(['productos' => $productos]);
+            } elseif ($metodo == 'POST') {
+                $ok = adminDAO::guardarOfertaProducto(
+                    $datos['oferta_id'],
+                    $datos['producto_id']
+                );
+                echo json_encode(['ok' => $ok]);
+            } elseif ($metodo == 'DELETE') {
+                $ok = adminDAO::quitarOfertaProducto(
+                    $datos['oferta_id'],
+                    $datos['producto_id']
                 );
                 echo json_encode(['ok' => $ok]);
             }

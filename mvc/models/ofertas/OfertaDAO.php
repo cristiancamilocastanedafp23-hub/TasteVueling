@@ -2,7 +2,7 @@
 // Incluimos el archivo de configuracion de la BBDD
 include_once("config/dataBase.php");
 
-// Incluimos la clase padre Oferta y sus hijas
+// Incluimos la clase padre Oferta y sus dos hijas
 include_once __DIR__ . '/Oferta.php';
 include_once __DIR__ . '/OfertaDescuento.php';
 include_once __DIR__ . '/OfertaPuntos.php';
@@ -18,7 +18,7 @@ class OfertaDAO {
 
         // Definimos consulta
         $consulta = "SELECT * FROM ofertas
-                     WHERE activa = 1 AND tipo = 'descuento'
+                     WHERE activa = true AND tipo = 'descuento'
                      AND CURDATE() BETWEEN fecha_inicio AND fecha_fin
                      ORDER BY puntos_necesarios ASC";
 

@@ -127,7 +127,7 @@ class usuarioController
         // Definimos consulta
         $statement = $conexion->prepare("UPDATE usuarios SET puntos = puntos + ? WHERE id = ?");
 
-        // Preparamos la consulta (2 enteros: ii)
+        // Preparamos la consulta
         $statement->bind_param("ii", $puntos, $id);
 
         // Ejecutamos la consulta
@@ -143,7 +143,7 @@ class usuarioController
         return $correcto;
     }
 
-    // Restar puntos al usuario al canjear una oferta (valida saldo suficiente en SQL)
+    // Restar puntos al usuario al canjear una oferta
     public static function restarPuntos($id, $puntos)
     {
         // Abrimos conexión

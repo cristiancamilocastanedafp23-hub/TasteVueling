@@ -32,8 +32,8 @@
 
 <!-- SECCION 1 -->
 <section class="margen py-5">
-    <!-- -- Contenedor principal de la sección-- -->
 
+    <!-- -- Contenedor principal de la sección-- -->
     <div class="contenedor">
 
         <!-- Titulo de los continentes-->
@@ -41,10 +41,12 @@
             <h1 class="text-black">SABOREA A TRAVÉS DEL MUNDO</h1>
         </div>    
 
-        <!-- Tarjetas de las categorias -->
+        <!-- Fila para los continentes -->
         <div class="row g-4 mt-4">
             <!-- Bucle para recorrer los continentes -->
             <?php foreach ($continentes as $continente) :?>
+
+                <!-- Tarjetas con la información de los continentes -->
                 <div class="col-12 col-sm-6 col-lg-3">
                     <div class="tarjetas d-flex flex-column">
 
@@ -84,21 +86,26 @@
 
 <!-- SECCIÓN 2 -->
 <section id="club" class="margen">
+    <!-- Contendor principal de la sección -->
     <div class="contenedor">
 
-        <!--CONTENIDO -->
+        <!-- FILA -->
         <div class="row">
 
             <!-- Texto izquierdo -->
             <div class="col-md-6 d-flex flex-column gap-5 justify-content-center">
+                <!-- Titulo -->
                 <h1 class="tituloClub vueling text-black">YA ESTÁ AQUÍ EL NUEVO TASTEVUELING CLUB</h1>
+                <!-- Texto -->
                 <p class="sourceSans fw-semibold textoJustificado text-black">Regístrate gratis y empieza a disfrutar de ventajas exclusivas en nuestro restaurante. 
                 Acumula puntos con cada visita, desbloquea recompensas y descubre promociones especiales. 
                 ¡Solo por registrarte, ya formas parte de una experiencia llena de sabor!</p>
                 
+                <!-- Si tiene sesión lo redirigimos a sus puntos -->
                 <?php if (isset($_SESSION['usuario'])): ?>
                     <a href="<?= url ?>?controller=panelUser&action=index#puntosOfertas" class="botonClub vueling align-self-start">MIS PUNTOS</a>
                 <?php else: ?>
+                    <!-- Si no tiene, lo redirigimos a que se registre -->
                     <a href="#" class="botonClub vueling align-self-start" data-bs-toggle="offcanvas" data-bs-target="#registrePanel" aria-controls="registrePanel">ÚNETE AL CLUB</a>
                 <?php endif; ?>
 
@@ -127,6 +134,7 @@
 <!-- SECCIÓN 3 -->
 <section id="alergenos" class="py-5">
 
+    <!-- Contendor de la sección -->
     <div class="contenedor">
 
         <!-- TÍTULO ALÉRGENOS -->

@@ -28,7 +28,7 @@
     </nav>
     
     <div class="row gx-5 mt-4">
-        <!-- ================= COLUMNA IZQUIERDA ================= -->
+        <!-- COLUMNA IZQUIERDA-->
         <div class="col-12 col-lg-6">
 
             <!-- Titulo del plato-->
@@ -75,15 +75,19 @@
                 <!-- Iconos y su nombre -->
                 <?php if (!empty($alergenos)): ?>
                     <div class="d-flex flex-wrap gap-3 mt-2 ms-3 pb-3 sourceSans textoBase">
+                        <!-- Bucle que recorre los alergenos -->
                         <?php foreach ($alergenos as $alergeno): ?>
                             <div class="d-flex align-items-center gap-1 ">
+                                <!-- Icono -->
                                 <img  src="assets/icons/alergenos/<?= htmlspecialchars($alergeno->getIcono()) ?>"
                                     alt="<?= htmlspecialchars($alergeno->getNombre()) ?>"
                                     class="iconosAlergenos">
+                                <!-- Nombre -->
                                 <span><?= htmlspecialchars($alergeno->getNombre()) ?></span>
                             </div>
                         <?php endforeach; ?>
                     </div>
+                <!-- Si no hay alérgenos enseñamos un mensaje -->
                 <?php else: ?>
                     <p class="sourceSans textoBase ms-3">Sin alérgenos declarados.</p>
                 <?php endif; ?>
@@ -92,7 +96,7 @@
 
         </div>
 
-        <!-- ================= COLUMNA DERECHA ================= -->
+        <!-- COLUMNA DERECHA -->
         <div class="col-12 col-lg-6">
             
             <!-- Titulo y puntos -->

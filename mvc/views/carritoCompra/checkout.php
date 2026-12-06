@@ -37,6 +37,7 @@
                 <div class="col-12 col-md-7">
                     <div class="tarjetaProductos p-4">
 
+                        <!-- Titulo -->
                         <h4 class="vueling mt-3 text-black">TUS DATOS DE CONTACTO</h4>
                         <!-- Texto informativo -->
                         <h6 class="sourceSans textoForm">Comprueba que tus datos sean correctos para que podamos preparar tu viaje</h6>
@@ -124,14 +125,15 @@
                 <div class="col-12 col-md-5">
                     <div class="tarjetaProductos p-4 d-flex flex-column justify-content-between">
                         <div>
+                            <!-- Titulo -->
                             <h4 class="vueling mt-3 text-black">RESUMEN DEL BILLETE</h4>
 
                             <div class="sourceSans mt-3 text-black">
                                 <!-- Listado de productos del carrito -->
                                 <?php foreach ($carrito as $producto): ?>
+                                    <!-- Cantidad -->
                                     <?php $cantidad = $producto['cantidad'] ?? 1; ?>
                                     <div class="mb-2">
-
                                         <!-- Cantidad, nombre y precio -->
                                         <div class="d-flex justify-content-between">
                                             <span><?= $cantidad ?>x <?= htmlspecialchars($producto['nombre']) ?></span>

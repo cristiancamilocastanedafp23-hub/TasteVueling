@@ -6,7 +6,7 @@ include_once("config/dataBase.php");
 // Incluimos la clase Ingrediente_Producto
 include_once __DIR__ . '/Ingrediente_Producto.php';
 
-// Creamos el DAO de ingredientes del producto
+// Creamos el DAO de Ingredientes del Producto
 class Ingrediente_ProductoDAO {
 
     // Funcion de obtener los ingredientes por el ID del producto

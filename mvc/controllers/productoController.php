@@ -74,7 +74,7 @@ class productoController
 
             // Bucle para recorrer los ingredientes del producto
             foreach ($ingredientes as $ingrediente) {
-                // Los base siempre vanm, el resto solo si el usuario lo ha marcado
+                // Los base siempre van, el resto solo si el usuario lo ha marcado
                 if ($ingrediente->getTipo() === 'base' || in_array($ingrediente->getIngredienteId(), $enviados)) {
                     $marcados[] = $ingrediente->getIngredienteId();
                 }
@@ -90,6 +90,7 @@ class productoController
 
         // Precio total: precio del producto + extras marcados
         $precioTotal = (float) $producto->getPrecio();
+        // Bucle que suma los extras
         foreach ($ingredientes as $ingrediente) {
             if ($ingrediente->getTipo() === 'extra' && in_array($ingrediente->getIngredienteId(), $marcados)) {
                 $precioTotal += (float) $ingrediente->getPrecioExtra();
@@ -110,6 +111,7 @@ class productoController
 
             // Bucle para extraer los ingredientes
             foreach ($ingredientes as $ingrediente) {
+                // Ingrediente marcado
                 $marcado = in_array($ingrediente->getIngredienteId(), $marcados);
 
                 // Ingredientes normales y que esten marcados
@@ -147,6 +149,7 @@ class productoController
             // Buscamos si ya existe el mismo producto con los mismos ingredientes
             $encontrado = false;
 
+            // Recorre el carrito para ver si el producto ya estaba en el carrito
             foreach ($_SESSION['carrito'] ?? [] as $posicion => $item) {
                 $ingredientesItem = $item['ingredientes'];
                 sort($ingredientesItem);

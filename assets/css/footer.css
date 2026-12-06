@@ -2,13 +2,13 @@
    LOGO Y COPYRIGHT
 ===================================== */
 
-/*Logo de la web*/
+/*Tamaño del logo de la web*/
 .logo{
     width: 150px;
     height: auto;
 }
 
-/*Copyright*/
+/*Texto del Copyright*/
 .copyright{
     font-size: 12px;
 }
@@ -120,7 +120,7 @@
 ===================================== */
 @media (max-width: 575.98px) {
 
-    /*Logo de la web*/
+    /*Tamaño del logo de la web*/
     .logo {
         width: 170px;
     }

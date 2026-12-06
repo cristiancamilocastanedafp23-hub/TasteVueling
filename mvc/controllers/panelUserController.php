@@ -1,12 +1,12 @@
 <?php
 
-// Incluimos el archivo DAO de los usuarios
+// Incluimos el archivo DAO de los Usuarios
 include_once("mvc/models/usuarios/UsuarioDAO.php");
 
-// Incluimos el DAO de ofertas
+// Incluimos el DAO de Ofertas
 include_once('mvc/models/ofertas/OfertaDAO.php');
 
-// Incluimos el DAO de pedidos
+// Incluimos el DAO de Pedidos
 include_once('mvc/models/pedidos/PedidoDAO.php');
 
 // Creamos la clase controller del panel de usuario

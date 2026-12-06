@@ -3,7 +3,7 @@
 // Incluimos la clase padre Oferta
 include_once __DIR__ . '/Oferta.php';
 
-// Indicamos que la clase hereda de oferta
+// Indicamos que la clase hereda de Oferta
 class OfertaDescuento extends Oferta
 {
     public function __construct($id = null, $nombre = null, $descripcion = null, $tipo = null, $valor = null, $codigo = null, $fecha_inicio = null, $fecha_fin = null, $activa = null, $puntos_necesarios = null) 

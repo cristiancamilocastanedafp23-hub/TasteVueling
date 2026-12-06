@@ -1,7 +1,11 @@
 <?php
-// Incluimos los DAO necesarios
+// Incluimos el arcivo DAO del Pedido
 include_once("mvc/models/pedidos/PedidoDAO.php");
+
+// Incluimos el archivo DAO de la oferta
 include_once("mvc/models/ofertas/OfertaDAO.php");
+
+// Incluimos el archivo DAO del Usuario
 include_once("mvc/models/usuarios/UsuarioDAO.php");
 
 // Creamos la clase controller del pedido
@@ -31,13 +35,12 @@ class pedidoController
 
         // Calculamos los importes
         $importes  = $this->calcularImportes($carrito, $usuario);
+
+        // Enseñamos los detalles
         $subtotal  = $importes['subtotal'];
         $descuento = $importes['descuento'];
         $iva       = $importes['iva'];
         $total     = $importes['total'];
-
-        // Indicamos que es el segundo paso de la compra
-        $pasoCompra = 2;
 
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/checkout.php";
@@ -49,13 +52,13 @@ class pedidoController
     // Funcion que guarda el pedido
     public function confirmar()
     {
-        // Solo con sesión iniciada, con productos y que reciba POST, sino al carrito
+        // Solo con sesión iniciada, con productos y que reciba POST, sino mandamos al carrito
         if (!isset($_SESSION['usuario']) || empty($_SESSION['carrito']) || $_SERVER['REQUEST_METHOD'] != "POST") {
             header("Location: " . url . "?controller=carrito&action=showProducts");
             exit;
         }
 
-        // Metodo de pago elegido (solo los 3 que tenemos, sino vacio y que llegue null)
+        // Metodo de pago elegido 
         $metodoPago = $_POST['metodo_pago'] ?? '';
 
         // Si no esta, mandamos al checkout
@@ -78,10 +81,11 @@ class pedidoController
         $carrito  = $_SESSION['carrito'];
         $importes = $this->calcularImportes($carrito, $usuario);
 
-        // Si ha usado una oferta de puntos, los restamos de forma atómica antes de crear el pedido
+        // Si ha usado una oferta de puntos, los restamos antes de crear el pedido
         if ($importes['puntos_usados'] > 0) {
             $canjeado = UsuarioDAO::restarPuntos($usuario->getId(), $importes['puntos_usados']);
 
+            // Si ya está canjeado, al checkout
             if (!$canjeado) {
                 unset($_SESSION['oferta_id']);
                 header("Location: " . url . "?controller=pedido&action=checkout");
@@ -89,7 +93,7 @@ class pedidoController
             }
         }
 
-        // Guardamos el pedido (queda como confirmado)
+        // Guardamos el pedido
         $pedidoId = PedidoDAO::guardarPedido(
             $usuario->getId(),
             $importes['subtotal'],
@@ -129,9 +133,6 @@ class pedidoController
         // Quitamos el aviso para que al recargar no se vuelva a enseñar
         unset($_SESSION['pedido_confirmado']);
 
-        // Indicamos que es el tercer paso
-        $pasoCompra = 3;
-
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/pedidoConfirmado.php";
 
@@ -154,7 +155,7 @@ class pedidoController
         if (isset($_SESSION['oferta_id'])) {
             $puntosUsuario = (int) $usuario->getPuntos();
 
-            // 1. Comprobamos si es una oferta de descuento (%)
+            // Comprobamos si es una oferta de DESCUENTO
             foreach (OfertaDAO::getOfertasDescuento() as $oferta) {
                 if ($oferta->getId() == 1 && !PedidoDAO::primeraCompra($usuario->getId())) {
                     continue;
@@ -167,7 +168,7 @@ class pedidoController
                 }
             }
 
-            // 2. Si no aplicó oferta de descuento, comprobamos si es una oferta de puntos (€ fijos)
+            // Comprobamos si es una oferta de PORCENTAJE
             if ($puntosUsados == 0 && $descuento == 0) {
                 foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
                     if ($ofertaPuntos->getId() == $_SESSION['oferta_id'] &&

@@ -2,7 +2,7 @@
 // Archivo de conexión a la base de datos
 class DataBase
 {
-    // Host, puerto y base
+    // Host, puerto y base de datos
     private const DB_HOST = '127.0.0.1';
     private const DB_PORT = 3307;
     private const DB_NAME = 'mysql-tastevueling';

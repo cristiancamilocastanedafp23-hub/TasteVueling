@@ -2,7 +2,7 @@
 // Incluimos el archivo de configuracion de la BBDD
 include_once("config/dataBase.php");
 
-// Incluimos la clase Postre
+// Incluimos la clase padre Postre
 include_once __DIR__ . '/Postre.php';
 
 // Creamos el DAO de postre

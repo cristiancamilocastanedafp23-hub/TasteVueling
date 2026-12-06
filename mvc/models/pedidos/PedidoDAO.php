@@ -126,37 +126,7 @@ class PedidoDAO {
         return $pedidoId;
     }
 
-    // Funcion para obtener el ultimo pedido del usuario
-    public static function getUltimo($usuarioId)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha_pedido DESC, id DESC LIMIT 1";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("i", $usuarioId);
-
-        // Ejecutamos consulta
-        $statement->execute();
-
-        // Obtenemos resultado
-        $resultado = $statement->get_result();
-        $pedido = $resultado->fetch_object("Pedido");
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos el pedido 
-        return $pedido;
-    }
-
-    // Funcion para obtener todos los pedidos del usuario (el más reciente primero)
+    // Funcion para obtener todos los pedidos del usuario (del más reciente al más antiguo)
     public static function getPorUsuario($usuarioId)
     {
         //Abrimos conexión

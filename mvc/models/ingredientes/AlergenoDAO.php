@@ -9,7 +9,7 @@ include_once __DIR__ . '/Alergeno.php';
 // Creamos el DAO de alergenos
 class AlergenoDAO {
 
-    // Funcion para obtener los alergenos por el ID del producto
+    // Funcion para obtener los alergenos por el ID del Producto
     public static function getAlergenosByProductoId($productoId)
     {
         // Abrimos conexión

@@ -14,14 +14,17 @@ class UsuarioDAO {
         // Abrimos conexión
         $conexion = DataBase::connect();
 
+        //Definimos rol por defecto "cliente"
+        $rol = 'cliente';
+
         // Definimos consulta 
         $statement = $conexion->prepare(
-            "INSERT INTO usuarios (nombre, email, fecha_nacimiento, password, fecha_registro)
-            VALUES (?, ?, ?, ?, NOW())"
+            "INSERT INTO usuarios (nombre, email, fecha_nacimiento, password, rol, fecha_registro)
+            VALUES (?, ?, ?, ?, ?, NOW())"
         );
 
         // Preparamos la consulta
-        $statement->bind_param("ssss", $nombre, $email, $fechaNacimiento, $password);
+        $statement->bind_param("sssss", $nombre, $email, $fechaNacimiento, $password, $rol);
 
         // Ejecutamos la consulta 
         $correcto = $statement->execute();

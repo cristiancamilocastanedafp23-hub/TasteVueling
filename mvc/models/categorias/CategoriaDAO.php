@@ -8,14 +8,14 @@ include_once __DIR__ . '/Categoria.php';
 // Creamos el DAO de categoria
 class CategoriaDAO {
 
-    // Funcion de obtener todos
+    // Funcion de obtener todas las categorias
     public static function getAll()
     {
         // Abrimos conexión
         $conexion = DataBase::connect();
 
         // Definimos consulta
-        $statement = $conexion->prepare("SELECT * FROM categorias");
+        $statement = $conexion->prepare("SELECT * FROM categorias WHERE activa = true");
 
         // Ejecutamos consulta
         $statement->execute();
@@ -41,7 +41,7 @@ class CategoriaDAO {
         return $categorias;
     }
 
-    // Funcion de obtener el nombre por ID
+    // Funcion de obtener el nombre de la categoria por ID
     public static function getNombreById($id)
     {
         // Abrimos conexión
@@ -73,7 +73,7 @@ class CategoriaDAO {
     }
 
     
-    // Funcion de obtener por el nombre
+    // Funcion de obtener el nombre de la categoria
     public static function getNombre($nombre)
     {
         // Abrimos conexión

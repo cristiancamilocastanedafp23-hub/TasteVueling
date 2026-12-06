@@ -1,12 +1,13 @@
-// productos
+// =========================================================================
+// 1. PRODUCTOS
+// =========================================================================
 class Productos {
     constructor() {
         this.lista = [];
         this.categorias = [];
     }
 
-    // pido los platos a php (ya ordenados segun el select)
-    cargar() {
+    obtenerDatos() {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         const orden = document.getElementById('ordenProductos').value;
 
@@ -17,13 +18,12 @@ class Productos {
         .then(datos => {
             this.lista = datos.productos;
             this.categorias = datos.categorias;
-            this.rellenarSelectCategorias();
-            this.pintar();
+            this.cargarSelectorCategorias();
+            this.renderizarTabla();
         });
     }
 
-    // meto las categorias en el select del formulario y en el del filtro
-    rellenarSelectCategorias() {
+    cargarSelectorCategorias() {
         const selectForm = document.getElementById('prodCat');
         const selectFiltro = document.getElementById('filtroProdCat');
         const valorFiltroAntes = selectFiltro.value;
@@ -31,19 +31,17 @@ class Productos {
         selectForm.innerHTML = '';
         selectFiltro.innerHTML = '<option value="todas">Categoría: Todas</option>';
 
-        for (let i = 0; i < this.categorias.length; i++) {
-            const c = this.categorias[i];
+        this.categorias.forEach(c => {
             selectForm.innerHTML += '<option value="' + c.id + '">' + c.id + ' - ' + c.nombre + '</option>';
             selectFiltro.innerHTML += '<option value="' + c.id + '">' + c.nombre + '</option>';
-        }
+        });
 
         if (valorFiltroAntes != '') {
             selectFiltro.value = valorFiltroAntes;
         }
     }
 
-    // pinto la tabla de platos mirando los filtros
-    pintar() {
+    renderizarTabla() {
         const tabla = document.getElementById('tablaProductos');
 
         const fId = document.getElementById('filtroProdId').value;
@@ -52,30 +50,24 @@ class Productos {
         const fPrecioMax = document.getElementById('filtroProdPrecioMax').value;
         const fEstado = document.getElementById('filtroActivoProd').value;
 
+        const filtrados = this.lista.filter(p => {
+            if (fId != '' && p.id != fId) return false;
+            if (fNombre != '' && !p.nombre.toLowerCase().includes(fNombre)) return false;
+            if (fCat != 'todas' && p.categoria_id != fCat) return false;
+            if (fPrecioMax != '' && parseFloat(p.precio) > parseFloat(fPrecioMax)) return false;
+            if (fEstado != 'todos' && p.activo != fEstado) return false;
+            return true;
+        });
+
         tabla.innerHTML = '';
 
-        for (let i = 0; i < this.lista.length; i++) {
-            const p = this.lista[i];
-
-            if (fId != '' && p.id != fId) continue;
-            if (fNombre != '' && !p.nombre.toLowerCase().includes(fNombre)) continue;
-            if (fCat != 'todas' && p.categoria_id != fCat) continue;
-            if (fPrecioMax != '' && parseFloat(p.precio) > parseFloat(fPrecioMax)) continue;
-            if (fEstado != 'todos' && p.activo != fEstado) continue;
-
-            let textoEstado = 'Oculto';
-            let colorEstado = 'text-secondary';
-            let textoBoton = 'Activar';
-            let claseBoton = 'btn-outline-success';
-            let nuevoEstado = 1;
-
-            if (p.activo == 1) {
-                textoEstado = 'Activo';
-                colorEstado = 'text-success fw-bold';
-                textoBoton = 'Ocultar';
-                claseBoton = 'btn-outline-secondary';
-                nuevoEstado = 0;
-            }
+        filtrados.forEach(p => {
+            const esActivo = p.activo == 1;
+            const textoEstado = esActivo ? 'Activo' : 'Oculto';
+            const colorEstado = esActivo ? 'text-success fw-bold' : 'text-secondary';
+            const textoBoton = esActivo ? 'Ocultar' : 'Activar';
+            const claseBoton = esActivo ? 'btn-outline-secondary' : 'btn-outline-success';
+            const nuevoEstado = esActivo ? 0 : 1;
 
             let textoTipo = 'Plato';
             if (p.tipo_id == 2) textoTipo = 'Postre';
@@ -127,7 +119,7 @@ class Productos {
             });
 
             tabla.append(tr);
-        }
+        });
     }
 
     crear(datos) {
@@ -139,9 +131,9 @@ class Productos {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Producto creado');
+            mostrarAviso('Producto creado');
             document.getElementById('formProducto').reset();
-            this.cargar();
+            this.obtenerDatos();
         });
     }
 
@@ -154,10 +146,10 @@ class Productos {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Producto actualizado');
+            mostrarAviso('Producto actualizado');
             document.getElementById('formProducto').reset();
             document.getElementById('prodId').value = '';
-            this.cargar();
+            this.obtenerDatos();
         });
     }
 
@@ -170,19 +162,21 @@ class Productos {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Producto eliminado');
-            this.cargar();
+            mostrarAviso('Producto eliminado');
+            this.obtenerDatos();
         });
     }
 }
 
-// categorias
+// =========================================================================
+// 2. CATEGORÍAS
+// =========================================================================
 class Categorias {
     constructor() {
         this.lista = [];
     }
 
-    cargar() {
+    obtenerDatos() {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         fetch('index.php?controller=admin&action=api&recurso=categorias', {
             headers: { 'rol': adminSesion.rol }
@@ -190,41 +184,27 @@ class Categorias {
         .then(res => res.json())
         .then(datos => {
             this.lista = datos.categorias;
-            this.pintar();
+            this.renderizarTabla();
         });
     }
 
-    pintar() {
+    renderizarTabla() {
         const tabla = document.getElementById('tablaCategorias');
         tabla.innerHTML = '';
 
-        for (let i = 0; i < this.lista.length; i++) {
-            const c = this.lista[i];
-
-            let textoEstado = 'Oculta';
-            let colorEstado = 'text-secondary';
-            let textoBoton = 'Activar';
-            let claseBoton = 'btn-outline-success';
-            let nuevoEstado = 1;
-
-            if (c.activa == 1) {
-                textoEstado = 'Activa';
-                colorEstado = 'text-success fw-bold';
-                textoBoton = 'Ocultar';
-                claseBoton = 'btn-outline-secondary';
-                nuevoEstado = 0;
-            }
-
-            let desc = '-';
-            if (c.descripcion) {
-                desc = c.descripcion;
-            }
+        this.lista.forEach(c => {
+            const esActiva = c.activa == 1;
+            const textoEstado = esActiva ? 'Activa' : 'Oculta';
+            const colorEstado = esActiva ? 'text-success fw-bold' : 'text-secondary';
+            const textoBoton = esActiva ? 'Ocultar' : 'Activar';
+            const claseBoton = esActiva ? 'btn-outline-secondary' : 'btn-outline-success';
+            const nuevoEstado = esActiva ? 0 : 1;
 
             const tr = document.createElement('tr');
             tr.innerHTML =
                 '<td>' + c.id + '</td>' +
                 '<td>' + c.nombre + '</td>' +
-                '<td>' + desc + '</td>' +
+                '<td>' + (c.descripcion || '-') + '</td>' +
                 '<td>' + (c.precio || 0) + ' €</td>' +
                 '<td class="' + colorEstado + '">' + textoEstado + '</td>' +
                 '<td>' +
@@ -254,7 +234,7 @@ class Categorias {
             });
 
             tabla.append(tr);
-        }
+        });
     }
 
     crear(datos) {
@@ -266,10 +246,10 @@ class Categorias {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Categoría creada');
+            mostrarAviso('Categoría creada');
             document.getElementById('formCategoria').reset();
-            this.cargar();
-            admin.productos.cargar();
+            this.obtenerDatos();
+            admin.productos.obtenerDatos();
         });
     }
 
@@ -282,22 +262,312 @@ class Categorias {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Categoría actualizada');
+            mostrarAviso('Categoría actualizada');
             document.getElementById('formCategoria').reset();
             document.getElementById('catId').value = '';
-            this.cargar();
-            admin.productos.cargar();
+            this.obtenerDatos();
+            admin.productos.obtenerDatos();
         });
     }
 }
 
-// ingredientes
+// =========================================================================
+// 3. PEDIDOS
+// =========================================================================
+class Pedidos {
+    constructor() {
+        this.lista = [];
+    }
+
+    obtenerDatos(mantenerPedidoId = null) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        const orden = document.getElementById('ordenPedidos').value;
+
+        fetch('index.php?controller=admin&action=api&recurso=pedidos&orden=' + orden, {
+            headers: { 'rol': adminSesion.rol }
+        })
+        .then(res => res.json())
+        .then(datos => {
+            this.lista = datos.pedidos;
+            this.renderizarTabla();
+
+            if (mantenerPedidoId != null) {
+                const pedidoActual = this.lista.find(p => p.id == mantenerPedidoId);
+                if (pedidoActual) {
+                    document.getElementById('pedSubtotal').value = pedidoActual.subtotal;
+                    document.getElementById('pedTotal').value = pedidoActual.total;
+                }
+            }
+        });
+    }
+
+    renderizarTabla() {
+        const tabla = document.getElementById('tablaPedidos');
+
+        const fId = document.getElementById('filtroPedId').value;
+        const fCliente = document.getElementById('filtroPedCliente').value.toLowerCase();
+        const fEstado = document.getElementById('filtroPedEstado').value;
+        const fTotalMin = document.getElementById('filtroPedTotalMin').value;
+
+        const filtrados = this.lista.filter(ped => {
+            if (fId != '' && ped.id != fId) return false;
+            if (fCliente != '' && !ped.usuario_nombre.toLowerCase().includes(fCliente)) return false;
+            if (fEstado != 'todos' && ped.estado != fEstado) return false;
+            if (fTotalMin != '' && parseFloat(ped.total) < parseFloat(fTotalMin)) return false;
+            return true;
+        });
+
+        const sumaTotal = filtrados.reduce((acc, ped) => acc + parseFloat(ped.total || 0), 0);
+        const resumenEl = document.getElementById('resumenTotalPedidos');
+        if (resumenEl) {
+            resumenEl.textContent = 'Mostrando ' + filtrados.length + ' pedidos · Total acumulado: ' + sumaTotal.toFixed(2) + ' €';
+        }
+
+        tabla.innerHTML = '';
+
+        filtrados.forEach(ped => {
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + ped.id + '</td>' +
+                '<td>' + ped.usuario_nombre + '</td>' +
+                '<td>' + ped.fecha_pedido + '</td>' +
+                '<td>' + ped.estado + '</td>' +
+                '<td>' + ped.estado_pago + '</td>' +
+                '<td>' + ped.total + ' €</td>' +
+                '<td><button type="button" class="btn btn-warning btn-sm btn-editar">Editar pedido</button></td>';
+
+            tr.querySelector('.btn-editar').addEventListener('click', () => {
+                this.mostrarEdicion(ped);
+            });
+
+            tabla.append(tr);
+        });
+    }
+
+    mostrarEdicion(ped) {
+        document.getElementById('tituloEditarPedido').textContent = 'Editando pedido #' + ped.id + ' (' + ped.usuario_nombre + ')';
+        document.getElementById('pedId').value = ped.id;
+        document.getElementById('pedEstado').value = ped.estado;
+        document.getElementById('pedEstadoPago').value = ped.estado_pago;
+        document.getElementById('pedSubtotal').value = ped.subtotal;
+        document.getElementById('pedDescuento').value = ped.descuento;
+        document.getElementById('pedTotal').value = ped.total;
+
+        const selPlatos = document.getElementById('selectPlatoPedido');
+        selPlatos.innerHTML = admin.productos.lista
+            .map(p => '<option value="' + p.id + '">' + p.nombre + ' (' + p.precio + ' €)</option>')
+            .join('');
+
+        document.getElementById('cajaEditarPedido').hidden = false;
+        this.obtenerLineas(ped.id);
+    }
+
+    obtenerLineas(pedidoId) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=pedidos&pedido_id=' + pedidoId, {
+            headers: { 'rol': adminSesion.rol }
+        })
+        .then(res => res.json())
+        .then(datos => {
+            const tabla = document.getElementById('tablaLineasPedido');
+            tabla.innerHTML = '';
+
+            if (datos.lineas.length == 0) {
+                tabla.innerHTML = '<tr><td colspan="5" class="text-secondary">Este pedido no tiene productos.</td></tr>';
+                return;
+            }
+
+            datos.lineas.forEach(l => {
+                const tr = document.createElement('tr');
+                tr.innerHTML =
+                    '<td>' + (l.nombre_producto || 'Producto eliminado') + '</td>' +
+                    '<td>' + l.cantidad + '</td>' +
+                    '<td>' + l.precio_unitario + ' €</td>' +
+                    '<td>' + l.subtotal + ' €</td>' +
+                    '<td><button type="button" class="btn btn-outline-danger btn-sm btn-quitar-linea">Quitar</button></td>';
+
+                tr.querySelector('.btn-quitar-linea').addEventListener('click', () => {
+                    this.eliminarLinea(l.id, pedidoId);
+                });
+
+                tabla.append(tr);
+            });
+        });
+    }
+
+    anadirProducto(pedidoId, productoId, cantidad) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
+            body: JSON.stringify({ pedido_id: pedidoId, producto_id: productoId, cantidad: cantidad })
+        })
+        .then(res => res.json())
+        .then(() => {
+            mostrarAviso('Plato añadido al pedido');
+            this.obtenerLineas(pedidoId);
+            this.obtenerDatos(pedidoId);
+        });
+    }
+
+    eliminarLinea(detalleId, pedidoId) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
+            body: JSON.stringify({ detalle_id: detalleId, pedido_id: pedidoId })
+        })
+        .then(res => res.json())
+        .then(() => {
+            mostrarAviso('Plato quitado del pedido');
+            this.obtenerLineas(pedidoId);
+            this.obtenerDatos(pedidoId);
+        });
+    }
+
+    actualizarPedido(datos) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(() => {
+            mostrarAviso('Pedido actualizado');
+            this.obtenerDatos(datos.id);
+        });
+    }
+}
+
+// =========================================================================
+// 4. USUARIOS
+// =========================================================================
+class Usuarios {
+    constructor() {
+        this.lista = [];
+    }
+
+    obtenerDatos() {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=usuarios', {
+            headers: { 'rol': adminSesion.rol }
+        })
+        .then(res => res.json())
+        .then(datos => {
+            this.lista = datos.usuarios;
+            this.renderizarTabla();
+        });
+    }
+
+    renderizarTabla() {
+        const tabla = document.getElementById('tablaUsuarios');
+        tabla.innerHTML = '';
+
+        this.lista.forEach(u => {
+            const nombreCompleto = [u.nombre, u.apellido1, u.apellido2].filter(Boolean).join(' ');
+
+            const tr = document.createElement('tr');
+            tr.innerHTML =
+                '<td>' + u.id + '</td>' +
+                '<td>' + nombreCompleto + '</td>' +
+                '<td>' + u.email + '</td>' +
+                '<td>' + u.rol + '</td>' +
+                '<td>' + u.puntos + ' PUNTOS</td>' +
+                '<td>' +
+                    '<button type="button" class="btn btn-info btn-sm me-2 btn-detalle">Detalle</button>' +
+                    '<button type="button" class="btn btn-outline-warning btn-sm btn-pedidos">Ver pedidos</button>' +
+                '</td>';
+
+            tr.querySelector('.btn-detalle').addEventListener('click', () => {
+                this.mostrarFicha(u);
+            });
+
+            tr.querySelector('.btn-pedidos').addEventListener('click', () => {
+                this.mostrarHistorialPedidos(u.id, nombreCompleto);
+            });
+
+            tabla.append(tr);
+        });
+    }
+
+    mostrarFicha(u) {
+        document.getElementById('tituloDetalleUsuario').textContent = 'Detalle de usuario #' + u.id + ' - ' + u.nombre;
+        document.getElementById('usuId').value = u.id;
+        document.getElementById('usuNombre').value = u.nombre || '';
+        document.getElementById('usuApellido1').value = u.apellido1 || '';
+        document.getElementById('usuApellido2').value = u.apellido2 || '';
+        document.getElementById('usuEmail').value = u.email || '';
+        document.getElementById('usuPassword').value = '';
+        document.getElementById('usuTelefono').value = u.telefono || '';
+        document.getElementById('usuPuntos').value = u.puntos || 0;
+        document.getElementById('usuRol').value = u.rol || 'cliente';
+        document.getElementById('usuDireccion').value = u.direccion || '';
+        document.getElementById('usuCiudad').value = u.ciudad || '';
+        document.getElementById('usuFechaNac').value = u.fecha_nacimiento || '';
+        document.getElementById('usuInfoExtra').textContent =
+            'Registrado el: ' + (u.fecha_registro || '-') + ' | Hash actual: ' + (u.password || '-');
+
+        document.getElementById('cajaDetalleUsuario').hidden = false;
+    }
+
+    actualizarUsuario(datos) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=usuarios', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
+            body: JSON.stringify(datos)
+        })
+        .then(res => res.json())
+        .then(() => {
+            mostrarAviso('Datos del usuario actualizados');
+            document.getElementById('usuPassword').value = '';
+            this.obtenerDatos();
+        });
+    }
+
+    mostrarHistorialPedidos(usuarioId, nombreUsuario) {
+        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
+        fetch('index.php?controller=admin&action=api&recurso=usuarios&usuario_id=' + usuarioId, {
+            headers: { 'rol': adminSesion.rol }
+        })
+        .then(res => res.json())
+        .then(datos => {
+            const caja = document.getElementById('cajaPedidosUsuario');
+            const titulo = document.getElementById('tituloPedidosUsuario');
+            const tabla = document.getElementById('tablaPedidosUsuario');
+
+            titulo.textContent = 'Pedidos de ' + nombreUsuario;
+            tabla.innerHTML = '';
+
+            if (datos.pedidos.length == 0) {
+                tabla.innerHTML = '<tr><td colspan="5">Este usuario no tiene pedidos.</td></tr>';
+            } else {
+                tabla.innerHTML = datos.pedidos.map(p =>
+                    '<tr>' +
+                        '<td>#' + p.id + '</td>' +
+                        '<td>' + p.fecha_pedido + '</td>' +
+                        '<td>' + p.estado + '</td>' +
+                        '<td>' + p.estado_pago + '</td>' +
+                        '<td>' + p.total + ' €</td>' +
+                    '</tr>'
+                ).join('');
+            }
+
+            caja.hidden = false;
+        });
+    }
+}
+
+// =========================================================================
+// 5. INGREDIENTES
+// =========================================================================
 class Ingredientes {
     constructor() {
         this.lista = [];
     }
 
-    cargar() {
+    obtenerDatos() {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         fetch('index.php?controller=admin&action=api&recurso=ingredientes', {
             headers: { 'rol': adminSesion.rol }
@@ -305,34 +575,27 @@ class Ingredientes {
         .then(res => res.json())
         .then(datos => {
             this.lista = datos.ingredientes;
-            this.pintar();
+            this.renderizarTabla();
         });
     }
 
-    pintar() {
+    renderizarTabla() {
         const tabla = document.getElementById('tablaIngredientes');
         const textoFiltro = document.getElementById('buscadorIngredientes').value.toLowerCase();
+
+        const filtrados = this.lista.filter(ing =>
+            textoFiltro == '' || ing.nombre.toLowerCase().includes(textoFiltro)
+        );
+
         tabla.innerHTML = '';
 
-        for (let i = 0; i < this.lista.length; i++) {
-            const ing = this.lista[i];
-            if (textoFiltro != '' && !ing.nombre.toLowerCase().includes(textoFiltro)) {
-                continue;
-            }
-
-            let textoEstado = 'Oculto';
-            let colorEstado = 'text-secondary';
-            let textoBoton = 'Activar';
-            let claseBoton = 'btn-outline-success';
-            let nuevoEstado = 1;
-
-            if (ing.activo == 1) {
-                textoEstado = 'Activado';
-                colorEstado = 'text-success fw-bold';
-                textoBoton = 'Ocultar';
-                claseBoton = 'btn-outline-secondary';
-                nuevoEstado = 0;
-            }
+        filtrados.forEach(ing => {
+            const esActivo = ing.activo == 1;
+            const textoEstado = esActivo ? 'Activado' : 'Oculto';
+            const colorEstado = esActivo ? 'text-success fw-bold' : 'text-secondary';
+            const textoBoton = esActivo ? 'Ocultar' : 'Activar';
+            const claseBoton = esActivo ? 'btn-outline-secondary' : 'btn-outline-success';
+            const nuevoEstado = esActivo ? 0 : 1;
 
             const tr = document.createElement('tr');
             tr.innerHTML =
@@ -363,7 +626,7 @@ class Ingredientes {
             });
 
             tabla.append(tr);
-        }
+        });
     }
 
     crear(datos) {
@@ -375,9 +638,9 @@ class Ingredientes {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Ingrediente creado');
+            mostrarAviso('Ingrediente creado');
             document.getElementById('formIngrediente').reset();
-            this.cargar();
+            this.obtenerDatos();
         });
     }
 
@@ -390,40 +653,40 @@ class Ingredientes {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Ingrediente actualizado');
+            mostrarAviso('Ingrediente actualizado');
             document.getElementById('formIngrediente').reset();
             document.getElementById('ingId').value = '';
-            this.cargar();
+            this.obtenerDatos();
         });
     }
 }
 
-// producto-ingredientes
+// =========================================================================
+// 6. INGREDIENTES POR PRODUCTO
+// =========================================================================
 class ProductoIngredientes {
     constructor() {
         this.asignados = [];
     }
 
-    rellenarDesplegables(productos, ingredientes) {
+    cargarDesplegables(productos, ingredientes) {
         const selPlato = document.getElementById('selectPlatoIng');
         const selIng = document.getElementById('selectIngredienteAsignar');
 
-        selPlato.innerHTML = '';
-        for (let i = 0; i < productos.length; i++) {
-            selPlato.innerHTML += '<option value="' + productos[i].id + '">' + productos[i].id + ' - ' + productos[i].nombre + '</option>';
-        }
+        selPlato.innerHTML = productos
+            .map(p => '<option value="' + p.id + '">' + p.id + ' - ' + p.nombre + '</option>')
+            .join('');
 
-        selIng.innerHTML = '';
-        for (let i = 0; i < ingredientes.length; i++) {
-            selIng.innerHTML += '<option value="' + ingredientes[i].id + '">' + ingredientes[i].nombre + ' (+' + ingredientes[i].precio_extra + ' €)</option>';
-        }
+        selIng.innerHTML = ingredientes
+            .map(i => '<option value="' + i.id + '">' + i.nombre + ' (+' + i.precio_extra + ' €)</option>')
+            .join('');
 
         if (productos.length > 0) {
-            this.cargarAsignados(productos[0].id);
+            this.obtenerAsignados(productos[0].id);
         }
     }
 
-    cargarAsignados(productoId) {
+    obtenerAsignados(productoId) {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         fetch('index.php?controller=admin&action=api&recurso=producto_ingredientes&producto_id=' + productoId, {
             headers: { 'rol': adminSesion.rol }
@@ -431,11 +694,11 @@ class ProductoIngredientes {
         .then(res => res.json())
         .then(datos => {
             this.asignados = datos.asignados;
-            this.pintar();
+            this.renderizarTabla();
         });
     }
 
-    pintar() {
+    renderizarTabla() {
         const tabla = document.getElementById('tablaProdIng');
         tabla.innerHTML = '';
 
@@ -444,15 +707,9 @@ class ProductoIngredientes {
             return;
         }
 
-        for (let i = 0; i < this.asignados.length; i++) {
-            const item = this.asignados[i];
-
-            let textoEstado = 'Oculto';
-            let colorEstado = 'text-secondary';
-            if (item.activo == 1) {
-                textoEstado = 'Visible';
-                colorEstado = 'text-success';
-            }
+        this.asignados.forEach(item => {
+            const textoEstado = item.activo == 1 ? 'Visible' : 'Oculto';
+            const colorEstado = item.activo == 1 ? 'text-success' : 'text-secondary';
 
             const tr = document.createElement('tr');
             tr.innerHTML =
@@ -469,7 +726,7 @@ class ProductoIngredientes {
             });
 
             tabla.append(tr);
-        }
+        });
     }
 
     asignar(productoId, ingredienteId, tipo, cantidad) {
@@ -481,8 +738,8 @@ class ProductoIngredientes {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Ingrediente añadido al plato');
-            this.cargarAsignados(productoId);
+            mostrarAviso('Ingrediente añadido al plato');
+            this.obtenerAsignados(productoId);
         });
     }
 
@@ -495,19 +752,21 @@ class ProductoIngredientes {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Ingrediente quitado del plato');
-            this.cargarAsignados(productoId);
+            mostrarAviso('Ingrediente quitado del plato');
+            this.obtenerAsignados(productoId);
         });
     }
 }
 
-// ofertas
+// =========================================================================
+// 7. OFERTAS Y 8. PRODUCTOS DE OFERTA (SOLO CONSULTA Y EDICIÓN)
+// =========================================================================
 class Ofertas {
     constructor() {
         this.lista = [];
     }
 
-    cargar() {
+    obtenerDatos() {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         fetch('index.php?controller=admin&action=api&recurso=ofertas', {
             headers: { 'rol': adminSesion.rol }
@@ -515,40 +774,24 @@ class Ofertas {
         .then(res => res.json())
         .then(datos => {
             this.lista = datos.ofertas;
-            this.pintar();
+            this.renderizarTabla();
         });
     }
 
-    pintar() {
+    renderizarTabla() {
         const tabla = document.getElementById('tablaOfertas');
         tabla.innerHTML = '';
 
-        for (let i = 0; i < this.lista.length; i++) {
-            const of = this.lista[i];
+        this.lista.forEach(of => {
+            const esActiva = of.activa == 1;
+            const textoEstado = esActiva ? 'Activa' : 'Oculta';
+            const colorEstado = esActiva ? 'text-success fw-bold' : 'text-secondary';
+            const textoBoton = esActiva ? 'Ocultar' : 'Activar';
+            const claseBoton = esActiva ? 'btn-outline-secondary' : 'btn-outline-success';
+            const nuevoEstado = esActiva ? 0 : 1;
 
-            let textoEstado = 'Oculta';
-            let colorEstado = 'text-secondary';
-            let textoBoton = 'Activar';
-            let claseBoton = 'btn-outline-success';
-            let nuevoEstado = 1;
-
-            if (of.activa == 1) {
-                textoEstado = 'Activa';
-                colorEstado = 'text-success fw-bold';
-                textoBoton = 'Ocultar';
-                claseBoton = 'btn-outline-secondary';
-                nuevoEstado = 0;
-            }
-
-            let simbolo = ' €';
-            if (of.tipo == 'porcentaje' || of.tipo == 'descuento') {
-                simbolo = '%';
-            }
-
-            let codigoTexto = 'Sin código';
-            if (of.codigo) {
-                codigoTexto = of.codigo;
-            }
+            const simbolo = of.tipo == 'descuento' ? '%' : ' PUNTOS';
+            const codigoTexto = of.codigo ? of.codigo : 'Sin código';
 
             const tr = document.createElement('tr');
             tr.innerHTML =
@@ -565,13 +808,14 @@ class Ofertas {
                 '</td>';
 
             tr.querySelector('.btn-detalle').addEventListener('click', () => {
-                this.verDetalle(of);
+                this.mostrarDetalle(of);
             });
 
             tr.querySelector('.btn-editar').addEventListener('click', () => {
+                document.getElementById('tituloEditarOferta').textContent = 'Editando oferta #' + of.id + ' - ' + of.nombre;
                 document.getElementById('ofId').value = of.id;
                 document.getElementById('ofNombre').value = of.nombre;
-                document.getElementById('ofTipo').value = of.tipo;
+                document.getElementById('ofTipo').value = (of.tipo == 'puntos') ? 'puntos' : 'descuento';
                 document.getElementById('ofValor').value = of.valor || '';
                 document.getElementById('ofCodigo').value = of.codigo || '';
                 document.getElementById('ofPuntos').value = of.puntos_necesarios || 0;
@@ -585,6 +829,8 @@ class Ofertas {
                 } else {
                     document.getElementById('ofFechaFin').value = '';
                 }
+
+                document.getElementById('cajaEditarOferta').hidden = false;
                 document.getElementById('ofNombre').focus();
             });
 
@@ -603,20 +849,17 @@ class Ofertas {
             });
 
             tabla.append(tr);
-        }
+        });
     }
 
-    verDetalle(of) {
+    mostrarDetalle(of) {
         const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
         document.getElementById('ofProdOfertaId').value = of.id;
 
-        // relleno desplegable de platos para poder vincularlos a la oferta
         const selProdOferta = document.getElementById('selectPlatoOferta');
-        selProdOferta.innerHTML = '';
-        for (let i = 0; i < admin.productos.lista.length; i++) {
-            const p = admin.productos.lista[i];
-            selProdOferta.innerHTML += '<option value="' + p.id + '">' + p.id + ' - ' + p.nombre + '</option>';
-        }
+        selProdOferta.innerHTML = admin.productos.lista
+            .map(p => '<option value="' + p.id + '">' + p.id + ' - ' + p.nombre + '</option>')
+            .join('');
 
         fetch('index.php?controller=admin&action=api&recurso=ofertas&oferta_id=' + of.id, {
             headers: { 'rol': adminSesion.rol }
@@ -630,10 +873,7 @@ class Ofertas {
 
             titulo.textContent = 'Detalle de oferta #' + of.id + ' - ' + of.nombre;
 
-            let simbolo = ' €';
-            if (of.tipo == 'porcentaje' || of.tipo == 'descuento') {
-                simbolo = '%';
-            }
+            const simbolo = of.tipo == 'descuento' ? '%' : ' PUNTOS';
 
             cont.innerHTML =
                 '<p class="mb-1"><strong>Descripción:</strong> ' + (of.descripcion || 'Sin descripción') + '</p>' +
@@ -645,8 +885,7 @@ class Ofertas {
             if (!datos.productos || datos.productos.length == 0) {
                 tablaProd.innerHTML = '<tr><td colspan="3" class="text-secondary">Aplica a toda la carta (sin productos específicos).</td></tr>';
             } else {
-                for (let i = 0; i < datos.productos.length; i++) {
-                    const p = datos.productos[i];
+                datos.productos.forEach(p => {
                     const tr = document.createElement('tr');
                     tr.innerHTML =
                         '<td>' + p.id + '</td>' +
@@ -657,7 +896,7 @@ class Ofertas {
                         this.quitarProducto(of, p.id);
                     });
                     tablaProd.append(tr);
-                }
+                });
             }
 
             caja.hidden = false;
@@ -673,9 +912,9 @@ class Ofertas {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Producto vinculado a la oferta');
+            mostrarAviso('Producto vinculado a la oferta');
             const of = this.lista.find(item => item.id == ofertaId);
-            if (of) this.verDetalle(of);
+            if (of) this.mostrarDetalle(of);
         });
     }
 
@@ -688,23 +927,8 @@ class Ofertas {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Producto quitado de la oferta');
-            this.verDetalle(of);
-        });
-    }
-
-    crear(datos) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=ofertas', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
-            body: JSON.stringify(datos)
-        })
-        .then(res => res.json())
-        .then(() => {
-            avisar('Oferta creada');
-            document.getElementById('formOferta').reset();
-            this.cargar();
+            mostrarAviso('Producto quitado de la oferta');
+            this.mostrarDetalle(of);
         });
     }
 
@@ -717,337 +941,62 @@ class Ofertas {
         })
         .then(res => res.json())
         .then(() => {
-            avisar('Oferta actualizada');
+            mostrarAviso('Oferta actualizada');
             document.getElementById('formOferta').reset();
             document.getElementById('ofId').value = '';
-            this.cargar();
+            document.getElementById('cajaEditarOferta').hidden = true;
+            this.obtenerDatos();
         });
     }
 }
 
-// pedidos
-class Pedidos {
-    constructor() {
-        this.lista = [];
-    }
-
-    cargar(mantenerPedidoId = null) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        const orden = document.getElementById('ordenPedidos').value;
-
-        fetch('index.php?controller=admin&action=api&recurso=pedidos&orden=' + orden, {
-            headers: { 'rol': adminSesion.rol }
-        })
-        .then(res => res.json())
-        .then(datos => {
-            this.lista = datos.pedidos;
-            this.pintar();
-
-            if (mantenerPedidoId != null) {
-                for (let i = 0; i < this.lista.length; i++) {
-                    if (this.lista[i].id == mantenerPedidoId) {
-                        document.getElementById('pedSubtotal').value = this.lista[i].subtotal;
-                        document.getElementById('pedTotal').value = this.lista[i].total;
-                    }
-                }
-            }
-        });
-    }
-
-    pintar() {
-        const tabla = document.getElementById('tablaPedidos');
-
-        const fId = document.getElementById('filtroPedId').value;
-        const fCliente = document.getElementById('filtroPedCliente').value.toLowerCase();
-        const fEstado = document.getElementById('filtroPedEstado').value;
-        const fTotalMin = document.getElementById('filtroPedTotalMin').value;
-
-        tabla.innerHTML = '';
-
-        for (let i = 0; i < this.lista.length; i++) {
-            const ped = this.lista[i];
-
-            if (fId != '' && ped.id != fId) continue;
-            if (fCliente != '' && !ped.usuario_nombre.toLowerCase().includes(fCliente)) continue;
-            if (fEstado != 'todos' && ped.estado != fEstado) continue;
-            if (fTotalMin != '' && parseFloat(ped.total) < parseFloat(fTotalMin)) continue;
-
-            const tr = document.createElement('tr');
-            tr.innerHTML =
-                '<td>' + ped.id + '</td>' +
-                '<td>' + ped.usuario_nombre + '</td>' +
-                '<td>' + ped.fecha_pedido + '</td>' +
-                '<td>' + ped.estado + '</td>' +
-                '<td>' + ped.estado_pago + '</td>' +
-                '<td>' + ped.total + ' €</td>' +
-                '<td><button type="button" class="btn btn-warning btn-sm btn-editar">Editar pedido</button></td>';
-
-            tr.querySelector('.btn-editar').addEventListener('click', () => {
-                this.abrirEdicion(ped);
-            });
-
-            tabla.append(tr);
-        }
-    }
-
-    abrirEdicion(ped) {
-        document.getElementById('tituloEditarPedido').textContent = 'Editando pedido #' + ped.id + ' (' + ped.usuario_nombre + ')';
-        document.getElementById('pedId').value = ped.id;
-        document.getElementById('pedEstado').value = ped.estado;
-        document.getElementById('pedEstadoPago').value = ped.estado_pago;
-        document.getElementById('pedSubtotal').value = ped.subtotal;
-        document.getElementById('pedDescuento').value = ped.descuento;
-        document.getElementById('pedTotal').value = ped.total;
-
-        const selPlatos = document.getElementById('selectPlatoPedido');
-        selPlatos.innerHTML = '';
-        for (let i = 0; i < admin.productos.lista.length; i++) {
-            const p = admin.productos.lista[i];
-            selPlatos.innerHTML += '<option value="' + p.id + '">' + p.nombre + ' (' + p.precio + ' €)</option>';
-        }
-
-        document.getElementById('cajaEditarPedido').hidden = false;
-        this.cargarLineas(ped.id);
-    }
-
-    cargarLineas(pedidoId) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=pedidos&pedido_id=' + pedidoId, {
-            headers: { 'rol': adminSesion.rol }
-        })
-        .then(res => res.json())
-        .then(datos => {
-            const tabla = document.getElementById('tablaLineasPedido');
-            tabla.innerHTML = '';
-
-            if (datos.lineas.length == 0) {
-                tabla.innerHTML = '<tr><td colspan="5" class="text-secondary">Este pedido no tiene productos.</td></tr>';
-                return;
-            }
-
-            for (let i = 0; i < datos.lineas.length; i++) {
-                const l = datos.lineas[i];
-                const tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td>' + (l.nombre_producto || 'Producto eliminado') + '</td>' +
-                    '<td>' + l.cantidad + '</td>' +
-                    '<td>' + l.precio_unitario + ' €</td>' +
-                    '<td>' + l.subtotal + ' €</td>' +
-                    '<td><button type="button" class="btn btn-outline-danger btn-sm btn-quitar-linea">Quitar</button></td>';
-
-                tr.querySelector('.btn-quitar-linea').addEventListener('click', () => {
-                    this.quitarLinea(l.id, pedidoId);
-                });
-
-                tabla.append(tr);
-            }
-        });
-    }
-
-    agregarPlato(pedidoId, productoId, cantidad) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
-            body: JSON.stringify({ pedido_id: pedidoId, producto_id: productoId, cantidad: cantidad })
-        })
-        .then(res => res.json())
-        .then(() => {
-            avisar('Plato añadido al pedido');
-            this.cargarLineas(pedidoId);
-            this.cargar(pedidoId);
-        });
-    }
-
-    quitarLinea(detalleId, pedidoId) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
-            method: 'DELETE',
-            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
-            body: JSON.stringify({ detalle_id: detalleId, pedido_id: pedidoId })
-        })
-        .then(res => res.json())
-        .then(() => {
-            avisar('Plato quitado del pedido');
-            this.cargarLineas(pedidoId);
-            this.cargar(pedidoId);
-        });
-    }
-
-    guardarCambios(datos) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=pedidos', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
-            body: JSON.stringify(datos)
-        })
-        .then(res => res.json())
-        .then(() => {
-            avisar('Pedido actualizado');
-            this.cargar(datos.id);
-        });
-    }
-}
-
-// usuarios
-class Usuarios {
-    constructor() {
-        this.lista = [];
-    }
-
-    cargar() {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=usuarios', {
-            headers: { 'rol': adminSesion.rol }
-        })
-        .then(res => res.json())
-        .then(datos => {
-            this.lista = datos.usuarios;
-            this.pintar();
-        });
-    }
-
-    pintar() {
-        const tabla = document.getElementById('tablaUsuarios');
-        tabla.innerHTML = '';
-
-        for (let i = 0; i < this.lista.length; i++) {
-            const u = this.lista[i];
-            const nombreCompleto = [u.nombre, u.apellido1, u.apellido2].filter(Boolean).join(' ');
-
-            const tr = document.createElement('tr');
-            tr.innerHTML =
-                '<td>' + u.id + '</td>' +
-                '<td>' + nombreCompleto + '</td>' +
-                '<td>' + u.email + '</td>' +
-                '<td>' + u.rol + '</td>' +
-                '<td>' + u.puntos + ' PUNTOS</td>' +
-                '<td>' +
-                    '<button type="button" class="btn btn-info btn-sm me-2 btn-detalle">Detalle</button>' +
-                    '<button type="button" class="btn btn-outline-warning btn-sm btn-pedidos">Ver pedidos</button>' +
-                '</td>';
-
-            tr.querySelector('.btn-detalle').addEventListener('click', () => {
-                this.abrirDetalle(u);
-            });
-
-            tr.querySelector('.btn-pedidos').addEventListener('click', () => {
-                this.verPedidos(u.id, nombreCompleto);
-            });
-
-            tabla.append(tr);
-        }
-    }
-
-    abrirDetalle(u) {
-        document.getElementById('tituloDetalleUsuario').textContent = 'Detalle de usuario #' + u.id + ' - ' + u.nombre;
-        document.getElementById('usuId').value = u.id;
-        document.getElementById('usuNombre').value = u.nombre || '';
-        document.getElementById('usuApellido1').value = u.apellido1 || '';
-        document.getElementById('usuApellido2').value = u.apellido2 || '';
-        document.getElementById('usuEmail').value = u.email || '';
-        document.getElementById('usuPassword').value = '';
-        document.getElementById('usuTelefono').value = u.telefono || '';
-        document.getElementById('usuPuntos').value = u.puntos || 0;
-        document.getElementById('usuRol').value = u.rol || 'cliente';
-        document.getElementById('usuDireccion').value = u.direccion || '';
-        document.getElementById('usuCiudad').value = u.ciudad || '';
-        document.getElementById('usuFechaNac').value = u.fecha_nacimiento || '';
-        document.getElementById('usuInfoExtra').textContent =
-            'Registrado el: ' + (u.fecha_registro || '-') + ' | Hash actual: ' + (u.password || '-');
-
-        document.getElementById('cajaDetalleUsuario').hidden = false;
-    }
-
-    guardarUsuario(datos) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=usuarios', {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json', 'rol': adminSesion.rol },
-            body: JSON.stringify(datos)
-        })
-        .then(res => res.json())
-        .then(() => {
-            avisar('Datos del usuario actualizados');
-            document.getElementById('usuPassword').value = '';
-            this.cargar();
-        });
-    }
-
-    verPedidos(usuarioId, nombreUsuario) {
-        const adminSesion = JSON.parse(sessionStorage.getItem('admin_sesion'));
-        fetch('index.php?controller=admin&action=api&recurso=usuarios&usuario_id=' + usuarioId, {
-            headers: { 'rol': adminSesion.rol }
-        })
-        .then(res => res.json())
-        .then(datos => {
-            const caja = document.getElementById('cajaPedidosUsuario');
-            const titulo = document.getElementById('tituloPedidosUsuario');
-            const tabla = document.getElementById('tablaPedidosUsuario');
-
-            titulo.textContent = 'Pedidos de ' + nombreUsuario;
-            tabla.innerHTML = '';
-
-            if (datos.pedidos.length == 0) {
-                tabla.innerHTML = '<tr><td colspan="5">Este usuario no tiene pedidos.</td></tr>';
-            } else {
-                for (let i = 0; i < datos.pedidos.length; i++) {
-                    const p = datos.pedidos[i];
-                    tabla.innerHTML +=
-                        '<tr>' +
-                            '<td>#' + p.id + '</td>' +
-                            '<td>' + p.fecha_pedido + '</td>' +
-                            '<td>' + p.estado + '</td>' +
-                            '<td>' + p.estado_pago + '</td>' +
-                            '<td>' + p.total + ' €</td>' +
-                        '</tr>';
-                }
-            }
-
-            caja.hidden = false;
-        });
-    }
-}
-
-// controlador de las pestañas y eventos
+// =========================================================================
+// 9. CONTROLADOR DE PESTAÑAS Y EVENTOS
+// =========================================================================
 class AdministrarVistas {
     constructor() {
         this.botones = document.querySelectorAll('.btn-vista');
         this.vistas = document.querySelectorAll('.bloque-vista');
         this.productos = new Productos();
         this.categorias = new Categorias();
+        this.pedidos = new Pedidos();
+        this.usuarios = new Usuarios();
         this.ingredientes = new Ingredientes();
         this.prodIng = new ProductoIngredientes();
         this.ofertas = new Ofertas();
-        this.pedidos = new Pedidos();
-        this.usuarios = new Usuarios();
     }
 
-    inicializar() {
-        // botones para cambiar de pestaña sin recargar
-        for (let i = 0; i < this.botones.length; i++) {
-            const b = this.botones[i];
-            b.addEventListener('click', () => {
-                for (let j = 0; j < this.botones.length; j++) {
-                    this.botones[j].classList.remove('btn-vueling-activo');
-                }
-                b.classList.add('btn-vueling-activo');
-
-                for (let j = 0; j < this.vistas.length; j++) {
-                    if (this.vistas[j].id == b.dataset.vista) {
-                        this.vistas[j].hidden = false;
-                    } else {
-                        this.vistas[j].hidden = true;
-                    }
-                }
-
-                if (b.dataset.vista == 'secProdIng') {
-                    this.prodIng.rellenarDesplegables(this.productos.lista, this.ingredientes.lista);
-                }
-            });
+    iniciarEventos() {
+        // Recuperar última pestaña activa desde localStorage
+        const vistaGuardada = localStorage.getItem('admin_vista_activa');
+        if (vistaGuardada) {
+            this.botones.forEach(btn =>
+                btn.classList.toggle('btn-vueling-activo', btn.dataset.vista === vistaGuardada)
+            );
+            this.vistas.forEach(vista =>
+                vista.hidden = (vista.id !== vistaGuardada)
+            );
         }
 
-        // login
+        // Botones para cambiar de pestaña sin recargar y guardar en localStorage
+        this.botones.forEach(b => {
+            b.addEventListener('click', () => {
+                localStorage.setItem('admin_vista_activa', b.dataset.vista);
+
+                this.botones.forEach(btn => btn.classList.remove('btn-vueling-activo'));
+                b.classList.add('btn-vueling-activo');
+
+                this.vistas.forEach(vista => {
+                    vista.hidden = (vista.id != b.dataset.vista);
+                });
+
+                if (b.dataset.vista == 'secProdIng') {
+                    this.prodIng.cargarDesplegables(this.productos.lista, this.ingredientes.lista);
+                }
+            });
+        });
+
+        // Login
         document.getElementById('formLogin').addEventListener('submit', (e) => {
             e.preventDefault();
             fetch('index.php?controller=admin&action=api&recurso=login', {
@@ -1061,15 +1010,15 @@ class AdministrarVistas {
             .then(res => res.json())
             .then(datos => {
                 if (datos.error) {
-                    avisar(datos.error);
+                    mostrarAviso(datos.error);
                 } else {
                     sessionStorage.setItem('admin_sesion', JSON.stringify(datos.admin));
-                    this.comprobarSesion();
+                    this.verificarAcceso();
                 }
             });
         });
 
-        // productos: guardar (crear o editar)
+        // 1. Productos: guardar, ordenar y filtrar
         document.getElementById('formProducto').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('prodId').value;
@@ -1096,17 +1045,14 @@ class AdministrarVistas {
             document.getElementById('prodNombre').focus();
         });
 
-        // productos: ordenar y filtrar
-        document.getElementById('ordenProductos').addEventListener('change', () => {
-            this.productos.cargar();
-        });
-        document.getElementById('filtroProdId').addEventListener('input', () => this.productos.pintar());
-        document.getElementById('filtroProdNombre').addEventListener('input', () => this.productos.pintar());
-        document.getElementById('filtroProdCat').addEventListener('change', () => this.productos.pintar());
-        document.getElementById('filtroProdPrecioMax').addEventListener('input', () => this.productos.pintar());
-        document.getElementById('filtroActivoProd').addEventListener('change', () => this.productos.pintar());
+        document.getElementById('ordenProductos').addEventListener('change', () => this.productos.obtenerDatos());
+        document.getElementById('filtroProdId').addEventListener('input', () => this.productos.renderizarTabla());
+        document.getElementById('filtroProdNombre').addEventListener('input', () => this.productos.renderizarTabla());
+        document.getElementById('filtroProdCat').addEventListener('change', () => this.productos.renderizarTabla());
+        document.getElementById('filtroProdPrecioMax').addEventListener('input', () => this.productos.renderizarTabla());
+        document.getElementById('filtroActivoProd').addEventListener('change', () => this.productos.renderizarTabla());
 
-        // categorias: guardar
+        // 2. Categorías: guardar
         document.getElementById('formCategoria').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('catId').value;
@@ -1131,102 +1077,18 @@ class AdministrarVistas {
             document.getElementById('catNombre').focus();
         });
 
-        // ingredientes: guardar y filtrar
-        document.getElementById('formIngrediente').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('ingId').value;
-            const datos = {
-                id: id,
-                nombre: document.getElementById('ingNombre').value,
-                precio_extra: document.getElementById('ingPrecio').value,
-                activo: document.getElementById('ingActivo').value
-            };
-            if (id == '') {
-                this.ingredientes.crear(datos);
-            } else {
-                this.ingredientes.editar(datos);
-            }
-        });
-
-        document.getElementById('btnNuevoIngrediente').addEventListener('click', () => {
-            document.getElementById('formIngrediente').reset();
-            document.getElementById('ingId').value = '';
-            document.getElementById('ingNombre').focus();
-        });
-
-        document.getElementById('buscadorIngredientes').addEventListener('input', () => {
-            this.ingredientes.pintar();
-        });
-
-        // producto-ingredientes
-        document.getElementById('selectPlatoIng').addEventListener('change', (e) => {
-            this.prodIng.cargarAsignados(e.target.value);
-        });
-
-        document.getElementById('btnAsignarIngrediente').addEventListener('click', () => {
-            const prodId = document.getElementById('selectPlatoIng').value;
-            const ingId = document.getElementById('selectIngredienteAsignar').value;
-            const tipo = document.getElementById('tipoIngAsignar').value;
-            const cant = document.getElementById('cantidadIngAsignar').value;
-            if (prodId && ingId) {
-                this.prodIng.asignar(prodId, ingId, tipo, cant);
-            }
-        });
-
-        // ofertas: guardar, detalle y productos vinculados
-        document.getElementById('formOferta').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('ofId').value;
-            const datos = {
-                id: id,
-                nombre: document.getElementById('ofNombre').value,
-                descripcion: document.getElementById('ofDesc').value,
-                tipo: document.getElementById('ofTipo').value,
-                valor: document.getElementById('ofValor').value,
-                codigo: document.getElementById('ofCodigo').value,
-                puntos_necesarios: document.getElementById('ofPuntos').value,
-                fecha_fin: document.getElementById('ofFechaFin').value,
-                activa: document.getElementById('ofActiva').value
-            };
-            if (id == '') {
-                this.ofertas.crear(datos);
-            } else {
-                this.ofertas.editar(datos);
-            }
-        });
-
-        document.getElementById('btnNuevaOferta').addEventListener('click', () => {
-            document.getElementById('formOferta').reset();
-            document.getElementById('ofId').value = '';
-            document.getElementById('ofNombre').focus();
-        });
-
-        document.getElementById('btnAsignarProdOferta').addEventListener('click', () => {
-            const ofId = document.getElementById('ofProdOfertaId').value;
-            const prodId = document.getElementById('selectPlatoOferta').value;
-            if (ofId && prodId) {
-                this.ofertas.asignarProducto(ofId, prodId);
-            }
-        });
-
-        document.getElementById('btnCerrarDetalleOferta').addEventListener('click', () => {
-            document.getElementById('cajaDetalleOferta').hidden = true;
-        });
-
-        // pedidos: ordenar, filtrar y editar
-        document.getElementById('ordenPedidos').addEventListener('change', () => {
-            this.pedidos.cargar();
-        });
-        document.getElementById('filtroPedId').addEventListener('input', () => this.pedidos.pintar());
-        document.getElementById('filtroPedCliente').addEventListener('input', () => this.pedidos.pintar());
-        document.getElementById('filtroPedEstado').addEventListener('change', () => this.pedidos.pintar());
-        document.getElementById('filtroPedTotalMin').addEventListener('input', () => this.pedidos.pintar());
+        // 3. Pedidos: ordenar, filtrar y editar
+        document.getElementById('ordenPedidos').addEventListener('change', () => this.pedidos.obtenerDatos());
+        document.getElementById('filtroPedId').addEventListener('input', () => this.pedidos.renderizarTabla());
+        document.getElementById('filtroPedCliente').addEventListener('input', () => this.pedidos.renderizarTabla());
+        document.getElementById('filtroPedEstado').addEventListener('change', () => this.pedidos.renderizarTabla());
+        document.getElementById('filtroPedTotalMin').addEventListener('input', () => this.pedidos.renderizarTabla());
 
         document.getElementById('formPedido').addEventListener('submit', (e) => {
             e.preventDefault();
             const id = document.getElementById('pedId').value;
             if (id == '') return;
-            this.pedidos.guardarCambios({
+            this.pedidos.actualizarPedido({
                 id: id,
                 estado: document.getElementById('pedEstado').value,
                 estado_pago: document.getElementById('pedEstadoPago').value,
@@ -1239,7 +1101,7 @@ class AdministrarVistas {
             const prodId = document.getElementById('selectPlatoPedido').value;
             const cant = document.getElementById('cantidadPlatoPedido').value;
             if (pedId && prodId && cant > 0) {
-                this.pedidos.agregarPlato(pedId, prodId, cant);
+                this.pedidos.anadirProducto(pedId, prodId, cant);
             }
         });
 
@@ -1247,10 +1109,10 @@ class AdministrarVistas {
             document.getElementById('cajaEditarPedido').hidden = true;
         });
 
-        // usuarios: ficha e historial
+        // 4. Usuarios: ficha e historial
         document.getElementById('formUsuarioDetalle').addEventListener('submit', (e) => {
             e.preventDefault();
-            this.usuarios.guardarUsuario({
+            this.usuarios.actualizarUsuario({
                 id: document.getElementById('usuId').value,
                 nombre: document.getElementById('usuNombre').value,
                 apellido1: document.getElementById('usuApellido1').value,
@@ -1274,11 +1136,89 @@ class AdministrarVistas {
             document.getElementById('cajaPedidosUsuario').hidden = true;
         });
 
-        this.comprobarSesion();
+        // 5. Ingredientes: guardar y filtrar
+        document.getElementById('formIngrediente').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('ingId').value;
+            const datos = {
+                id: id,
+                nombre: document.getElementById('ingNombre').value,
+                precio_extra: document.getElementById('ingPrecio').value,
+                activo: document.getElementById('ingActivo').value
+            };
+            if (id == '') {
+                this.ingredientes.crear(datos);
+            } else {
+                this.ingredientes.editar(datos);
+            }
+        });
+
+        document.getElementById('btnNuevoIngrediente').addEventListener('click', () => {
+            document.getElementById('formIngrediente').reset();
+            document.getElementById('ingId').value = '';
+            document.getElementById('ingNombre').focus();
+        });
+
+        document.getElementById('buscadorIngredientes').addEventListener('input', () => {
+            this.ingredientes.renderizarTabla();
+        });
+
+        // 6. Producto-Ingredientes
+        document.getElementById('selectPlatoIng').addEventListener('change', (e) => {
+            this.prodIng.obtenerAsignados(e.target.value);
+        });
+
+        document.getElementById('btnAsignarIngrediente').addEventListener('click', () => {
+            const prodId = document.getElementById('selectPlatoIng').value;
+            const ingId = document.getElementById('selectIngredienteAsignar').value;
+            const tipo = document.getElementById('tipoIngAsignar').value;
+            const cant = document.getElementById('cantidadIngAsignar').value;
+            if (prodId && ingId) {
+                this.prodIng.asignar(prodId, ingId, tipo, cant);
+            }
+        });
+
+        // 7 y 8. Ofertas y Productos de Oferta (solo edición y detalle)
+        document.getElementById('formOferta').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('ofId').value;
+            if (id == '') return;
+
+            this.ofertas.editar({
+                id: id,
+                nombre: document.getElementById('ofNombre').value,
+                descripcion: document.getElementById('ofDesc').value,
+                tipo: document.getElementById('ofTipo').value,
+                valor: document.getElementById('ofValor').value,
+                codigo: document.getElementById('ofCodigo').value,
+                puntos_necesarios: document.getElementById('ofPuntos').value,
+                fecha_fin: document.getElementById('ofFechaFin').value,
+                activa: document.getElementById('ofActiva').value
+            });
+        });
+
+        document.getElementById('btnCerrarEditarOferta').addEventListener('click', () => {
+            document.getElementById('formOferta').reset();
+            document.getElementById('ofId').value = '';
+            document.getElementById('cajaEditarOferta').hidden = true;
+        });
+
+        document.getElementById('btnAsignarProdOferta').addEventListener('click', () => {
+            const ofId = document.getElementById('ofProdOfertaId').value;
+            const prodId = document.getElementById('selectPlatoOferta').value;
+            if (ofId && prodId) {
+                this.ofertas.asignarProducto(ofId, prodId);
+            }
+        });
+
+        document.getElementById('btnCerrarDetalleOferta').addEventListener('click', () => {
+            document.getElementById('cajaDetalleOferta').hidden = true;
+        });
+
+        this.verificarAcceso();
     }
 
-    // miro los inputs ocultos de php o sessionStorage para ver si estoy logueado
-    comprobarSesion() {
+    verificarAcceso() {
         const sesionId = document.getElementById('sesionId').value;
         const sesionNombre = document.getElementById('sesionNombre').value;
         const sesionRol = document.getElementById('sesionRol').value;
@@ -1297,12 +1237,12 @@ class AdministrarVistas {
             document.getElementById('vistaLogin').hidden = true;
             document.getElementById('vistaPanel').hidden = false;
 
-            this.productos.cargar();
-            this.categorias.cargar();
-            this.ingredientes.cargar();
-            this.ofertas.cargar();
-            this.pedidos.cargar();
-            this.usuarios.cargar();
+            this.productos.obtenerDatos();
+            this.categorias.obtenerDatos();
+            this.pedidos.obtenerDatos();
+            this.usuarios.obtenerDatos();
+            this.ingredientes.obtenerDatos();
+            this.ofertas.obtenerDatos();
         } else {
             document.getElementById('vistaLogin').hidden = false;
             document.getElementById('vistaPanel').hidden = true;
@@ -1310,12 +1250,11 @@ class AdministrarVistas {
     }
 }
 
-// aviso arriba de la pantalla 3 segundos
-function avisar(texto) {
+function mostrarAviso(texto) {
     const p = document.getElementById('mensaje');
     p.textContent = texto;
     setTimeout(() => p.textContent = '', 3000);
 }
 
 let admin = new AdministrarVistas();
-admin.inicializar();
+admin.iniciarEventos();

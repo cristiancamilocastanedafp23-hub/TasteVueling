@@ -19,8 +19,8 @@ abstract class Producto
     */
 
     /* Constructor */
-    public function __construct($id = null, $categoria_id = null, $nombre = null
-    , $descripcion = null, $precio = null, $tipo_id = null, $imagen = null, $activo = null)
+    public function __construct($id = null, $categoria_id = null, $nombre = null, 
+        $descripcion = null, $precio = null, $tipo_id = null, $imagen = null, $activo = null)
     {
         if ($id !== null){
             $this->id = $id;

@@ -1,6 +1,6 @@
 <!-- VISTA DEL CARRITO -->
 
-<!-- Contenedor principal del carrito -->
+<!-- Contenedor principal del carrito  -->
 <div class="contenedor degradado pb-5">
 
     <!-- Redirección a carta y titulo -->
@@ -108,8 +108,10 @@
                             
                             <!-- Botones de cantidad -->
                             <div class="controlCantidad text-black">
+                                <!-- Restar -->
                                 <a href="<?= url ?>?controller=carrito&action=restar&posicion=<?= $posicion ?>">−</a>
                                 <span><?= $producto['cantidad'] ?? 1 ?></span>
+                                <!-- Sumar -->
                                 <a href="<?= url ?>?controller=carrito&action=sumar&posicion=<?= $posicion ?>">+</a>
                             </div>
 
@@ -160,9 +162,11 @@
                                     <option value="<?= $oferta->getId() ?>"
                                         <?= (isset($_SESSION['oferta_id']) && $_SESSION['oferta_id'] == $oferta->getId()) ? 'selected' : '' ?>>
                                         <?= htmlspecialchars($oferta->getNombre()) ?>
+                                        <!-- Descuento -->
                                         <?php if ($oferta instanceof OfertaDescuento) { ?>
                                             (-<?= $oferta->getValor() ?>%)
                                         <?php } else { ?>
+                                        <!-- Puntos -->
                                             (-<?= (int) $oferta->getPuntosNecesarios() ?> pts)
                                         <?php } ?>
                                     </option>

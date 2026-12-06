@@ -1,4 +1,4 @@
-/*Contenedor principal*/
+/*Contenedor principal tanto de registro como de usuario*/
 .contenedor-loginRegistro {
     --bs-offcanvas-width: 540px;
     padding: 0px;
@@ -6,7 +6,7 @@
 }
 
 /*Aplicamos padding al body para que la linea del header pueda llegar al final
-en ambos lado*/
+en ambos (tanto en login como registro)*/
 .contenedor-loginRegistro .offcanvas-body {
     padding: 32px;
 }
@@ -17,7 +17,7 @@ en ambos lado*/
     height: 48px;
 }
 
-/*Al clicar*/
+/*Al clicar el recuadro*/
 .labelInput:focus {
     border-color: #000000;
     border-width: 2px;

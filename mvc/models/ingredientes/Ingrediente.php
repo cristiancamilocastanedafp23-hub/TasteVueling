@@ -1,5 +1,6 @@
 <?php 
 // Creamos la clase Ingrediente
+// No será abstracta ya que ninguna herederá de ella
 class Ingrediente {
 
     // Los nombres deben coincidir con las columnas de la tabla (ingredientes)
