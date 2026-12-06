@@ -57,7 +57,7 @@ Arranca Apache en XAMPP y abre en tu navegador:
 | :--- | :--- |
 | `?controller=home&action=index` | Página principal con destinos gastronómicos y ventajas del club |
 | `?controller=carta&action=index` | Carta completa filtrable por continentes y tipos (platos, postres, bebidas) |
-| `?controller=producto&action=detalle&id=1` | Ficha del producto con alérgenos y personalización de ingredientes |
+| `?controller=producto&action=detalle&id=1&tipo=1` | Ficha del producto con alérgenos y personalización de ingredientes |
 | `?controller=carrito&action=index` | Gestión del carrito de compra y aplicación de descuentos |
 | `?controller=pedido&action=checkout` | Proceso de pago, resumen de pedido y confirmación |
 | `?controller=usuario&action=login` | Acceso y registro de clientes |
@@ -99,3 +99,8 @@ TasteVueling/
 * **Sistema de ofertas y puntos:** Aplicación de descuentos directos y canje de puntos acumulados por el cliente mediante clases polimórficas (`OfertaDescuento`, `OfertaPuntos`).
 * **Gestión de pedidos y perfil:** Carrito basado en sesión, checkout con cálculo de totales, historial de pedidos y edición completa del perfil del cliente (incluyendo datos de envío y ciudad).
 * **Panel de administración:** Gestión integral de catálogo, categorías, ofertas y pedidos con operaciones dinámicas mediante JavaScript y API JSON.
+
+Demo en línea
+Puedes probar la aplicación desplegada directamente en el navegador desde el siguiente enlace:
+
+🌐 Ver proyecto en vivo: https://tastevueling.infinityfree.io/?controller=home

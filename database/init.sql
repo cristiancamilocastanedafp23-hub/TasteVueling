@@ -5,10 +5,7 @@
 SET NAMES utf8mb4;
 SET TIME_ZONE = '+00:00';
 SET FOREIGN_KEY_CHECKS = 0;
-
-CREATE DATABASE IF NOT EXISTS `mysql-tastevueling`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+DROP TABLE IF EXISTS `pedido_detalle_ingrediente`;
 
 USE `mysql-tastevueling`;
 
