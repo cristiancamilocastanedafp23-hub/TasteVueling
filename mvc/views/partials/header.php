@@ -65,10 +65,18 @@
                     <!-- Menú desplegable -->
                     <ul class="dropdown-menu dropdown-menu-end">
 
-                        <!-- Panel de administración -->
+                        <!-- Panel de administración (solo si es admin) -->
+                        <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
+                            <li>
+                                <a class="dropdown-item sourceSansPro fw-bold" href="<?= url ?>?controller=admin&action=index">Panel de admin</a>
+                            </li>
+                        <?php endif; ?>
+
+                        <!-- Panel de usuario -->
                         <li>
                             <a class="dropdown-item sourceSansPro" href="<?= url ?>?controller=panelUser&action=index">Mi panel</a>
                         </li>
+
                         <!-- Cerrar sesión -->
                         <li>
                             <a class="dropdown-item cerrar-sesion sourceSansPro" href="<?= url ?>?controller=usuario&action=logout">Cerrar sesión</a>
@@ -129,6 +137,13 @@
             
             <!-- Condicional que detecta si hay sesión iniciada -->
             <?php if (isset($_SESSION['usuario'])): ?>
+
+                <!-- Panel de administración (solo si es admin) -->
+                <?php if (isset($_SESSION['usuario']['rol']) && $_SESSION['usuario']['rol'] === 'admin'): ?>
+                    <li class="nav-item">
+                        <a href="<?= url ?>?controller=admin&action=index" class="nav-link text-dark fw-bold">PANEL DE ADMIN</a>
+                    </li>
+                <?php endif; ?>
 
                 <!-- Panel de usuario -->
                 <li class="nav-item">

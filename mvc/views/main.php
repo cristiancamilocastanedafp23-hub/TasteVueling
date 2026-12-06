@@ -52,6 +52,9 @@
     <!-- CSS del error -->
     <link rel="stylesheet" href="assets/css/error.css">
 
+    <!-- CSS del error -->
+    <link rel="stylesheet" href="assets/css/admin.css">
+
     <!-- JavaScript del scroll del header -->
     <script src="assets/js/header.js"></script>
 
