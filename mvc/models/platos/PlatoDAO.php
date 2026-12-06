@@ -15,7 +15,7 @@ class PlatoDAO {
         $conexion = DataBase::connect();
 
         // Definimos consulta
-        $statement = $conexion->prepare("SELECT * FROM productos WHERE tipo_id = 1");
+        $statement = $conexion->prepare("SELECT * FROM productos WHERE tipo_id = 1 AND activo = true");
 
         // Ejecutamos consulta
         $statement->execute();
