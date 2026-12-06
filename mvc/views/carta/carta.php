@@ -30,16 +30,17 @@
         <!-- Bucle que recorre los continentes para mostrar todos los botones -->
         <?php foreach ($continenteBotones as $continente): ?>
             <div class="col-12 col-md-auto">
-                <!-- Boton  seleccionado -->
+                <!-- Boton seleccionado -->
                 <?php if ($continente->getNombre() === $continenteSelect): ?>
 
+                    <!-- Marca el boton como activo -->
                     <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>#platos" class="boton-continente activo">
                         <?= htmlspecialchars($continente->getNombre()) ?>
                     </a>
 
+                <!-- Botones sin seleccionar -->
                 <?php else: ?>
-
-                    <!-- Botones sin seleccionar -->
+                    <!-- Deja el boton sin seleccionar -->
                     <a href="<?= url ?>?controller=carta&continente=<?= $continente->getNombre() ?>#platos" class="boton-continente">
                         <?= htmlspecialchars($continente->getNombre()) ?>
                     </a>
@@ -62,10 +63,13 @@
                     </div>
                 </div>
 
-                <!-- Enseñamos todos los platos en fila -->
+                <!-- Enseñamos todos los platos en fila de la categoria -->
                 <div class="row g-4">
+                    <!-- Primero recorre el tipo -->
                     <?php foreach ($tipos as $nombreTipo => $productos): ?>
+                        <!-- Luego recoge el producto -->
                         <?php foreach ($productos as $producto): ?>
+                            <!-- Compara la categoria para enseñarlo en la que es -->
                             <?php if ($producto->getCategoriaId() == $continente->getId()): ?>
                                 
                                 <!-- Enseñamos la tarjeta -->
@@ -89,19 +93,21 @@
 
                                                 <!-- Condicional sobre si el producto es un plato, postre o bebida -->
                                                 <?php if ($producto->getTipoId() == 1 || $producto->getTipoId() == 2): ?>
+                                                    <!-- Si es plato o postre, redirige a editarlo -->
                                                     <a class="botonProducto"
                                                         href="<?= url ?>?controller=producto&action=detalle&id=<?= $producto->getId() ?>&tipo=<?= $producto->getTipoId() ?>">
                                                         AÑADIR
                                                     </a>
-
+                                                <!-- No es bebida -->
                                                 <?php else: ?>
-                                                    <!-- Bebidas -->
+                                                    <!-- Lo añade directo al carrito -->
                                                     <a class="botonProducto"
                                                         href="<?= url ?>?controller=carrito&action=anadirBebida&id=<?= $producto->getId() ?>&tipo=<?= $producto->getTipoId() ?>">
                                                         AÑADIR
                                                     </a>
                                                 <?php endif; ?>
-
+                                                
+                                                <!-- Precio del producto-->
                                                 <h5 class="precio vueling mb-0"><?= number_format((float)$producto->getPrecio(), 2, ',', '.') ?> €</h5>
                                             </div>
                                         </div>

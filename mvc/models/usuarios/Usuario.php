@@ -14,7 +14,7 @@ class Usuario
     protected $direccion;
     protected $ciudad;
     protected $fecha_nacimiento;
-    protected $rol = "Cliente";
+    protected $rol;
     protected $fecha_registro;
     protected $puntos = 0;
 

@@ -1,5 +1,7 @@
 <?php 
-// Creamos la clase Alergeno
+// Creamos la clase Alergeno 
+// en este caso tampooco será abstracta ya que no haremos 
+// clases hijas que hereden
 class Alergeno {
 
     // Los nombres deben coincidir con las columnas de la tabla (alergenos)

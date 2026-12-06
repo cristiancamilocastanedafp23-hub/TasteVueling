@@ -1,17 +1,15 @@
 <?php 
-// Incluimos el archivo DAO de los usuarios
-include_once("mvc/models/usuarios/Usuario.php");
 
-// Incluimos el archivo DAO de los usuarios
+// Incluimos el archivo DAO de los Usuarios
 include_once("mvc/models/usuarios/UsuarioDAO.php");
 
-// Incluimos el archivo DAO de las bebidas
+// Incluimos el archivo DAO de las Bebidas
 include_once("mvc/models/bebidas/BebidaDAO.php");
 
-// Incluimos el archivo DAO de las ofertas
+// Incluimos el archivo DAO de las Ofertas
 include_once("mvc/models/ofertas/OfertaDAO.php");
 
-// Incluimos el archivo DAO de los pedidos
+// Incluimos el archivo DAO de los Pedidos
 include_once("mvc/models/pedidos/PedidoDAO.php");
 
 // Creamos la clase controller del carrito
@@ -43,6 +41,7 @@ class carritoController
 
             // Recuperamos los puntos del usuario
             if ($usuario) {
+                // La variable será igual los puntos que tenga
                 $puntosUsuario = (int) $usuario->getPuntos();
 
                 // Ofertas de tipo DESCUENTO 
@@ -51,12 +50,14 @@ class carritoController
                     if ($oferta->getId() == 1 && !PedidoDAO::primeraCompra($usuario->getId())) {
                         continue;
                     }
+                    // Si tiene los puntos necesarios, la oferta se añade para mostrarse
                     if ($puntosUsuario >= $oferta->getPuntosNecesarios()) {
                         $ofertasDisponibles[] = $oferta;
                     }
                 }
-                // Ofertas de tipo puntos (€ fijos): solo si tiene saldo suficiente
+                // Ofertas de tipo PUNTOS
                 foreach (OfertaDAO::getOfertasPuntos() as $ofertaPuntos) {
+                    // Si tiene los puntos necesarios, la oferta se añade para mostrarse
                     if ($puntosUsuario >= $ofertaPuntos->getPuntosNecesarios()) {
                         $ofertasDisponibles[] = $ofertaPuntos;
                     }
@@ -69,23 +70,29 @@ class carritoController
 
         // Calculamos el descuento de la oferta elegida
         $descuento = 0;
+
+        // Empieza en false la oferta
         $ofertaValida = false;
 
         // Comprobamos la oferta y aplicamos el descuento
         if (isset($_SESSION['oferta_id'])) {
-        foreach ($ofertasDisponibles as $oferta) {
-                if ($oferta->getId() == $_SESSION['oferta_id']) {
-                    $descuento =  $oferta->calcularDescuento($carrito, $subtotal);
-                    $ofertaValida = true;
+
+            // Recorremos las ofertas dispoinlbes
+            foreach ($ofertasDisponibles as $oferta) {
+                    if ($oferta->getId() == $_SESSION['oferta_id']) {
+                        // Calculamos el descuento con la función auxiliar
+                        $descuento =  $oferta->calcularDescuento($carrito, $subtotal);
+                        // La oferta se pone en true
+                        $ofertaValida = true;
+                    }
+                }
+
+                // Si la oferta guardada ya no está disponible para este usuario, la limpiamos
+                if (!$ofertaValida) {
+                    unset($_SESSION['oferta_id']);
                 }
             }
-
-            // Si la oferta guardada ya no está disponible para este usuario, la limpiamos
-            if (!$ofertaValida) {
-                unset($_SESSION['oferta_id']);
-            }
-        }
-
+        
         // IVA (10%) sobre el subtotal ya con el descuento, y total
         $base = $subtotal - $descuento;
         $iva = $base * 0.10;
@@ -93,9 +100,6 @@ class carritoController
 
         // Los puntos que gana el usuario con la compra
         $puntosGanados = Usuario::calcularPuntosObtenidos($total);
-
-        // Indicamos que es el primer paso de la compra para las mgas de pan
-        $pasoCompra = 1;
 
         // Definimos la variable con la ruta
         $view = "mvc/views/carritoCompra/carrito.php";
@@ -107,9 +111,12 @@ class carritoController
     // Funcion que guarda la oferta elegida en la sesion
     public function aplicarOferta()
     {
+        // Recibimos el id de la oferta
         if ($_SERVER['REQUEST_METHOD'] == "POST") {
+            // Lo hacemos integer
             $id = (int) ($_POST['oferta_id'] ?? 0);
 
+            // Si es mayor que 0, guardamos
             if ($id > 0) {
                 // Guardamos la oferta elegida
                 $_SESSION['oferta_id'] = $id;
@@ -195,12 +202,14 @@ class carritoController
             showError(404, "No existe la bebida");
         }
 
-        // Buscamos si la bebida ya está en el carrito
+        // Buscamos si la bebida ya está en el carrito, empieza en false
         $encontrado = false;
 
+        // Recoreremos y si la encontramos se suma a la cantidad
         foreach ($_SESSION['carrito'] ?? [] as $posicion => $item) {
             if ($item['id'] == $bebida->getId() && ($item['tipo'] ?? null) == $tipo) {
                 $_SESSION['carrito'][$posicion]['cantidad'] = ($item['cantidad'] ?? 1) + 1;
+                // Cambiamos a true
                 $encontrado = true;
             }
         }
@@ -222,7 +231,7 @@ class carritoController
         }
 
         // Redirigimos al carrito
-        header("Location: " . url . "?controller=carrito&action=showProducts");
+        header("Location: " . url . "?controller=carta");
         exit;
     }
 }

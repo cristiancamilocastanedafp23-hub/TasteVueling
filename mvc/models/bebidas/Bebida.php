@@ -3,7 +3,7 @@
 // Incluimos la clase padre Producto
 include_once __DIR__ . '/../Producto.php';
 
-// Indicamos que la clase hereda de producto
+// Indicamos que la clase hereda de Producto
 class Bebida extends Producto
 {
     // Hereda del constructor padre

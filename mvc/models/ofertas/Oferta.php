@@ -1,5 +1,5 @@
 <?php
-// Indicamos que sea abstracta, ya que haremos clases hijas que hereden ellas
+// Indicamos que sea abstracta, ya que haremos 2 clases hijas que hereden
 abstract class Oferta
 {
     // Los nombres deben coincidir con las columnas de la tabla (ofertas)

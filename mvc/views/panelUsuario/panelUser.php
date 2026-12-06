@@ -206,9 +206,9 @@
     <div class="row" id="pedidos">
 
         <!-- Titulo -->
-        <div class="col-12 vueling mt-5 lineaNegra">
+        <div class="col-12 d-flex vueling mt-5 lineaNegra align-items-center gap-2">
             <div class="pedido-icon"></div>
-            <h4>MIS PEDIDOS</h4>
+            <h4 class="mb-0">MIS PEDIDOS</h4>
         </div>
 
         <!-- Bucle que recorre todos los pedidos -->

@@ -15,7 +15,8 @@
 /* =====================================
    FORMULARIO DATOS PERSONALES
 ===================================== */
-/*Icono chef*/
+
+/*Icono Personal*/
 .personalInfo-icon{
     background-image: url('/TasteVueling/assets/icons/panelUser/user.svg');
     background-repeat: no-repeat;
@@ -55,6 +56,20 @@
 /*Icono de los puntos*/
 .monedas-icon{
     background-image: url('/TasteVueling/assets/icons/panelUser/monedas.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 30px;
+    height: 30px;
+}
+
+/* =====================================
+   PEDIDOS
+===================================== */
+
+/*Icono de los pedidos*/
+.pedido-icon{
+    background-image: url('/TasteVueling/assets/icons/panelUser/bill.svg');
     background-repeat: no-repeat;
     background-size: contain;
     background-position: center;

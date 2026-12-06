@@ -4,6 +4,8 @@ include_once("config/dataBase.php");
 
 // Creamos el DAO de admin
 class adminDAO {
+
+// ================= LOGIN =================
     // Buscar admin por Email
     public static function getEmail($email)
     {
@@ -31,6 +33,7 @@ class adminDAO {
         return $usuario ?: null;
     }
 
+// ================= PRODUCTOS =================
     // Obtener productos
     public static function getProductos($orden = 'id_asc')
     {
@@ -145,6 +148,8 @@ class adminDAO {
         return $correcto;
     }
 
+// ================= CATEGORÍAS =================
+
     // Obtener categorías
     public static function getCategorias()
     {
@@ -222,361 +227,7 @@ class adminDAO {
         return $correcto;
     }
 
-    // Obtener ingredientes
-    public static function getIngredientes()
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "SELECT * FROM ingredientes ORDER BY id ASC";
-
-        // Ejecutamos consulta
-        $respuesta = $conexion->query($consulta);
-
-        // Guardamos los resultados en la lista
-        $listaIngredientes = [];
-        while ($ingrediente = $respuesta->fetch_assoc()) {
-            $listaIngredientes[] = $ingrediente;
-        }
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos los ingredientes
-        return $listaIngredientes;
-    }
-
-    // Guardar ingrediente nuevo
-    public static function crearIngrediente($nombre, $precioExtra, $activo)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "INSERT INTO ingredientes (nombre, precio_extra, activo) VALUES (?, ?, ?)";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("sdi", $nombre, $precioExtra, $activo);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Editar ingrediente
-    public static function editarIngrediente($id, $nombre, $precioExtra, $activo)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "UPDATE ingredientes SET nombre = ?, precio_extra = ?, activo = ? WHERE id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("sdii", $nombre, $precioExtra, $activo, $id);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Obtener ingredientes de un producto
-    public static function getProdIngredientes($productoId)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "SELECT pi.producto_id, pi.ingrediente_id, pi.tipo, pi.cantidad, i.nombre, i.precio_extra, i.activo 
-                     FROM producto_ingrediente pi 
-                     INNER JOIN ingredientes i ON pi.ingrediente_id = i.id 
-                     WHERE pi.producto_id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("i", $productoId);
-
-        // Ejecutamos consulta
-        $statement->execute();
-
-        // Obtenemos resultado
-        $respuesta = $statement->get_result();
-
-        // Guardamos los resultados en la lista
-        $listaIngredientes = [];
-        while ($ingrediente = $respuesta->fetch_assoc()) {
-            $listaIngredientes[] = $ingrediente;
-        }
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos los ingredientes del producto
-        return $listaIngredientes;
-    }
-
-    // Asignar ingrediente al producto
-    public static function guardarProdIngrediente($productoId, $ingredienteId, $tipo, $cantidad)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Borramos si ya existía esa combinación para evitar duplicados
-        $consultaBorrar = "DELETE FROM producto_ingrediente WHERE producto_id = ? AND ingrediente_id = ? AND tipo = ?";
-        $statementBorrar = $conexion->prepare($consultaBorrar);
-        $statementBorrar->bind_param("iis", $productoId, $ingredienteId, $tipo);
-        $statementBorrar->execute();
-        $statementBorrar->close();
-
-        // Definimos consulta de inserción
-        $consulta = "INSERT INTO producto_ingrediente (producto_id, ingrediente_id, tipo, cantidad) VALUES (?, ?, ?, ?)";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("iisd", $productoId, $ingredienteId, $tipo, $cantidad);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Quitar ingrediente del producto
-    public static function quitarProdIngrediente($productoId, $ingredienteId, $tipo)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "DELETE FROM producto_ingrediente WHERE producto_id = ? AND ingrediente_id = ? AND tipo = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("iis", $productoId, $ingredienteId, $tipo);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Obtener ofertas
-    public static function getOfertas()
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "SELECT * FROM ofertas ORDER BY id ASC";
-
-        // Ejecutamos consulta
-        $respuesta = $conexion->query($consulta);
-
-        // Guardamos los resultados en la lista
-        $listaOfertas = [];
-        while ($oferta = $respuesta->fetch_assoc()) {
-            $listaOfertas[] = $oferta;
-        }
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos las ofertas
-        return $listaOfertas;
-    }
-
-    // Guardar oferta nueva
-    public static function crearOferta($nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Si llegan vacíos los dejamos como null
-        if ($codigo == "") $codigo = null;
-        if ($fechaFin == "") $fechaFin = null;
-
-        // Definimos consulta
-        $consulta = "INSERT INTO ofertas (nombre, descripcion, tipo, valor, codigo, fecha_inicio, fecha_fin, activa, puntos_necesarios) VALUES (?, ?, ?, ?, ?, NOW(), ?, ?, ?)";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("sssdssii", $nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Editar oferta
-    public static function editarOferta($id, $nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Si llegan vacíos los dejamos como null
-        if ($codigo == "") $codigo = null;
-        if ($fechaFin == "") $fechaFin = null;
-
-        // Definimos consulta
-        $consulta = "UPDATE ofertas SET nombre = ?, descripcion = ?, tipo = ?, valor = ?, codigo = ?, fecha_fin = ?, activa = ?, puntos_necesarios = ? WHERE id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("sssdssiii", $nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios, $id);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Obtener productos de una oferta
-    public static function getProductosDeOferta($ofertaId)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "SELECT p.id, p.nombre
-                     FROM oferta_producto op 
-                     INNER JOIN productos p ON op.producto_id = p.id 
-                     WHERE op.oferta_id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("i", $ofertaId);
-
-        // Ejecutamos consulta
-        $statement->execute();
-
-        // Obtenemos resultado
-        $respuesta = $statement->get_result();
-
-        // Guardamos los resultados en la lista
-        $listaProductos = [];
-        while ($producto = $respuesta->fetch_assoc()) {
-            $listaProductos[] = $producto;
-        }
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos los productos de la oferta
-        return $listaProductos;
-    }
-
-    // Asignar producto a una oferta
-    public static function guardarOfertaProducto($ofertaId, $productoId)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Borramos si ya existía esa combinación para evitar duplicados
-        $consultaBorrar = "DELETE FROM oferta_producto WHERE oferta_id = ? AND producto_id = ?";
-        $statementBorrar = $conexion->prepare($consultaBorrar);
-        $statementBorrar->bind_param("ii", $ofertaId, $productoId);
-        $statementBorrar->execute();
-        $statementBorrar->close();
-
-        // Definimos consulta de inserción
-        $consulta = "INSERT INTO oferta_producto (oferta_id, producto_id) VALUES (?, ?)";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("ii", $ofertaId, $productoId);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
-    // Quitar producto de una oferta
-    public static function quitarOfertaProducto($ofertaId, $productoId)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "DELETE FROM oferta_producto WHERE oferta_id = ? AND producto_id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("ii", $ofertaId, $productoId);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos la consulta
-        $statement->close();
-
-        // Cerramos conexión
-        $conexion->close();
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
+// ================= PEDIDOS =================
 
     // Obtener pedidos con el nombre del cliente y ordenados
     public static function getPedidos($orden = 'fecha_desc')
@@ -617,35 +268,6 @@ class adminDAO {
         return $listaPedidos;
     }
 
-    // Actualizar estado, estado de pago y descuento de un pedido
-    public static function actualizarPedido($id, $estado, $estadoPago, $descuento)
-    {
-        // Abrimos conexión
-        $conexion = DataBase::connect();
-
-        // Definimos consulta
-        $consulta = "UPDATE pedidos SET estado = ?, estado_pago = ?, descuento = ? WHERE id = ?";
-
-        // Preparamos consulta
-        $statement = $conexion->prepare($consulta);
-        $statement->bind_param("ssdi", $estado, $estadoPago, $descuento, $id);
-
-        // Ejecutamos consulta
-        $correcto = $statement->execute();
-
-        // Cerramos consulta y conexión
-        $statement->close();
-        $conexion->close();
-
-        // Recalculamos el total por si se ha modificado el descuento
-        if ($correcto) {
-            self::recalcularTotalPedido($id);
-        }
-
-        // Devolvemos si ha ido bien
-        return $correcto;
-    }
-
     // Obtener líneas de detalle de un pedido
     public static function getPedidoDetalle($pedidoId)
     {
@@ -675,6 +297,35 @@ class adminDAO {
 
         // Devolvemos las líneas del pedido
         return $listaDetalle;
+    }
+
+    // Actualizar estado, estado de pago y descuento de un pedido
+    public static function actualizarPedido($id, $estado, $estadoPago, $descuento)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "UPDATE pedidos SET estado = ?, estado_pago = ?, descuento = ? WHERE id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("ssdi", $estado, $estadoPago, $descuento, $id);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos consulta y conexión
+        $statement->close();
+        $conexion->close();
+
+        // Recalculamos el total por si se ha modificado el descuento
+        if ($correcto) {
+            self::recalcularTotalPedido($id);
+        }
+
+        // Devolvemos si ha ido bien
+        return $correcto;
     }
 
     // Añadir un producto al pedido y actualizar el precio final
@@ -779,7 +430,10 @@ class adminDAO {
         $statementDesc->close();
 
         $descuento = $filaDesc ? (float) $filaDesc['descuento'] : 0.00;
-        $nuevoTotal = max(0, $nuevoSubtotal - $descuento);
+
+        // Calculamos la base tras el descuento y le sumamos el 10% de IVA
+        $baseImponible = max(0, $nuevoSubtotal - $descuento);
+        $nuevoTotal = round($baseImponible * 1.10, 2);
 
         // Actualizamos subtotal y total en pedidos
         $consultaUpdate = "UPDATE pedidos SET subtotal = ?, total = ? WHERE id = ?";
@@ -793,6 +447,7 @@ class adminDAO {
 
         return $correcto;
     }
+    // ================= USUARIOS =================
 
     // Obtener usuarios
     public static function getUsuarios()
@@ -801,7 +456,7 @@ class adminDAO {
         $conexion = DataBase::connect();
 
         // Definimos consulta
-        $consulta = "SELECT id, nombre, apellido1, apellido2, email, password, telefono, direccion, ciudad, fecha_nacimiento, rol, fecha_registro, puntos 
+        $consulta = "SELECT id, nombre, apellido1, apellido2, email, telefono, direccion, ciudad, fecha_nacimiento, rol, fecha_registro, puntos 
                      FROM usuarios 
                      ORDER BY id ASC";
 
@@ -845,7 +500,7 @@ class adminDAO {
 
             // Preparamos consulta
             $statement = $conexion->prepare($consulta);
-            $statement->bind_param("ssssssssssii", $nombre, $apellido1, $apellido2, $email, $passwordHash, $telefono, $direccion, $ciudad, $fechaNacimiento, $rol, $puntos, $id);
+            $statement->bind_param("ssssssssssii", $nombre, $apellido1, $apellido2, $email, $password, $telefono, $direccion, $ciudad, $fechaNacimiento, $rol, $puntos, $id);
         } else {
             // Consulta manteniendo la contraseña actual del usuario
             $consulta = "UPDATE usuarios 
@@ -902,5 +557,339 @@ class adminDAO {
 
         // Devolvemos los pedidos del usuario
         return $listaPedidos;
+    }
+
+// ================= INGREDIENTES =================
+
+    // Obtener ingredientes
+    public static function getIngredientes()
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "SELECT * FROM ingredientes ORDER BY id ASC";
+
+        // Ejecutamos consulta
+        $respuesta = $conexion->query($consulta);
+
+        // Guardamos los resultados en la lista
+        $listaIngredientes = [];
+        while ($ingrediente = $respuesta->fetch_assoc()) {
+            $listaIngredientes[] = $ingrediente;
+        }
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos los ingredientes
+        return $listaIngredientes;
+    }
+
+    // Guardar ingrediente nuevo
+    public static function crearIngrediente($nombre, $precioExtra, $activo)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "INSERT INTO ingredientes (nombre, precio_extra, activo) VALUES (?, ?, ?)";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("sdi", $nombre, $precioExtra, $activo);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Editar ingrediente
+    public static function editarIngrediente($id, $nombre, $precioExtra, $activo)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "UPDATE ingredientes SET nombre = ?, precio_extra = ?, activo = ? WHERE id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("sdii", $nombre, $precioExtra, $activo, $id);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+// ================= INGREDIENTES PRODUCTO =================
+
+    // Obtener ingredientes de un producto
+    public static function getProdIngredientes($productoId)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "SELECT pi.producto_id, pi.ingrediente_id, pi.tipo, pi.cantidad, i.nombre, i.precio_extra, i.activo 
+                     FROM producto_ingrediente pi 
+                     INNER JOIN ingredientes i ON pi.ingrediente_id = i.id 
+                     WHERE pi.producto_id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("i", $productoId);
+
+        // Ejecutamos consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $respuesta = $statement->get_result();
+
+        // Guardamos los resultados en la lista
+        $listaIngredientes = [];
+        while ($ingrediente = $respuesta->fetch_assoc()) {
+            $listaIngredientes[] = $ingrediente;
+        }
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos los ingredientes del producto
+        return $listaIngredientes;
+    }
+
+    // Asignar ingrediente al producto
+    public static function guardarProdIngrediente($productoId, $ingredienteId, $tipo, $cantidad)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Borramos si ya existía esa combinación para evitar duplicados
+        $consultaBorrar = "DELETE FROM producto_ingrediente WHERE producto_id = ? AND ingrediente_id = ? AND tipo = ?";
+        $statementBorrar = $conexion->prepare($consultaBorrar);
+        $statementBorrar->bind_param("iis", $productoId, $ingredienteId, $tipo);
+        $statementBorrar->execute();
+        $statementBorrar->close();
+
+        // Definimos consulta de inserción
+        $consulta = "INSERT INTO producto_ingrediente (producto_id, ingrediente_id, tipo, cantidad) VALUES (?, ?, ?, ?)";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("iisd", $productoId, $ingredienteId, $tipo, $cantidad);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Quitar ingrediente del producto
+    public static function quitarProdIngrediente($productoId, $ingredienteId, $tipo)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "DELETE FROM producto_ingrediente WHERE producto_id = ? AND ingrediente_id = ? AND tipo = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("iis", $productoId, $ingredienteId, $tipo);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+// ================= OFERTAS =================
+
+    // Obtener ofertas
+    public static function getOfertas()
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "SELECT * FROM ofertas ORDER BY id ASC";
+
+        // Ejecutamos consulta
+        $respuesta = $conexion->query($consulta);
+
+        // Guardamos los resultados en la lista
+        $listaOfertas = [];
+        while ($oferta = $respuesta->fetch_assoc()) {
+            $listaOfertas[] = $oferta;
+        }
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos las ofertas
+        return $listaOfertas;
+    }
+
+    // Editar oferta
+    public static function editarOferta($id, $nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Si llegan vacíos los dejamos como null
+        if ($codigo == "") $codigo = null;
+        if ($fechaFin == "") $fechaFin = null;
+
+        // Definimos consulta
+        $consulta = "UPDATE ofertas SET nombre = ?, descripcion = ?, tipo = ?, valor = ?, codigo = ?, fecha_fin = ?, activa = ?, puntos_necesarios = ? WHERE id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("sssdssiii", $nombre, $descripcion, $tipo, $valor, $codigo, $fechaFin, $activa, $puntosNecesarios, $id);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+// ================= PRODUCTOS OFERTAS =================
+
+    // Obtener productos de una oferta
+    public static function getProductosDeOferta($ofertaId)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "SELECT p.id, p.nombre
+                     FROM oferta_producto op 
+                     INNER JOIN productos p ON op.producto_id = p.id 
+                     WHERE op.oferta_id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("i", $ofertaId);
+
+        // Ejecutamos consulta
+        $statement->execute();
+
+        // Obtenemos resultado
+        $respuesta = $statement->get_result();
+
+        // Guardamos los resultados en la lista
+        $listaProductos = [];
+        while ($producto = $respuesta->fetch_assoc()) {
+            $listaProductos[] = $producto;
+        }
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos los productos de la oferta
+        return $listaProductos;
+    }
+
+    // Asignar producto a una oferta
+    public static function guardarOfertaProducto($ofertaId, $productoId)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Borramos si ya existía esa combinación para evitar duplicados
+        $consultaBorrar = "DELETE FROM oferta_producto WHERE oferta_id = ? AND producto_id = ?";
+        $statementBorrar = $conexion->prepare($consultaBorrar);
+        $statementBorrar->bind_param("ii", $ofertaId, $productoId);
+        $statementBorrar->execute();
+        $statementBorrar->close();
+
+        // Definimos consulta de inserción
+        $consulta = "INSERT INTO oferta_producto (oferta_id, producto_id) VALUES (?, ?)";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("ii", $ofertaId, $productoId);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
+    }
+
+    // Quitar producto de una oferta
+    public static function quitarOfertaProducto($ofertaId, $productoId)
+    {
+        // Abrimos conexión
+        $conexion = DataBase::connect();
+
+        // Definimos consulta
+        $consulta = "DELETE FROM oferta_producto WHERE oferta_id = ? AND producto_id = ?";
+
+        // Preparamos consulta
+        $statement = $conexion->prepare($consulta);
+        $statement->bind_param("ii", $ofertaId, $productoId);
+
+        // Ejecutamos consulta
+        $correcto = $statement->execute();
+
+        // Cerramos la consulta
+        $statement->close();
+
+        // Cerramos conexión
+        $conexion->close();
+
+        // Devolvemos si ha ido bien
+        return $correcto;
     }
 }

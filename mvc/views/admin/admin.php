@@ -35,13 +35,12 @@
         <div class="d-flex flex-wrap gap-2 mb-4 vueling">
             <button type="button" class="btn-vista btn-vueling-tab btn-vueling-activo" data-vista="secProductos">Productos</button>
             <button type="button" class="btn-vista btn-vueling-tab" data-vista="secCategorias">Categorías</button>
+            <button type="button" class="btn-vista btn-vueling-tab" data-vista="secPedidos">Pedidos</button>
+            <button type="button" class="btn-vista btn-vueling-tab" data-vista="secUsuarios">Usuarios</button>
             <button type="button" class="btn-vista btn-vueling-tab" data-vista="secIngredientes">Ingredientes</button>
             <button type="button" class="btn-vista btn-vueling-tab" data-vista="secProdIng">Ingredientes por Plato</button>
             <button type="button" class="btn-vista btn-vueling-tab" data-vista="secOfertas">Ofertas</button>
-            <button type="button" class="btn-vista btn-vueling-tab" data-vista="secPedidos">Pedidos</button>
-            <button type="button" class="btn-vista btn-vueling-tab" data-vista="secUsuarios">Usuarios</button>
         </div>
-
         <div class="sourceSans">
             <!-- ================= 1. PRODUCTOS ================= -->
             <section id="secProductos" class="bloque-vista admin-card">
@@ -65,6 +64,7 @@
                         <select id="prodTipo" class="form-select">
                             <option value="1">Plato (1)</option>
                             <option value="2">Postre (2)</option>
+                            <option value="3">Bebida (3)</option>
                         </select>
                     </div>
                     <div class="col-md-2">
@@ -278,107 +278,7 @@
                 </table>
             </section>
 
-            <!-- ================= 5. OFERTAS ================= -->
-            <section id="secOfertas" class="bloque-vista admin-card" hidden>
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h4 class="vueling mb-0">OFERTAS</h4>
-                    <button type="button" id="btnNuevaOferta" class="btn-vueling btn-sm">+ Limpiar / Nueva</button>
-                </div>
-
-                <form id="formOferta" class="admin-subform row g-2 mb-4">
-                    <input type="hidden" id="ofId">
-                    <div class="col-md-3">
-                        <label class="form-label fw-bold">Nombre</label>
-                        <input type="text" id="ofNombre" class="form-control" required>
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-bold">Tipo</label>
-                        <select id="ofTipo" class="form-select">
-                            <option value="porcentaje">Porcentaje (%)</option>
-                            <option value="fijo">Fijo (€)</option>
-                            <option value="2x1">2x1</option>
-                            <option value="puntos">Puntos</option>
-                        </select>
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-bold">Valor</label>
-                        <input type="number" step="0.01" id="ofValor" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-bold">Código</label>
-                        <input type="text" id="ofCodigo" class="form-control">
-                    </div>
-                    <div class="col-md-2">
-                        <label class="form-label fw-bold">Puntos necesarios</label>
-                        <input type="number" id="ofPuntos" class="form-control" value="0">
-                    </div>
-                    <div class="col-md-1">
-                        <label class="form-label fw-bold">Estado</label>
-                        <select id="ofActiva" class="form-select">
-                            <option value="1">Activa</option>
-                            <option value="0">Oculta</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <label class="form-label fw-bold">Descripción</label>
-                        <input type="text" id="ofDesc" class="form-control">
-                    </div>
-                    <div class="col-md-4">
-                        <label class="form-label fw-bold">Fecha fin</label>
-                        <input type="datetime-local" id="ofFechaFin" class="form-control">
-                    </div>
-                    <div class="col-md-2 d-flex align-items-end">
-                        <button type="submit" class="btn-vueling w-100">Guardar</button>
-                    </div>
-                </form>
-
-                <table class="table table-hover align-middle admin-table mb-4">
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Nombre</th>
-                            <th>Código</th>
-                            <th>Valor</th>
-                            <th>Puntos</th>
-                            <th>Estado</th>
-                            <th>Acciones</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tablaOfertas"></tbody>
-                </table>
-
-                <!-- Detalle y productos vinculados de la oferta -->
-                <div id="cajaDetalleOferta" class="admin-subform" hidden>
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 id="tituloDetalleOferta" class="vueling mb-0"></h5>
-                        <button type="button" id="btnCerrarDetalleOferta" class="btn btn-outline-secondary btn-sm">Cerrar</button>
-                    </div>
-                    <div id="contenidoDetalleOferta" class="mb-3"></div>
-
-                    <input type="hidden" id="ofProdOfertaId">
-                    <div class="row g-2 align-items-end mb-3">
-                        <div class="col-md-9">
-                            <label class="form-label fw-bold">Añadir producto a esta oferta</label>
-                            <select id="selectPlatoOferta" class="form-select form-select-sm"></select>
-                        </div>
-                        <div class="col-md-3">
-                            <button type="button" id="btnAsignarProdOferta" class="btn-vueling btn-sm w-100">+ Vincular plato</button>
-                        </div>
-                    </div>
-                    <table class="table table-sm admin-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Producto</th>
-                                <th>Acción</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tablaProductosOferta"></tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- ================= 6. PEDIDOS ================= -->
+            <!-- ================= 5. PEDIDOS ================= -->
             <section id="secPedidos" class="bloque-vista admin-card" hidden>
                 <h4 class="vueling mb-3">PEDIDOS</h4>
 
@@ -447,9 +347,7 @@
                         <div class="col-md-2">
                             <label class="form-label fw-bold">Estado pago</label>
                             <select id="pedEstadoPago" class="form-select">
-                                <option value="pendiente">Pendiente</option>
                                 <option value="pagado">Pagado</option>
-                                <option value="fallido">Fallido</option>
                             </select>
                         </div>
                         <div class="col-md-2">
@@ -498,7 +396,7 @@
                 </div>
             </section>
 
-            <!-- ================= 7. USUARIOS ================= -->
+            <!-- ================= 6. USUARIOS ================= -->
             <section id="secUsuarios" class="bloque-vista admin-card" hidden>
                 <h4 class="vueling mb-3">USUARIOS</h4>
 
@@ -601,6 +499,110 @@
             </section>
         </div>
     </div>
+
+    <!-- ================= 8. OFERTAS (SOLO CONSULTA Y EDICIÓN) ================= -->
+            <section id="secOfertas" class="bloque-vista admin-card" hidden>
+                <h4 class="vueling mb-3">OFERTAS</h4>
+
+                <!-- Formulario oculto: solo se abre al pulsar Editar en una oferta -->
+                <div id="cajaEditarOferta" class="admin-subform mb-4" hidden>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 id="tituloEditarOferta" class="vueling mb-0">Editando oferta</h5>
+                        <button type="button" id="btnCerrarEditarOferta" class="btn btn-outline-secondary btn-sm">Cancelar</button>
+                    </div>
+
+                    <form id="formOferta" class="row g-2">
+                        <input type="hidden" id="ofId">
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Nombre</label>
+                            <input type="text" id="ofNombre" class="form-control" required>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">Tipo</label>
+                            <select id="ofTipo" class="form-select">
+                                <option value="descuento">Descuento (%)</option>
+                                <option value="puntos">Puntos</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">Valor</label>
+                            <input type="number" step="0.01" id="ofValor" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">Código</label>
+                            <input type="text" id="ofCodigo" class="form-control">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label fw-bold">Puntos necesarios</label>
+                            <input type="number" id="ofPuntos" class="form-control" value="0">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label fw-bold">Estado</label>
+                            <select id="ofActiva" class="form-select">
+                                <option value="1">Activa</option>
+                                <option value="0">Oculta</option>
+                            </select>
+                        </div>
+                        <div class="col-md-7">
+                            <label class="form-label fw-bold">Descripción</label>
+                            <input type="text" id="ofDesc" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">Fecha fin</label>
+                            <input type="datetime-local" id="ofFechaFin" class="form-control">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn-vueling w-100">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table class="table table-hover align-middle admin-table mb-4">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Código</th>
+                            <th>Valor</th>
+                            <th>Puntos</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaOfertas"></tbody>
+                </table>
+
+                <!-- Detalle de oferta y productos vinculados -->
+                <div id="cajaDetalleOferta" class="admin-subform" hidden>
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <h5 id="tituloDetalleOferta" class="vueling mb-0"></h5>
+                        <button type="button" id="btnCerrarDetalleOferta" class="btn btn-outline-secondary btn-sm">Cerrar</button>
+                    </div>
+                    <div id="contenidoDetalleOferta" class="mb-3"></div>
+
+                    <div class="row g-2 align-items-end mb-3">
+                        <input type="hidden" id="ofProdOfertaId">
+                        <div class="col-md-9">
+                            <label class="form-label fw-bold">Vincular producto a esta oferta</label>
+                            <select id="selectPlatoOferta" class="form-select"></select>
+                        </div>
+                        <div class="col-md-3">
+                            <button type="button" id="btnAsignarProdOferta" class="btn-vueling w-100">+ Vincular producto</button>
+                        </div>
+                    </div>
+
+                    <table class="table table-sm admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto vinculado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaProductosOferta"></tbody>
+                    </table>
+                </div>
+            </section>
 </div>
 
 <script src="assets/js/admin/app.js"></script>

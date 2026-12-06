@@ -16,7 +16,7 @@
             Regístrate gratis y empieza a acumular ventajas exclusivas en cada pedido.
         </p>
 
-        <!-- Formulario (ya preparado para cuando montes el UserController) -->
+        <!-- Formulario -->
         <form action="<?= url ?>?controller=usuario&action=register" method="POST">
             <!-- Nombre -->
             <div class="mb-3">

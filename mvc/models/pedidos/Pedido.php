@@ -1,6 +1,6 @@
 <?php
-// Creamos la clase pedido, pero en este caso no es
-// abstract ya que ninguna clase más heredará
+// Creamos la clase pedido
+// No será abstract ya que ninguna clase más heredará
 class Pedido
 {
     //  Los nombres deben coincidir con las columnas de la tabla (pedidos)

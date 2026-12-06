@@ -6,6 +6,7 @@ include_once("mvc/models/categorias/CategoriaDAO.php");
 // Creamos la clase controller del home
 class homeController
 {
+    // Funcion que enseña las categorias
     public function index()
     {
         // Obtenemos las categorias, en mi caso, son los continentes

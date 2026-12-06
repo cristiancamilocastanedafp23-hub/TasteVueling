@@ -7,8 +7,8 @@
     <div class="row py-3 align-items-start">
                 
         <!-- 2 columnas: Logo y Copyright-->
-        <div class="col-md-2 sourceSans text-center copyright">
-            <img src="assets/img/header/logoBlanco.webp" class="logo" alt="Logo del restaurante con letras blancas">
+        <div class="col-md-2 sourceSans text-center copyright mt-2">
+            <img src="assets/img/header/logoBlanco.svg" class="logo" alt="Logo del restaurante con letras blancas">
             <p>© 2026 Vueling Airlines SA</p>
         </div>
 
@@ -18,7 +18,9 @@
             <div class="text-center text-md-start">
                 <h6>EXPLORA</h6>
                 <ul class="list-unstyled">
+                    <!-- Inicio -->
                     <li><a href="<?php echo url . "?controller=home"?>" class="paginasFooter">Inicio</a></li>
+                    <!-- Carta -->
                     <li><a href="<?php echo url . "?controller=carta"?>" class="paginasFooter">Carta</a></li>
                 </ul>
             </div>
@@ -59,11 +61,14 @@
                 </a>
             </div>
 
-            <!-- Google play y App store-->
+            <!-- Titulo -->
             <h6>LLÉVANOS EN TU MÓVIL</h6>
-
+            
+            <!-- Google play y App store-->
             <div class="d-flex gap-1 justify-content-center">
+                <!-- Google play -->
                 <img src="assets/img/footer/google-play.webp" class="google-play" alt="Descargar en Google Play">
+                <!-- App store -->
                 <img src="assets/img/footer/app-store.webp" class="app-store" alt="Descargar en App Store">
             </div>
         </div>
